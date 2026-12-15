@@ -25,12 +25,13 @@ Set in the [December work plan](review/2026-12_work_plan.html) from Dan's order 
 
 ### Phase 1: Restart the rhythm (now)
 
-Finish the Growth ranking piece and restart Chart a Day from the New York pieces.
+Finish the Growth ranking piece, restart Chart a Day from the New York pieces, and finish the panel's v2026.1 release on its other sites.
 
 | Initiative | Epics |
 |---|---|
 | NY Series | NY: Growth Ranking |
 | Chart a Day | Chart a Day: restart (posting starts before the runner is built) |
+| Public Panel | Panel: v2026.1 launch, release half: the GitHub release and metadata check (pip-14) and the Source Cooperative mirror (pip-15) |
 
 **Exit:** Growth is published, 10 or more Chart a Day posts are live, and the posting cadence has held for 4 weeks in a row.
 
@@ -41,7 +42,7 @@ Finish the Growth ranking piece and restart Chart a Day from the New York pieces
 | NY Series | NY: Albany Part 2, then What Is Upstate (draft-1). The rest of the series follows: a rotation of metro deep dives, statewide analyses and regional arguments, with New York City as the finale |
 | Chart a Day | Chart a Day: runner; warehouse questions join the post mix |
 | Foundations | Semantic layer alignment pass (pip-54), which also makes warehouse questions trustworthy |
-| Public Panel | Panel: v2026.1 launch (release hygiene, first analysis and outreach), then a published release calendar and Panel: v2 |
+| Public Panel | Panel: v2026.1 launch, outreach half: the first analysis and outreach (pip-16 to pip-18). Then a published release calendar and Panel: v2 |
 
 **Exit:** a second NY piece is out, warehouse questions are in the post mix, the semantic validator runs, and a release calendar is published.
 

@@ -5,14 +5,14 @@ status: To Do
 assignee:
   - '@dan'
 created_date: '2026-12-15T00:13:18Z'
-updated_date: '2026-12-15T00:24:34Z'
+updated_date: '2026-12-15T11:57:19Z'
 labels:
   - panel
 milestone: m-2
 dependencies: []
 documentation:
   - public-cbsa-panel/BUILD_PLAN.md
-priority: medium
+priority: high
 type: chore
 project: Public Panel
 ordinal: 18000
