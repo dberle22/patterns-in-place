@@ -1,0 +1,35 @@
+---
+id: PIP-18
+title: 'Panel Epic 6: publish the analysis and outreach'
+status: To Do
+assignee:
+  - '@dan'
+created_date: '2026-12-15T00:13:19Z'
+labels:
+  - panel
+milestone: m-2
+dependencies:
+  - PIP-16
+  - PIP-17
+documentation:
+  - public-cbsa-panel/BUILD_PLAN.md
+priority: medium
+type: task
+ordinal: 22000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Dan's editorial and posting steps for the launch, done after the quiet release verification.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The first analysis is edited and published
+- [ ] #2 The dataset is submitted to Data Is Plural
+- [ ] #3 The plain-text quickstart and release description are posted to NICAR-L
+- [ ] #4 The finding-led Bluesky thread is posted, then the crosswalk and Parquet architecture write-up to Cloud-Native Geospatial Forum
+- [ ] #5 A decision is made on whether the Hacker News framing is strong enough to post
+- [ ] #6 A LinkedIn methodology post is published once there is a concrete usage or feedback story
+<!-- AC:END -->
