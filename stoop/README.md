@@ -1,6 +1,6 @@
 # Stoop
 
-**Status:** Paused since 2026-06. Stoop Explore v1 is live; Stoop Search is scaffolded only.
+**Status:** Paused since 2026-06, and formally parked on 2026-12-14 ([decision](../docs/decisions/2026-12_park-stoop.md)). Stoop Explore v1 is live; Stoop Search is scaffolded only.
 **Updated:** 2026-09-29
 
 Stoop is a set of data products and apps for understanding New York City neighborhoods at the NTA level. It combines curated places, open public data and demographic context. **Stoop Explore** is a map of neighborhoods and points of interest for people exploring the city. **Stoop Search**, for people deciding where to live, hasn't been built.

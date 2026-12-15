@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patterns in Place architecture</title>
+<meta name="claude:search" content="A deep reference on how the Patterns in Place data platform is built and framed: the three product lines, the warehouse layers, the semantic layer, the Intelligence Framework, the Metro Deep Dive program, and how each product works step by step. Drawn as a transit map with flow diagrams and tables, every claim linked to its source file.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#eef0f3);--mute:light-dark(#596170,#9aa3b2);--rule:light-dark(#e2e5ea,#272c35);--soft:light-dark(#f3f4f6,#161a21);--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:#00a05a;--grey:light-dark(#b9bec7,#4a515d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Figtree,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:800}
+h1{font-size:clamp(32px,5vw,52px);max-width:20ch}
+h2{font-size:clamp(26px,3.4vw,38px);max-width:26ch}
+h3{font-size:19px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit;text-decoration-color:var(--grey);text-underline-offset:2px}
+sup a{font-size:12px;font-weight:600;color:var(--blue);text-decoration:none;padding:0 1px}
+.dek{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:62ch}
+.soft{background:var(--soft)}
+.dark{background:#111418;color:#eef0f3}
+.dark .dek,.dark .mute{color:#aab2bf}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:6px 20px;flex-wrap:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-weight:600;font-size:15px;white-space:nowrap}
+nav a{flex:none;text-decoration:none}
+nav a:hover{color:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;margin:28px 0 8px}
+.fig b{display:block;font-size:clamp(30px,3.6vw,42px);font-weight:800;line-height:1}
+.fig span{display:block;font-size:14.5px;color:var(--mute);margin-top:6px;max-width:24ch}
+.map{margin-top:28px}
+.map svg{display:block;width:100%;min-width:780px;height:auto}
+.map .l{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.map .d{stroke-dasharray:2 16}.map .s{stroke-width:4}.map .tb{font-size:13.5px;font-weight:800}.map .tm{font-size:12px;opacity:.7}
+.map text{font-family:Figtree,system-ui,sans-serif;fill:currentColor}
+figure{margin:0}
+figcaption{font-size:14.5px;color:var(--mute);margin-top:10px;max-width:80ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 40px}
+.find{border-top:3px solid var(--ink);padding-top:14px}
+.find.r{border-color:var(--red)}
+.bars{margin:18px 0 6px;display:grid;gap:7px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px}
+.track{display:flex;height:22px;background:transparent}
+.track i{display:block;height:100%}
+.row .n{text-align:right;color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:10px}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.path{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0 22px}
+.path div{border:2px solid var(--c,var(--ink));padding:8px 11px;font-size:14.5px;font-weight:600;border-radius:4px;max-width:200px}
+.path div small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.path .x{border-style:dashed;--c:var(--red)}
+.path em{align-self:center;font-style:normal;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--c)}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;width:150px}
+.ladder i{height:10px;background:var(--grey)}
+.ladder i.on{background:var(--c,var(--blue))}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.plan>div{background:var(--bg);padding:20px;border-top:6px solid var(--c)}
+.plan ol,.plan ul{margin:0;padding-left:20px}
+.plan li{margin-bottom:9px}
+.steps{counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps>div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+.steps>div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:800}
+.steps h3{margin:4px 0 4px}
+.steps p{margin:0}
+code{font-size:.92em;overflow-wrap:anywhere;background:var(--soft);padding:1px 4px;border-radius:3px}
+.dark code{background:#232832}
+.stackd{display:grid;gap:6px;margin:14px 0 14px}
+.stackd>div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,190px);gap:6px 20px;padding:14px 16px;background:var(--bg);border-left:8px solid var(--c)}
+.stackd b{font-size:17px}.stackd span{font-size:15px}.stackd em{font-style:normal;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.stackd>div{grid-template-columns:minmax(0,1fr)}}
+ul.tight{padding-left:20px;margin:0}ul.tight li{margin-bottom:8px;font-size:15.5px}
+.flow{display:grid;gap:0;margin:6px 0 14px}
+.flow>div{position:relative;padding:9px 12px 9px 16px;border-left:4px solid var(--c,var(--blue));margin-left:8px;font-weight:600;font-size:15px}
+.flow>div::before{content:"";position:absolute;left:-10px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--blue))}
+.flow small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.flow .u{--c:var(--ink)}.flow .a{--c:var(--blue)}.flow .g{--c:var(--red)}
+.lane{display:grid;gap:6px;margin:14px 0}
+.lane>div{display:grid;grid-template-columns:64px minmax(0,230px) minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:11px 14px;background:var(--soft);border-left:6px solid var(--c)}
+.lane i{font-style:normal;font-size:13px;font-weight:800;color:var(--c)}
+.lane b{font-size:16px}.lane span{font-size:15px}
+.lane .you{--c:var(--ink)}.lane .ag{--c:var(--blue)}.lane .gate{--c:var(--red);background:transparent;border-left-style:dashed}
+@media(max-width:700px){.lane>div{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips span{border:1.5px solid var(--ink);border-radius:20px;padding:2px 11px;font-size:14px;font-weight:600}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.lines>div{border-top:8px solid var(--c);background:var(--soft);padding:14px 16px}
+.lines i{display:block;font-style:normal;font-size:13px;color:var(--mute);font-weight:600}
+.lines b{display:block;font-size:20px;margin:4px 0}.lines span{font-size:15px}
+.lines .base{grid-column:1/-1;border-top:0;background:var(--blue);color:#fff;font-weight:700;text-align:center;padding:12px}
+@media(max-width:760px){.lines{grid-template-columns:minmax(0,1fr)}}
+.soft .lines>div:not(.base){background:var(--bg)}
+.soft .lane>div:not(.gate){background:var(--bg)}
+ol.src{columns:2 380px;column-gap:40px;padding-left:28px;font-size:14px}
+ol.src li{margin-bottom:6px;break-inside:avoid}
+ol.src li:target{background:light-dark(#fff3c4,#3a3110)}
+ol.src code{background:none;padding:0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:2}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="in">
+<p class="mute small">Patterns in Place · architecture and framing · 14 December 2026 · companion to the <a href="2026-12_work_plan.html">work plan</a></p>
+<h1>One warehouse, one meaning layer, three product lines.</h1>
+<p class="dek">This is the reference view: what has been built, how the pieces fit, and how each product turns data into something a reader sees. Where the platform should go next is in the work plan.</p>
+<div class="figs">
+<div class="fig"><b>27</b><span>documented source families, from ACS to Zillow <sup><a href="#s38">38</a></sup></span></div>
+<div class="fig"><b>354</b><span>tables across staging, Silver and Gold, plus about 60 mart tables <sup><a href="#s1">1</a></sup></span></div>
+<div class="fig"><b>10</b><span>semantic layer catalogs, about 7,900 lines of YAML <sup><a href="#s23">23</a></sup></span></div>
+<div class="fig"><b>3 + 2</b><span>Intelligence frames plus Cross-Frame, then trajectory and tract zones <sup><a href="#s44">44</a></sup></span></div>
+<div class="fig"><b>3</b><span>product lines: question engine, long-form, releases and dashboards <sup><a href="#s49">49</a></sup></span></div>
+</div>
+<figure class="map">
+<div class="scroll">
+<svg viewBox="0 0 1000 440" role="img" aria-label="Transit map of Patterns in Place. A blue platform line runs from public sources through staging, Silver, Gold, the semantic layer and Intelligence. A red New York series line branches from Gold with two published stations and three upcoming. A black panel line branches from Silver to the published panel. Amber Publisher and green app lines are dashed because they are paused. Stoop is a disconnected segment with its own database.">
+<!-- blue platform line -->
+<path class="l" stroke="var(--blue)" d="M50 110H520"/>
+<!-- black panel line from Silver -->
+<path class="l" stroke="currentColor" d="M230 110V250L260 280H380"/>
+<!-- red NY series line from Gold -->
+<path class="l" stroke="var(--red)" d="M320 110L380 170H965"/>
+<!-- thin red link from Intelligence -->
+<path fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="5 5" d="M520 110V170"/>
+<!-- amber Publisher line from Semantic -->
+<path class="l d" stroke="var(--amber)" d="M420 110V270L450 300H965"/>
+<!-- green apps line from Intelligence -->
+<path class="l d" stroke="var(--green)" d="M520 170V360L550 390H800"/>
+<path class="l d" stroke="var(--green)" d="M865 390H965"/>
+<!-- platform stations -->
+<g fill="var(--bg)" stroke="var(--blue)" class="s">
+<circle cx="50" cy="110" r="9"/><circle cx="140" cy="110" r="9"/><circle cx="230" cy="110" r="11"/><circle cx="320" cy="110" r="11"/><circle cx="420" cy="110" r="11"/><circle cx="520" cy="110" r="11"/></g>
+<g text-anchor="middle">
+<text x="50" y="76" class="tb">Sources</text><text x="50" y="93" class="tm">Census, BEA…</text>
+<text x="140" y="76" class="tb">Staging</text><text x="140" y="93" class="tm">230 tables</text>
+<text x="230" y="76" class="tb">Silver</text><text x="230" y="93" class="tm">102 tables</text>
+<text x="320" y="76" class="tb">Gold</text><text x="320" y="93" class="tm">22 tables</text>
+<text x="420" y="76" class="tb">Semantic layer</text><text x="420" y="93" class="tm">YAML catalogs</text>
+<text x="520" y="76" class="tb">Intelligence</text><text x="520" y="93" class="tm">frames, zones</text>
+</g>
+<text x="50" y="30" class="tb" style="fill:var(--blue)">Foundations: complete enough for current work</text>
+<!-- NY series stations -->
+<g class="s" stroke="var(--red)"><circle cx="620" cy="170" r="10" fill="var(--red)"/><circle cx="710" cy="170" r="10" fill="var(--red)"/><circle cx="800" cy="170" r="10" fill="var(--bg)"/><circle cx="880" cy="170" r="10" fill="var(--bg)"/><circle cx="955" cy="170" r="10" fill="var(--bg)"/></g>
+<g text-anchor="middle">
+<text x="620" y="202" class="tb">Series Intro</text><text x="620" y="218" class="tm">published</text>
+<text x="710" y="202" class="tb">Albany 1</text><text x="710" y="218" class="tm">published</text>
+<text x="800" y="202" class="tb">Growth</text><text x="800" y="218" class="tm">next: Epic 1</text>
+<text x="880" y="202" class="tb">Albany 2</text><text x="880" y="218" class="tm">exploring</text>
+<text x="955" y="146" class="tb" text-anchor="end">What Is Upstate</text>
+</g>
+<text x="408" y="198" class="tb" text-anchor="end" style="fill:var(--red)">NY series</text>
+<text x="408" y="214" class="tm" text-anchor="end">88% of reads:</text>
+<text x="408" y="230" class="tm" text-anchor="end">Gold, Silver, geo</text>
+<text x="530" y="146" class="tm">peers, zones</text>
+<!-- panel -->
+<circle cx="340" cy="280" r="10" fill="currentColor" class="s" stroke="currentColor"/>
+<text x="340" y="312" class="tb" text-anchor="middle">Panel v2026.1</text><text x="340" y="328" class="tm" text-anchor="middle">on Zenodo, 935 CBSAs</text>
+<!-- publisher -->
+<g class="s" stroke="var(--amber)" fill="var(--bg)"><circle cx="620" cy="300" r="10"/><circle cx="800" cy="300" r="10"/></g>
+<text x="620" y="332" class="tb" text-anchor="middle">Chart a Day</text><text x="620" y="348" class="tm" text-anchor="middle">28 run, paused</text>
+<text x="800" y="332" class="tb" text-anchor="middle">Chatbot</text><text x="800" y="348" class="tm" text-anchor="middle">local only</text>
+<text x="960" y="282" class="tb" text-anchor="end" style="fill:#c98d00">Publisher, paused</text>
+<!-- apps -->
+<g class="s" stroke="var(--green)" fill="var(--bg)"><circle cx="690" cy="390" r="10"/><circle cx="920" cy="390" r="10"/></g>
+<text x="690" y="422" class="tb" text-anchor="middle">Area Explorer</text><text x="690" y="374" class="tm" text-anchor="middle">built, never verified</text>
+<text x="920" y="422" class="tb" text-anchor="middle">Stoop</text><text x="920" y="374" class="tm" text-anchor="middle">own database</text>
+</svg>
+</div>
+<figcaption>Patterns in Place drawn as a transit map. Filled stations have shipped; dashed lines are paused. The New York series line leaves the platform at Gold, because the published pieces query Gold, Silver and geo tables directly and use the Intelligence marts only for peers and zones. Sources: <sup><a href="#s1">1</a><a href="#s3">3</a><a href="#s14">14</a><a href="#s33">33</a></sup></figcaption>
+</figure>
+</div>
+</header>
+<nav class="scroll" aria-label="Sections">
+<a href="#framing">Framing</a><a href="#products">Products</a><a href="#data">Data</a><a href="#semantic">Semantic layer</a><a href="#intel">Intelligence</a><a href="#program">Deep Dive program</a><a href="#how">How products work</a><a href="#workflows">Workflows</a><a href="#agents">Agents</a><a href="#folders">Folders</a><a href="#gaps">Known gaps</a><a href="#sources">Sources</a>
+</nav>
+<section class="band soft" id="framing">
+<div class="in">
+<h2>The framing: a place can be understood, not just described</h2>
+<p class="dek">Raw metrics answer narrow questions one at a time, such as median rent or the unemployment rate. Patterns in Place is built to answer the bigger ones: what kind of place is this, how does it compare, what is it like to live there, and where inside it is the action. <sup><a href="#s13">13</a></sup></p>
+<p>The primary reader is the curious researcher or data nerd who wants the structural patterns under a city. Investors and people choosing where to live are secondary readers, served by specific sections or pieces. <sup><a href="#s13">13</a><a href="#s47">47</a></sup></p>
+
+<h3 style="margin-top:30px">Three frameworks combine to produce any piece of work</h3>
+<div class="cols" style="margin-top:12px">
+<div class="find"><h3>1 · Themes organize the data</h3><p>Data points roll up to metrics, metrics to topics (housing, labor, age, industry), and topics to three themes: <b>Character</b> (who lives here; descriptive, never good or bad), <b>Livability</b> (whether daily conditions support a good life) and <b>Opportunity</b> (economic prospects). A topic can serve more than one theme. <sup><a href="#s13">13</a><a href="#s43">43</a></sup></p></div>
+<div class="find"><h3>2 · Questions are organized separately</h3><p>Questions don't map one to one onto data, so they have their own hierarchy, and a user profile changes what a question means. A retiree and a young parent mean different things by "a good place to live." <sup><a href="#s13">13</a></sup></p></div>
+<div class="find"><h3>3 · Output frameworks express the answer</h3><p>Answers come in recurring shapes, and the same shape can ship as a static chart or an interactive explorer without changing the method. <sup><a href="#s13">13</a></sup></p>
+<div class="chips"><span>Benchmark</span><span>Ranking</span><span>Trend</span><span>Cluster</span><span>Score or index</span><span>Deep Dive</span></div></div>
+</div>
+
+<div class="scroll" style="margin-top:22px">
+<table class="stack">
+<thead><tr><th>Question level</th><th>Example</th><th>How it gets answered</th><th>Who answers it here</th></tr></thead>
+<tbody>
+<tr><td><b>High</b></td><td>Is this a good place to live?</td><td>No direct answer; it spans all three themes and is subjective</td><td>Long-form writing, through the frames</td></tr>
+<tr><td><b>Medium</b></td><td>What are the most affordable housing markets?</td><td>One theme and topic; analysis across several metrics</td><td>Long-form writing and analyses</td></tr>
+<tr><td><b>Low</b></td><td>Which 5 markets have the lowest rent-to-income?</td><td>Directly from existing data</td><td>The question engine: Chart a Day and the chatbot</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small mute">Levels and examples from the overview <sup><a href="#s13">13</a></sup>; the last column maps them onto the product lines below.</p>
+
+<h3 style="margin-top:34px">Three product lines on one platform</h3>
+<p>The framing you set on 12 December. Each line runs the same chain (question → data → chart → read); what changes is how much curation you add. <sup><a href="#s49">49</a></sup></p>
+<div class="lines">
+<div style="--c:var(--amber)"><i>Light curation · minutes per item</i><b>Question engine</b><span>Chart a Day and the chatbot. An agent takes a question, works out what it is asking, writes SQL, makes a chart and writes a short read. You review before anything posts.</span></div>
+<div style="--c:var(--red)"><i>Heavy curation · weeks per piece</i><b>Long-form analysis</b><span>The NY series. The same building blocks, but you own the outline, review every gate and write the text. It feeds 2 to 3 charts back into the question engine.</span></div>
+<div style="--c:var(--ink)"><i>Validated snapshots · per release</i><b>Data releases and dashboards</b><span>The Metro and Micro Panel and Area Explorer. Mostly technical work plus outreach. A dashboard can be the way people browse a release.</span></div>
+<div class="base">Shared platform: warehouse · semantic layer · Intelligence Framework · visual library and chart engine</div>
+</div>
+<p class="small mute">Stoop doesn't fit these lines and is parked by decision; it can come back. <sup><a href="#s49">49</a></sup></p>
+
+<h3 style="margin-top:34px">Principles that hold across the repo</h3>
+<div class="cols">
+<div class="find"><h3>Build once, upstream</h3><p>Anything reusable is built as an engine or in <code>foundations/</code>, never inside a product. Products read from foundations and never keep copies. <sup><a href="#s13">13</a><a href="#s2">2</a></sup></p></div>
+<div class="find"><h3>Promote on reuse, not on hope</h3><p>An engine moves into foundations once two consumers use it unchanged. "One consumer is a notebook; two is a library." <sup><a href="#s11">11</a></sup></p></div>
+<div class="find"><h3>Comparability over novelty</h3><p>Deep Dive pieces share a fixed spine and are dated artifacts; they aren't backfilled when methods improve. <sup><a href="#s46">46</a></sup></p></div>
+<div class="find"><h3>Frames are lenses, not sections</h3><p>Character, Livability and Opportunity shape what to ask. They aren't chapters, and they are never averaged into one "best place" score. <sup><a href="#s13">13</a><a href="#s48">48</a></sup></p></div>
+<div class="find"><h3>Nothing ships from exploration</h3><p>Work in <code>exploration/</code> is promoted into foundations or a product first. <sup><a href="#s2">2</a></sup></p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="products">
+<div class="in">
+<h2>What exists today, product by product</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Product</th><th>What it is</th><th>State</th><th>Depends on</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td><span class="dot" style="--c:var(--red)"></span><b>Metro Deep Dive: NY series</b></td><td>Long-form, comparable market writing on Substack; the flagship</td><td>Active. Series Intro and Albany Part 1 published; Growth next</td><td>Gold, Silver, geo; Intelligence peers and zones</td><td><sup><a href="#s3">3</a><a href="#s29">29</a></sup></td></tr>
+<tr><td><span class="dot" style="--c:currentColor"></span><b>Metro and Micro Panel</b></td><td>A citable data release: two CBSA-year panels and a crosswalk, 935 CBSAs</td><td>Active. v2026.1 on Zenodo 2026-09-28; Epics 5 to 7 open</td><td>Three Gold tables, two Silver crosswalks</td><td><sup><a href="#s14">14</a><a href="#s1">1</a></sup></td></tr>
+<tr><td><span class="dot" style="--c:var(--amber)"></span><b>Chart a Day</b></td><td>One chart, one finding, one post</td><td>Paused since July. 28 run, 10 ready</td><td>Gold, chart engine, prompt skills</td><td><sup><a href="#s5">5</a><a href="#s15">15</a></sup></td></tr>
+<tr><td><span class="dot" style="--c:var(--amber)"></span><b>Chatbot</b></td><td>Question in plain language → SQL → chart → answer</td><td>Paused. Works locally, not deployed</td><td>Semantic layer; a cloud warehouse and an auth decision before public use</td><td><sup><a href="#s12">12</a><a href="#s17">17</a></sup></td></tr>
+<tr><td><span class="dot" style="--c:var(--green)"></span><b>Area Explorer</b></td><td>Metric-first Streamlit dashboards: internal CBSA, public CBSA, county</td><td>Paused. Phase 1 built, never verified end to end</td><td><code>mart_area_explorer</code>, Intelligence; semantic alignment pass</td><td><sup><a href="#s24">24</a></sup></td></tr>
+<tr><td><span class="dot" style="--c:var(--green)"></span><b>Stoop</b></td><td>NYC neighborhood explorer; Search for home hunters</td><td>Paused and parked by decision. Explore v1 live, Search scaffolded</td><td>Its own DuckDB, not the shared warehouse</td><td><sup><a href="#s25">25</a><a href="#s49">49</a></sup></td></tr>
+<tr><td><span class="dot" style="--c:var(--grey)"></span><b>Research tool</b></td><td>Streamlit profile of one metro</td><td>Legacy; its content was rebuilt as the Position notebooks</td><td><code>mart_intelligence</code>, <code>mart_area_explorer</code></td><td><sup><a href="#s26">26</a><a href="#s11">11</a></sup></td></tr>
+</tbody>
+</table>
+</div>
+<p class="small mute" style="margin-top:14px">Also planned: technical posts about the platform, each unlocked by a milestone such as "about 10 chart-a-day posts live" <sup><a href="#s10">10</a></sup>.</p>
+</div>
+</section>
+<section class="band soft" id="data">
+<div class="in">
+<h2>Data architecture: 27 source families, six layers, one local file</h2>
+<p class="dek">The data is the strongest part of the project. What's weak is how it gets built: the full rebuild is several hand-run scripts, not one command, and nothing runs on a schedule.</p>
+
+<h3 style="margin-top:28px">The layers, top to bottom</h3>
+<div class="stackd">
+<div style="--c:var(--grey)"><b>Sources</b><span>27 documented source families: ACS, BEA, BLS (QCEW, LAUS, OEWS), BFS, BPS, CBP, CHR, EPA (AQI, EJScreen, Smart Location), FEMA NRI, FHFA, HUD (CHAS, FMR), IRS migration and BMF, LEHD (LODES, QWI, J2J), OMB delineations, Opportunity Atlas, Social Capital Atlas, USDA, Zillow. Raw downloads stay on disk; there is no Bronze schema. <sup><a href="#s38">38</a><a href="#s1">1</a></sup></span><em>API keys in <code>.Renviron</code></em></div>
+<div style="--c:var(--blue)"><b>Staging · 230 tables</b><span>Data as the source shaped it: one table per source and geography, landed by 55 <code>get_&lt;source&gt;.R</code> scripts. No joins or contracts at this layer. <sup><a href="#s1">1</a><a href="#s35">35</a></sup></span><em><code>etl/staging/</code></em></div>
+<div style="--c:var(--blue)"><b>Silver · 102 tables</b><span>Standard grain and keys, validated against the tract backbone. ACS tables come as <code>_base</code>/<code>_kpi</code> pairs, and crosswalks are named <code>xwalk_&lt;from&gt;_&lt;to&gt;</code>. Built by 56 R scripts. <sup><a href="#s1">1</a></sup></span><em><code>etl/silver/</code></em></div>
+<div style="--c:var(--blue)"><b>Gold · 22 tables</b><span>Wide tables that cross topics, keyed on <code>(geo_level, geo_id, geo_name, year)</code> from the US down to tract and ZCTA. This is the main query target for every product. Written in DuckDB SQL first, R only where SQL gets awkward. <sup><a href="#s1">1</a></sup></span><em><code>etl/gold/*.sql</code></em></div>
+<div style="--c:var(--red)"><b>Marts · about 60 tables</b><span><code>mart_geography</code> (20, governed memberships and allocation weights), <code>mart_intelligence</code> (10, frames, trajectory, zones), plus marts owned by products: benchmarking (4), POI (4), Explanation Q1, Q2, Q3 and Q6, Area Explorer (2), housing (2). <code>geo</code> holds 10 display geometry tables. <sup><a href="#s1">1</a></sup></span><em>foundations loaders, program engines, products</em></div>
+<div style="--c:var(--amber)"><b>Semantic layer · 10 catalogs</b><span>Infrastructure catalogs (tables, metrics, joins, geography, points), intelligence (frame scoring models), and navigation (themes, questions, query templates, chart rules). This is the contract an agent walks to write SQL and pick a chart. <sup><a href="#s23">23</a></sup></span><em><code>semantic_layer/*.yml</code></em></div>
+</div>
+<p class="small mute">Points (POIs, OSM infrastructure, parcels) sit beside this stack. They are built in the program's POI and Infrastructure engines and join to Places through tract assignment. Stoop keeps its own copy in its own database. <sup><a href="#s1">1</a><a href="#s25">25</a></sup></p>
+<div class="scroll" style="margin-top:22px">
+<table class="stack">
+<thead><tr><th>Schema</th><th>Tables</th><th>Holds</th><th>Built by</th><th>Read by</th></tr></thead>
+<tbody>
+<tr><td><code>staging</code></td><td>230</td><td>Data as each source shaped it</td><td><code>etl/staging/</code></td><td>Silver builds</td></tr>
+<tr><td><code>silver</code></td><td>102</td><td>Standard keys; crosswalks</td><td><code>etl/silver/</code></td><td>Gold, some analyses, the panel</td></tr>
+<tr><td><code>gold</code></td><td>22</td><td>Wide tables at the standard grain</td><td><code>etl/gold/</code></td><td>Everything</td></tr>
+<tr><td><code>geo</code></td><td>10</td><td>Display geometries</td><td><code>seed_geo.R</code>, <code>etl/geo/</code></td><td>Visual library, Publisher, the program</td></tr>
+<tr><td><code>mart_geography</code></td><td>20</td><td>Identities, memberships, rollups, allocation weights</td><td><code>etl/geo/</code></td><td>The program, foundations</td></tr>
+<tr><td><code>mart_intelligence</code></td><td>10</td><td>Frame scores, Cross-Frame, trajectory, zones</td><td><code>foundations/loaders/</code>, time-series engine</td><td>The program, Area Explorer, research tool</td></tr>
+<tr><td><code>mart_benchmarking</code></td><td>4</td><td>Benchmark sets, members, metrics</td><td>Benchmarking engine</td><td><code>benchmarking_py</code>, the program</td></tr>
+<tr><td><code>mart_poi</code></td><td>4</td><td>Classified POIs, taxonomy, geography assignment</td><td>POI engine</td><td>The program</td></tr>
+<tr><td><code>mart_explanation_*</code></td><td>2–10 each</td><td>Per-question marts for Q1, Q2, Q3, Q6</td><td>Explanation analyses</td><td>The same analyses</td></tr>
+<tr><td><code>mart_area_explorer</code></td><td>2</td><td>App-serving CBSA profile and metrics</td><td><code>etl/mart_area_explorer/</code></td><td>Area Explorer, research tool</td></tr>
+<tr><td><code>mart_housing</code></td><td>2</td><td>Housing core metrics, overheating matrix</td><td>Two SQL files, run by hand</td><td>Publisher housing content</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small mute">Counts as of 29 September 2026. Standard grain: <code>(geo_level, geo_id, geo_name, year)</code>; tables at the same grain join without a catalog entry. Levels: US, region, division, state, CBSA, county, place, ZCTA, tract. CBSAs are derived from county membership. <sup><a href="#s1">1</a></sup></p>
+
+<div class="cols" style="margin-top:32px">
+<div>
+<h3>How much of the build is wired into one run</h3>
+<p class="small mute"><code>create_DB.R</code> calls itself the full build, but its script lists name only part of each layer. The other sources were seeded from the pre-monorepo database, or are run by hand. <sup><a href="#s36">36</a><a href="#s35">35</a></sup></p>
+<div class="bars" id="wired"></div>
+<p class="small mute">Also run separately: the Intelligence loaders that build <code>mart_intelligence</code>, the geography mart build, the program's engines, and the housing mart, which has no runner at all. <sup><a href="#s41">41</a><a href="#s1">1</a></sup></p>
+</div>
+<div>
+<h3>What already points toward automation</h3>
+<ul class="tight">
+<li><code>pipeline_manifest.yml</code> declares 103 steps with outputs and dependencies. It is documentation only; the next step it describes is a small runner that sorts and runs them. <sup><a href="#s37">37</a></sup></li>
+<li>The panel builder already validates keys, universe, nulls and schema drift against the prior release. That is the pattern to copy for Gold. <sup><a href="#s39">39</a></sup></li>
+<li>Panel Epic 7 calls for automated source checks. <sup><a href="#s14">14</a></sup></li>
+<li>Foundations names MotherDuck as the cloud warehouse any deployed app needs. <sup><a href="#s9">9</a></sup></li>
+<li>No tests cover the ETL. The tests that exist live in products and engines; on the ETL side there is one direction check for IRS migration. <sup><a href="#s42">42</a><a href="#s9">9</a></sup></li>
+</ul>
+</div>
+</div>
+
+</div>
+</section>
+<section class="band" id="semantic">
+<div class="in">
+<h2>The semantic layer: the contract between the data and everything that asks it</h2>
+<p class="dek">Ten YAML catalogs say what exists, what each metric means, how tables join, how metrics become scores, and how products surface questions and charts. Nothing downstream is supposed to hard-code a table or column name. <sup><a href="#s23">23</a></sup></p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Tier</th><th>Catalog</th><th>Lines</th><th>Answers</th></tr></thead>
+<tbody>
+<tr><td rowspan="5"><b>1 · Infrastructure</b></td><td><code>table_catalog.yml</code></td><td>1,394</td><td>Gold tables: grain, primary key, geography levels, columns</td></tr>
+<tr><td><code>metric_catalog.yml</code></td><td>3,696</td><td>Every queryable metric: source column, unit, themes, coverage, caveats</td></tr>
+<tr><td><code>join_catalog.yml</code></td><td>106</td><td>How tables join to each other and to the CBSA and tract spine</td></tr>
+<tr><td><code>geography_catalog.yml</code></td><td>314</td><td>Levels from US to tract, hierarchy ranks, vintages, approved rollups</td></tr>
+<tr><td><code>points_catalog.yml</code></td><td>63</td><td>Points source families; still sparse</td></tr>
+<tr><td><b>2 · Intelligence</b></td><td><code>intelligence_catalog.yml</code></td><td>1,087</td><td>Frame models: KPI polarity, model roles, weights, calibration status</td></tr>
+<tr><td rowspan="4"><b>3 · Navigation</b></td><td><code>theme_catalog.yml</code></td><td>474</td><td>Topic groupings by theme, for browsing</td></tr>
+<tr><td><code>question_catalog.yml</code></td><td>480</td><td>Canonical questions with structured query plans; few-shot examples for the parser</td></tr>
+<tr><td><code>query_templates.yml</code></td><td>154</td><td>Named SQL templates with required and optional slots</td></tr>
+<tr><td><code>chart_rules.yml</code></td><td>154</td><td>Chart type from question type, metric type and result shape</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small mute">Line counts measured on 14 December 2026. Tiers flow one way: a metric must exist in the metric catalog before a frame model or a question can reference it. <sup><a href="#s23">23</a></sup></p>
+
+<div class="cols" style="margin-top:28px">
+<div>
+<h3>How it compares with industry tools</h3>
+<p class="small mute">From the October review against dbt MetricFlow, Cube, LookML, Snowflake semantic views and the OSI spec <sup><a href="#s45">45</a></sup></p>
+<ul class="tight">
+<li><b>Ahead of most:</b> grain and join safety rules, geography as a first-class dimension, caveats and polarity an LLM can use, and questions paired with verified query plans, the pattern Snowflake and Databricks built into their text-to-SQL products.</li>
+<li><b>Maps cleanly:</b> the table catalog to dbt semantic models and Cube cubes; joins and geography to entities and relationships.</li>
+<li><b>Unusual but sensible:</b> the intelligence catalog works like an ML model registry.</li>
+</ul>
+</div>
+<div>
+<h3>What the review found missing</h3>
+<ul class="tight">
+<li><b>Nothing validates the catalogs.</b> 59 of 243 metrics point at five tables the table catalog never declares; 112 point at columns it doesn't list. <sup><a href="#s45">45</a></sup></li>
+<li><b>Metrics have no type, aggregation rule or vintage,</b> so that knowledge ends up hard-coded in the chatbot parser. <sup><a href="#s45">45</a></sup></li>
+<li><b>Columns and topics are described in two places.</b> <sup><a href="#s45">45</a></sup></li>
+<li><b>The review advises against adopting dbt</b> to get validation, because dbt would have to own the tables, and the R and Python loaders build them. <sup><a href="#s45">45</a></sup></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band soft" id="intel">
+<div class="in">
+<h2>The Intelligence Framework: about 200 KPIs into three answers per metro</h2>
+<p class="dek">Each frame gives a metro a cluster label (what kind of place is this), a composite percentile (how does it rank) and a peer set (what else is like it). All three frames run the same machinery, so the method is learned once and the outputs compare. Phases 0 to 7 are finished and live in <code>mart_intelligence</code>. <sup><a href="#s44">44</a><a href="#s12">12</a></sup></p>
+
+<div class="cols" style="margin-top:20px">
+<div>
+<h3>One pipeline for every frame</h3>
+<div class="flow">
+<div class="u">Universe<small>CBSAs of 100,000+ people. Never dropped for missing data; a weak KPI is imputed at the median or dropped instead</small></div>
+<div class="a">Standardize<small>z-scores; negative-polarity KPIs flipped for scoring only</small></div>
+<div class="a">Cluster in three passes<small>hierarchical to find k, K-Means at k for the published label, Gaussian mixture for soft membership</small></div>
+<div class="a">Score<small>KPI → topic → subject → frame composite → 0 to 100 percentile</small></div>
+<div class="a">Peers<small>cosine similarity on the same vectors, top 10 per frame</small></div>
+<div class="g">Benchmark<small>national, census division, and cluster peers</small></div>
+</div>
+<p class="small mute"><sup><a href="#s44">44</a></sup></p>
+</div>
+<div>
+<h3>The frames</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Frame</th><th>k</th><th>KPIs</th><th>Subjects</th></tr></thead>
+<tbody>
+<tr><td><b>Character</b></td><td>7</td><td>17</td><td>Demographics, Social Fabric</td></tr>
+<tr><td><b>Livability</b></td><td>6</td><td>26</td><td>Affordability, Health and Safety, Access and Infrastructure, Physical Environment</td></tr>
+<tr><td><b>Opportunity</b></td><td>6</td><td>20</td><td>Resident, Market and Investor, Business and Industry</td></tr>
+<tr><td><b>Cross-Frame</b></td><td>7</td><td>35</td><td>A fresh clustering on all three frames' vectors, not an average</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">Example labels: Character has Global Knowledge Capitals and Immigrant Growth Corridors. Opportunity has Superstar Knowledge Capitals and Industrial Rebound Markets. Cross-Frame has Sun Belt Opportunity Engines and Stable Affordable Heartland Markets. <sup><a href="#s44">44</a></sup></p>
+</div>
+</div>
+
+<div class="cols" style="margin-top:26px">
+<div class="find"><h3>Trajectory (Phase 6)</h3><p>Direction and speed of change, from a momentum pass and an outlier pass. Character and Livability use 5-year windows; Opportunity compares 1-year and 5-year windows to flag turn signals. The program's time-series engine holds a 50-metric panel. <sup><a href="#s44">44</a><a href="#s11">11</a></sup></p></div>
+<div class="find"><h3>Zones (Phase 7)</h3><p>Seven national tract types, so a "Knowledge Corridor" means the same thing in every market: Entry-Market Neighborhoods, Emerging Knowledge Districts, Knowledge Corridor, Established Residential, Mixed-Income Middle, Working Neighborhoods, Commercial Core. ZCTA rollups are for presentation. <sup><a href="#s44">44</a></sup></p></div>
+<div class="find"><h3>What can go in print</h3><p>Cluster labels and peer lists are cleared. Frame composite scores are held pending open decision 15. Zone type names can't print while marked draft. Three universes are in use: 401 CBSAs in the roadmap, 396 in the frame marts, 925 in zones. <sup><a href="#s7">7</a><a href="#s6">6</a><a href="#s44">44</a></sup></p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="program">
+<div class="in">
+<h2>The Deep Dive program: engines, analyses, issues</h2>
+<p class="dek">Work backward from the piece you want to publish, to the analysis that answers it, to the reusable engine underneath. The Intelligence Framework routes which analyses a market gets. <sup><a href="#s11">11</a></sup></p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Layer</th><th>What it is</th><th>Rule</th><th>What's there</th></tr></thead>
+<tbody>
+<tr><td><b>Engines</b></td><td>Reusable computation, each with a notebook, notes and a contract</td><td>Built only when an analysis calls it; promoted at two consumers</td><td>Benchmarking, Intelligence Framework, POI, Infrastructure, Geography, Time series and Commute sheds are implemented. Corridor Intelligence is paused.</td></tr>
+<tr><td><b>Analyses</b></td><td>Reusable notebooks, one question each, national or per market</td><td>Exploratory; no final outputs or locks</td><td>Position: Profile, Peers and Trajectory implemented; Internal Structure and Candidate scan planned. Explanation: Q1 to Q6, Regional Role, Catchment, Corridor read and Parcel watch, at mixed stages. Thematic: A1 to A10 are scaffolds.</td></tr>
+<tr><td><b>Issues</b></td><td>The published pieces</td><td>Own every lock-once decision; select from analyses</td><td>The NY series: Series Intro and Albany Part 1 published; Growth, Albany Part 2 under way. Richmond paused.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small mute"><sup><a href="#s11">11</a><a href="#s3">3</a></sup></p>
+
+<div class="cols" style="margin-top:26px">
+<div>
+<h3>The acts: what a full market issue covers</h3>
+<div class="flow">
+<div class="g">Verdict<small>written last, from all acts</small></div>
+<div class="a">Act 1 · Identity<small>who this market is: Profile, Peers</small></div>
+<div class="a">Act 2 · Engine and Fabric<small>why it works this way: the main explanatory workbench</small></div>
+<div class="a">Act 3 · Dynamics<small>how it is moving: Trajectory, time series</small></div>
+<div class="a">Act 4 · Opportunity Funnel<small>where the action is inside it: zones, corridors, job proximity</small></div>
+</div>
+<p class="small mute">The fixed spine keeps markets comparable: a verdict, a fingerprint radar with locked axes, an industry quadrant, benchmarked zone composition. <sup><a href="#s11">11</a><a href="#s46">46</a></sup></p>
+</div>
+<div>
+<h3>Routing: Position signals pick the analyses</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>Position signal</th><th>Routes to</th></tr></thead>
+<tbody>
+<tr><td>Divergence flag on a frame</td><td>Livability → Q1, Q4; Opportunity → Q5; Character → Q6</td></tr>
+<tr><td>Pattern flag</td><td>The Thematic entry that tests it, e.g. Environmental Risk Outlier → A3</td></tr>
+<tr><td>Diverging peer</td><td>A paired comparison; candidate featured peer</td></tr>
+<tr><td>Zone composition outlier</td><td>Internal Structure review</td></tr>
+<tr><td>Opportunity turn signal</td><td>Trajectory leads Act 3</td></tr>
+<tr><td>No strong signal</td><td>The default set</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small mute">Routing is a proposal you review, not an automated pipeline. <sup><a href="#s11">11</a></sup></p>
+</div>
+</div>
+
+<h3 style="margin-top:30px">As designed vs. as practiced in the NY series</h3>
+<p class="small mute">Designed <sup><a href="#s11">11</a></sup></p>
+<div class="path" style="--c:var(--grey)">
+<div>Position notebooks<small>Profile, Peers, Trajectory</small></div><em>→</em>
+<div class="x">Routing brief<small>review pending</small></div><em>→</em>
+<div>Explanation and Thematic analyses</div><em>→</em>
+<div>Issue assembles acts</div><em>→</em>
+<div>Substack</div>
+</div>
+<p class="small mute">Practiced: Series Intro, Albany Part 1, Growth <sup><a href="#s6">6</a><a href="#s33">33</a></sup></p>
+<div class="path" style="--c:var(--red)">
+<div>Outline<small>your vault</small></div><em>→</em>
+<div>Probe<small>test every number</small></div><em>→</em>
+<div>SQL for the piece<small>Gold, Silver, geo</small></div><em>→</em>
+<div>Exploration<small>reads, gate</small></div><em>→</em>
+<div>Visuals<small>drafts, gate</small></div><em>→</em>
+<div>Write and publish</div>
+</div>
+<p class="small">The NY pieces are standalone pieces in a state series, not four-act market issues. They draw on the program's engines selectively: 88% of their table reads go to Gold, Silver and geo, the rest to Intelligence peers and zones and to Explanation marts. <sup><a href="#s29">29</a><a href="#s33">33</a></sup></p>
+<div class="bars" id="reads"></div>
+</div>
+</section>
+
+<section class="band soft" id="how">
+<div class="in">
+<h2>How the products work, as three lines</h2>
+<p class="dek">Grouped the way you proposed: a question engine that answers fast, long-form analysis built on the same work with your curation, and data releases and dashboards.</p>
+
+<h3 style="margin-top:28px">1 · Question engine: Chart a Day and the chatbot</h3>
+<p>Both turn a question into SQL, a chart and a short read, and both use the semantic layer and the chart rules. They differ on who writes the SQL. <sup><a href="#s15">15</a><a href="#s19">19</a></sup></p>
+<div class="cols">
+<div>
+<p class="small mute">Chart a Day: an agent writes the SQL <sup><a href="#s19">19</a><a href="#s5">5</a></sup></p>
+<div class="flow">
+<div class="u">Backlog question<small><code>backlog.yaml</code>: template, geography, notes</small></div>
+<div class="a">sql_agent<small>reads the metric and table catalogs, writes DuckDB SQL, runs it read-only → <code>result.sql</code>, <code>result.csv</code></small></div>
+<div class="a">chart_request<small><code>chart_rules.yml</code> → ChartRequest → Python chart engine → PNG</small></div>
+<div class="a">social_copy<small>standalone post and thread opener</small></div>
+<div class="g">You review<small>status ran → reviewed → posted</small></div>
+</div>
+</div>
+<div>
+<p class="small mute">Chatbot: templates write the SQL <sup><a href="#s15">15</a><a href="#s17">17</a></sup></p>
+<div class="flow">
+<div class="u">Question in plain language</div>
+<div class="a">Parse<small>example match, then heuristics, then the LLM; asks back if fields are missing</small></div>
+<div class="a">Plan and generate<small>defaults, then an approved SQL template: ranking, trend, compare, distribution, benchmark, growth</small></div>
+<div class="a">Validate and run<small>read-only; approved tables, joins and fields only</small></div>
+<div class="a">Chart and answer<small>profile the result, pick a chart from the rules, render with the R library, write the answer text</small></div>
+</div>
+</div>
+</div>
+<p class="small mute">Today the two paths share no code: different SQL writers and different chart stacks (Python vs. R). Merging them means one engine with two modes. Curated mode lets the agent write SQL and keeps you in review. Public mode stays on validated templates. <sup><a href="#s16">16</a><a href="#s17">17</a></sup></p>
+
+<h3 style="margin-top:36px">2 · Long-form: the NY series path</h3>
+<p>The path Series Intro and Albany Part 1 took, and Growth is following now. Each step names its owner and the file it leaves behind. <sup><a href="#s6">6</a><a href="#s7">7</a><a href="#s30">30</a></sup></p>
+<div class="lane">
+<div class="you"><i>You</i><b>Outline</b><span>A one-page outline in the vault, settled before drafting (E15). It names questions from the Question Bank, not chart ideas (E5).</span></div>
+<div class="ag"><i>Agent</i><b>Orient and probe</b><span>Reads the repo context, data rules D1 to D5 and the print gates, then tests every number in the outline against the warehouse (R7) → Findings.</span></div>
+<div class="ag"><i>Agent</i><b>Build plan</b><span><code>&lt;PIECE&gt;_VISUALS_BUILD_PLAN.md</code>, organized by question set, with candidate views and the queries behind them.</span></div>
+<div class="gate"><i>Gate</i><b>You approve the question sets</b><span>and answer the open decisions or defer them.</span></div>
+<div class="ag"><i>Agent</i><b>Explore, one question set at a time</b><span><code>&lt;PIECE&gt;_EXPLORATION.py</code>: tables, then quick views from more than one angle, a check table, and dated draft sentences called Reads (R30, R31). SQL goes in <code>sql/</code>.</span></div>
+<div class="gate"><i>Gate</i><b>You pick the view for each claim</b><span>The exhibit table is filled in only now.</span></div>
+<div class="ag"><i>Agent</i><b>Build exhibits</b><span><code>&lt;PIECE&gt;_VISUALS.py</code>: settings cells, house style, a headless run, and a look at every PNG before reporting (R18, R21) → <code>output/drafts/</code>.</span></div>
+<div class="gate"><i>Gate</i><b>Review rounds</b><span>Dated reviews, a v2 beside the v1, settled choices moved to Locked decisions (R24, R25).</span></div>
+<div class="ag"><i>Agent</i><b>Finalize</b><span>Finals as PNG and SVG, plus a list of article edits where text and numbers disagree. The agent never edits the article (R26, R27).</span></div>
+<div class="you"><i>You</i><b>Write, edit, publish</b><span>Draft in the vault, one line-edit pass, Substack. Update the Question and Exhibit Banks in the same change.</span></div>
+</div>
+<p class="small mute">Data in: Gold, Silver and geo tables, Intelligence peers and zones, and hand-curated reference files with a source per row (R14). Where to speed up: the agent steps can run ahead to a first draft. The gates and the writing stay yours. <sup><a href="#s6">6</a><a href="#s33">33</a></sup></p>
+
+<h3 style="margin-top:36px">3 · Data releases and dashboards</h3>
+<div class="cols">
+<div>
+<p class="small mute">Metro and Micro Panel release <sup><a href="#s39">39</a><a href="#s14">14</a></sup></p>
+<div class="flow">
+<div class="u">Allowlist contract<small><code>config/tables.yml</code>, frozen after the lineage audit</small></div>
+<div class="a">Read<small>crosswalk from governed geography; fact tables through explicit SELECTs built from the allowlist</small></div>
+<div class="a">Validate<small>schema order, keys, nulls, CBSA universe, the held-back source boundary; diff against the prior manifest</small></div>
+<div class="a">Write<small>3 Parquet files, a bundled DuckDB, <code>manifest.json</code>, <code>coverage_report.md</code></small></div>
+<div class="g">Publish by hand<small>Zenodo DOI, public repo, Substack note</small></div>
+</div>
+</div>
+<div>
+<p class="small mute">Area Explorer dashboards <sup><a href="#s40">40</a><a href="#s24">24</a></sup></p>
+<div class="flow">
+<div class="u">Mart build<small><code>mart_cbsa_explorer.sql</code> → <code>mart_area_explorer</code>; plus <code>mart_intelligence</code></small></div>
+<div class="a">Shared layer<small><code>shared/</code>: DuckDB access, catalog-driven metric menus, benchmarks, map and chart components; apps hold no SQL</small></div>
+<div class="a">Three Streamlit apps<small>CBSA internal (with frames), CBSA public (metrics and benchmarks), county</small></div>
+<div class="g">Runs locally<small>a public deploy needs the cloud warehouse and the semantic alignment pass</small></div>
+</div>
+</div>
+</div>
+<p class="small mute">These two pair naturally. A release is a validated snapshot, and a public dashboard can be the way people browse it. Both get cheaper once the build is automated and hosted. <sup><a href="#s9">9</a><a href="#s14">14</a></sup></p>
+</div>
+</section>
+<section class="band" id="workflows">
+<div class="in">
+<h2>Six workflows; one runs as code end to end</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Workflow</th><th>Defined in</th><th>Form</th><th>Human gates</th><th>Last used</th></tr></thead>
+<tbody>
+<tr><td><b>ETL layer build</b></td><td><code>AGENTS.md</code> §5.1 <sup><a href="#s28">28</a></sup></td><td>Rules, plus R scripts per source</td><td>Inspect staging before Silver</td><td>Oct 2026: ACS and IRS fixes <sup><a href="#s9">9</a></sup></td></tr>
+<tr><td><b>Engine promotion</b></td><td>Program §5 <sup><a href="#s11">11</a></sup></td><td>Rule only</td><td>Two consumers, unchanged</td><td>Not yet applied; POI is the first candidate <sup><a href="#s9">9</a></sup></td></tr>
+<tr><td><b>Issue visuals</b></td><td><code>VISUALS_BUILD_RULES.md</code> <sup><a href="#s6">6</a></sup></td><td>Doc: 6 phases, 34 rules</td><td>A stop at every phase</td><td>Dec 2026: Growth plan <sup><a href="#s8">8</a></sup></td></tr>
+<tr><td><b>Chart a Day</b></td><td>Backlog, queue CLI, 3 prompt skills <sup><a href="#s15">15</a><a href="#s19">19</a></sup></td><td>Prompts pasted by hand</td><td>ran → reviewed → posted</td><td>Jul 2026</td></tr>
+<tr><td><b>Panel release</b></td><td><code>build_release.py</code> <sup><a href="#s14">14</a></sup></td><td>Code with validation</td><td>Lineage audit; coverage-change flag</td><td>Sep 2026: v2026.1</td></tr>
+<tr><td><b>Chatbot Q&amp;A</b></td><td><code>orchestrator.py</code> <sup><a href="#s17">17</a></sup></td><td>Code, local only</td><td>QA batch review</td><td>Paused Jul 2026 <sup><a href="#s3">3</a></sup></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="band soft" id="agents">
+<div class="in">
+<h2>Agent work exists at four levels, in three places</h2>
+<p>The bar shows maturity: document → prompt → code → automated.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Agent or skill</th><th>What it does</th><th>Maturity</th><th>Where</th></tr></thead>
+<tbody id="agentRows"></tbody>
+</table>
+</div>
+<div class="cols" style="margin-top:28px">
+<div class="find"><h3>The target, as the docs imply it</h3><p><b>Builder agents</b> for ETL, engines and data handoffs, governed by <code>AGENTS.md</code>. <b>Editorial agents</b> for the probe, visuals, checks and posts, with gates for you. <b>Runtime agents</b> such as the chatbot, which need a cloud warehouse. All three read the semantic layer <sup><a href="#s23">23</a><a href="#s28">28</a></sup>.</p></div>
+<div class="find r"><h3>The gap</h3><p>The editorial tier carries the products you care most about, and it's the least built: its main workflow is a document, and the Chart a Day skills are prompts pasted by hand. The work plan takes this up. <sup><a href="#s6">6</a><a href="#s19">19</a></sup></p></div>
+</div>
+</div>
+</section>
+<section class="band" id="folders">
+<div class="in">
+<h2>Where everything lives</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Folder</th><th>What it is</th><th>Status</th><th>Reads from</th></tr></thead>
+<tbody>
+<tr><td><code>foundations/</code></td><td>ETL, warehouse, semantic layer, data dictionary, visual library, loaders</td><td>Active</td><td>Public sources</td></tr>
+<tr><td><code>metro-deep-dive-program/</code></td><td>Engines, analyses and issues, including the NY series</td><td>Active</td><td>Gold, Silver, geo, Intelligence, geography; its own POI, benchmarking and Explanation marts</td></tr>
+<tr><td><code>public-cbsa-panel/</code></td><td>Release workspace for the Metro and Micro Panel</td><td>Active</td><td>Three Gold tables, two Silver crosswalks</td></tr>
+<tr><td><code>exploration/</code></td><td>Analysis before it's standardized; the Intelligence Framework's build record</td><td>Active</td><td>Warehouse</td></tr>
+<tr><td><code>publisher/</code></td><td>Chatbot, Chart a Day, editorial content</td><td>Paused</td><td>Gold, housing mart, geo, semantic layer, visual library</td></tr>
+<tr><td><code>area-explorer/</code></td><td>Streamlit dashboards</td><td>Paused</td><td>Gold, Area Explorer mart, Intelligence</td></tr>
+<tr><td><code>stoop/</code></td><td>NYC neighborhood explorer</td><td>Paused, parked</td><td>Its own DuckDB</td></tr>
+<tr><td><code>metro-deep-dive/</code></td><td>Legacy Deep Dive tree; the research tool and some code the program still uses</td><td>Legacy</td><td>Gold, Silver, geo, Intelligence</td></tr>
+<tr><td><code>docs/</code></td><td>Status, roadmap, overview, architecture, glossary, decisions, methodology, this review</td><td>Active</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p class="small mute">Python environments: <code>.venv-marimo</code> (pandas 3) for program notebooks, <code>.venv312</code> (pandas 2.2) for Publisher and the chart engine, <code>area-explorer/.venv</code> for the apps. R uses the system install. <sup><a href="#s2">2</a><a href="#s1">1</a><a href="#s49">49</a></sup></p>
+</div>
+</section>
+<section class="band soft" id="gaps">
+<div class="in">
+<h2>Known gaps and loose ends</h2>
+<div class="cols">
+<div class="find r"><h3>Local-only warehouse</h3><p>The 19 GB DuckDB file lives on one machine. Every deployed product, and any runtime agent, waits on a cloud warehouse <sup><a href="#s1">1</a><a href="#s9">9</a></sup>.</p></div>
+<div class="find r"><h3>Different universes</h3><p>Intelligence covers 401 CBSAs in the roadmap, 396 in the frame marts and 925 in zones. Only 14 of 27 NY CBSAs have frame peers <sup><a href="#s1">1</a><a href="#s8">8</a></sup>.</p></div>
+<div class="find"><h3>Points built twice</h3><p>POIs are built in the program's POI engine and, separately, inside Stoop's own database <sup><a href="#s1">1</a><a href="#s25">25</a></sup>.</p></div>
+<div class="find"><h3>Semantic drift</h3><p>The semantic alignment pass is pending, and the chatbot doesn't use the theme and question catalogs yet <sup><a href="#s9">9</a><a href="#s12">12</a></sup>.</p></div>
+<div class="find"><h3>Two of everything</h3><p>Two chart stacks (R and Python), three Python environments split between pandas 2 and 3, and two agent ecosystems (Codex and Claude Code) <sup><a href="#s2">2</a><a href="#s20">20</a><a href="#s27">27</a></sup>.</p></div>
+<div class="find"><h3>Stale or orphaned docs</h3><p><code>build_sequence.md</code> has fallen behind <sup><a href="#s3">3</a></sup>. <code>mart_explanation_q6</code> has no builder in the repo <sup><a href="#s1">1</a></sup>. Two published visuals notebooks haven't been rerun since the restructure <sup><a href="#s7">7</a></sup>.</p></div>
+</div>
+</div>
+</section>
+<section class="band dark" id="sources">
+<div class="in">
+<h2>Sources</h2>
+<p class="dek">Links open the file on GitHub at <code>main</code>. Items 32, 33 and 42 are counts I ran on the repo; line counts in the semantic layer table were measured on 14 December. The article text and outlines live in your vault, outside the repo, so this review doesn't cite them.</p>
+<ol class="src" id="srcList"></ol>
+</div>
+</section>
+
+
+<script>
+{
+const G='https://github.com/dberle22/patterns-in-place/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const src=[
+['docs/ARCHITECTURE.md','Warehouse schemas and table counts as of 2026-09-29, folder dependencies, open items'],
+['README.md','Folder map, area status, Python environments'],
+['docs/STATUS.md','Status per area, updated 2026-11-02'],
+['metro-deep-dive-program/issues/ny_state/question_bank.md','NY question readiness: 62 question rows, 43 marked Ready'],
+['publisher/chart_a_day/backlog.yaml','Chart a Day queue: 28 ran, 10 ready, none posted'],
+['metro-deep-dive-program/issues/VISUALS_BUILD_RULES.md','Issue visuals workflow: phases, gates, rules R1 to R34'],
+['metro-deep-dive-program/issues/ny_state/upstate_downstate_repo_context.md','NY series entry doc: current task, open issues, data and print rules'],
+['metro-deep-dive-program/issues/ny_state/rankings_and_analyses/growth/GROWTH_VISUALS_BUILD_PLAN.md','Growth piece plan and Phase 0 findings, 2026-12-02'],
+['foundations/ROADMAP.md','Foundations: pulled by consumers; fixes, candidates, cloud warehouse'],
+['docs/strategy/PUBLISHING.md','Publishing streams, gated technical posts, the weekly question'],
+['metro-deep-dive-program/metro_deep_dive_program.md','Engines, analyses, issues; routing; promotion rule'],
+['docs/ROADMAP.md','Now, next, later; blockers for paused areas'],
+['docs/OVERVIEW.md','What we are building, layer model, principles'],
+['public-cbsa-panel/README.md','Panel v2026.1 contract and release sequence'],
+['publisher/README.md','Publisher structure: chatbot, runner, frontend, QA, content'],
+['publisher/PUBLISHER_ROADMAP.md','Chart engine milestones CE-0 to CE-9, decisions'],
+['publisher/chatbot/orchestrator.py','Chatbot pipeline: parse, plan, SQL, validate, execute, chart, answer'],
+['publisher/chatbot/llm/provider.py','LLM provider: OpenAI-compatible APIs (Ollama, Groq)'],
+['publisher/chart_a_day/skills','Prompt skills: sql_agent, chart_request, social_copy','tree'],
+['.codex/skills','Repo skills for Codex: chart-question-generator, metro-explorer-section-spec','tree'],
+['metro-deep-dive-program/analyses/explanation/q4_daily_needs/EXPLANATION_Q4_NEXT_AGENT_PROMPT.md','Q4 handoff brief for the next agent'],
+['metro-deep-dive-program/analyses/explanation/q6_one_metro','Q6 handoff briefs (4) and the LODES OD agent scope','tree'],
+['foundations/semantic_layer/README.md','Semantic layer tiers and catalogs'],
+['area-explorer/README.md','Area Explorer apps and open questions'],
+['stoop/README.md','Stoop: own DuckDB, Explore v1 live'],
+['metro-deep-dive/README.md','Legacy tree: what is still depended on'],
+['docs/strategy/TELEMETRY_SPEC.md','Benchmarking AI coding assistants on this repo'],
+['AGENTS.md','Agent rules: ETL workflow, paths, orientation'],
+['docs/decisions/2026-09_ny-series-first.md','Decision: the NY series is the first Deep Dive work'],
+['metro-deep-dive-program/issues/ny_state/README.md','NY folder layout; Albany Part 2 files'],
+['foundations/visual_library/chart_engine_py/chart_engine/skills/question_to_chart_request.md','Question to chart request skill spec'],
+['commits/main','Analysis: git log on main, May to Dec 2026, files changed per top-level folder per month','raw'],
+['metro-deep-dive-program/issues/ny_state','Analysis: schema.table references in the .sql and .py files under ny_state (gold 46, silver 34, geo 20, mart_explanation 6, mart_intelligence 6, mart_geography 2)','tree'],
+['metro-deep-dive-program/issues/ny_state/NY_STATEWIDE_DATA_BUILD_PLAN.md','Statewide POI and OSM build; notebook fixes deferred'],
+['foundations/etl/README.md','How the ETL runs: create_DB.R, build_silver.R, layer folders'],
+['foundations/etl/create_DB.R','The full-build script: 18 staging, 42 Silver and 21 Gold steps listed'],
+['foundations/etl/pipeline_manifest.md','Manifest of 103 declared steps; documentation only, runner specified'],
+['foundations/data_dictionary/sources','Source family docs (27)','tree'],
+['public-cbsa-panel/BUILD.md','Panel release builder: read, validate, compare, write'],
+['area-explorer/AREA_EXPLORER_ROADMAP.md','Area Explorer spec: apps, shared query layer, deployment'],
+['foundations/loaders','Intelligence loaders that build mart_intelligence','tree'],
+['metro-deep-dive-program','Analysis: test_*.py files by folder; none under foundations/etl','tree'],
+['docs/GLOSSARY.md','Shared vocabulary: geography, warehouse, frames, program'],
+['docs/methodology/intelligence_framework/intelligence_framework_overview.md','Intelligence Framework: universe, pipeline, frames, trajectory, zones'],
+['foundations/semantic_layer/SEMANTIC_LAYER_REVIEW.md','Semantic layer review against dbt, Cube, LookML, Snowflake, OSI (2026-10)'],
+['docs/decisions/2026-07_deep-dive-fixed-spine.md','Decision: the fixed spine'],
+['docs/decisions/2026-06_metro-deep-dive-audience.md','Decision: the Deep Dive audience'],
+['docs/decisions/2026-06_three-intelligence-frames.md','Decision: three frames, one shared method'],
+['docs/decisions/2026-12_park-stoop.md','Decision: Stoop is parked; the three product lines (2026-12-14)']
+];
+document.getElementById('srcList').innerHTML=src.map(([p,d,k],i)=>{
+  const url=k==='raw'?G+p:G+(k==='tree'?'tree/main/':'blob/main/')+p;
+  return `<li id="s${i+1}"><a href="${esc(url)}"><code>${esc(p)}</code></a>. ${esc(d)}</li>`;
+}).join('');
+
+
+const reads=[['Gold',46,'var(--blue)'],['Silver',34,'var(--blue)'],['geo',20,'var(--blue)'],['Intelligence',6,'var(--red)'],['Explanation marts',6,'var(--red)'],['Geography mart',2,'var(--red)']];
+document.getElementById('reads').innerHTML=reads.map(([n,v,c])=>`<div class="row" style="grid-template-columns:130px minmax(0,1fr) 40px"><span>${n}</span><div class="track"><i style="width:${v/46*100}%;background:${c}"></i></div><span class="n">${v}</span></div>`).join('');
+
+const wired=[['Staging scripts',18,55],['Silver scripts',42,56],['Gold SQL files',21,24],['Manifest steps runnable',0,103]];
+document.getElementById('wired').innerHTML=wired.map(([n,w,t])=>`<div class="row" style="grid-template-columns:150px minmax(0,1fr) 64px"><span>${n}</span><div class="track" style="background:var(--grey)"><i style="width:${w/t*100}%;background:var(--blue)"></i></div><span class="n">${w} of ${t}</span></div>`).join('');
+const agents=[
+['Chatbot orchestrator','Runtime NL → SQL → chart → answer over the semantic layer',3,'var(--amber)','publisher/chatbot',[17,18]],
+['Question → chart request','Picks chart type and field mapping from chart rules',3,'var(--amber)','chart engine',[31]],
+['Chart a Day skills (3)','SQL, chart and social copy prompts; SDK wiring planned at CE-4',2,'var(--amber)','publisher/chart_a_day/skills',[19,16]],
+['Repo skills (2)','Backlog question generator; explorer section spec, which targets the legacy tree',2,'var(--grey)','.codex/skills',[20,28]],
+['Issue visuals rules','The NY production workflow, "written so it can become a skill"',1,'var(--red)','issues/',[6]],
+['Handoff briefs (6)','One-off agent missions for Q4, Q6 and the LODES OD ingest',1,'var(--blue)','analyses/explanation',[21,22]],
+['Telemetry spec','Benchmark Codex vs. Claude Code on repo tasks',1,'var(--grey)','docs/strategy',[27]]
+];
+document.getElementById('agentRows').innerHTML=agents.map(([n,d,lv,c,w,s])=>`<tr><td><b>${n}</b></td><td>${d} <sup>${s.map(k=>`<a href="#s${k}">${k}</a>`).join('')}</sup></td><td><div class="ladder" style="--c:${c}" aria-label="maturity ${lv} of 4">${[1,2,3,4].map(k=>`<i class="${k<=lv?'on':''}"></i>`).join('')}</div></td><td><code>${w}</code></td></tr>`).join('');
+}
+</script>
+</body>
+</html>

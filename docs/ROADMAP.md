@@ -33,7 +33,7 @@ The Intelligence Framework (phases 0–7) is finished: CBSA frames, Cross-Frame,
 
 - **Resume Publisher.** Chart a day as the heartbeat, fed by Deep Dive pieces; technical posts as their gates clear.
 - **Resume Area Explorer.** Verify the internal app; a public deploy needs the semantic layer alignment pass and a cloud-hosted warehouse.
-- **Resume Stoop.** v2 planning; Stoop Search waits on a product decision and listings data.
+- **Resume Stoop** (parked by [decision](decisions/2026-12_park-stoop.md) on 2026-12-14). v2 planning; Stoop Search waits on a product decision and listings data.
 - **Richmond** (paused), and formalizing what proved reusable across the New York series.
 
 ## Resuming a paused area

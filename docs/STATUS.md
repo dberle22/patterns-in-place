@@ -13,7 +13,7 @@ One row per area. Update this when an area changes status or finishes a mileston
 | `metro-deep-dive/` | Legacy | Retiring into the program. Still live: the research tool, and `metro-area-explorer/` code the program depends on. | Nothing now. Reviewing and archiving it is a separate future project; its README lists what's still depended on | [README.md](../metro-deep-dive/README.md) |
 | `area-explorer/` | Paused since 2026-07 | Internal CBSA app (Phase 1) fully built but never verified end to end. Public app, county explorer and zone layer not started. | On return: one end-to-end verification run of the internal app | [AREA_EXPLORER_ROADMAP.md](../area-explorer/AREA_EXPLORER_ROADMAP.md) |
 | `publisher/` | Paused since 2026-07 | Chart a day ran 28 questions (q001–q028). Chatbot works locally, not deployed. Housing and vacancy content drafted, not published. | On return: restart chart a day from [PUBLISHING.md](strategy/PUBLISHING.md) | [PUBLISHER_ROADMAP.md](../publisher/PUBLISHER_ROADMAP.md) |
-| `stoop/` | Paused since 2026-06 | Stoop Explore v1 is live (NYC). Stoop Search is scaffolded only. | On return: v2 planning | [current_backlog.md](../stoop/docs/planning/current_backlog.md) |
+| `stoop/` | Paused since 2026-06; [parked](decisions/2026-12_park-stoop.md) 2026-12-14 | Stoop Explore v1 is live (NYC). Stoop Search is scaffolded only. | On return: v2 planning | [current_backlog.md](../stoop/docs/planning/current_backlog.md) |
 
 ## Open status questions
 

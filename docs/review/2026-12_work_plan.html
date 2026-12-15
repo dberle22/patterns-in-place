@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patterns in Place work plan</title>
+<meta name="claude:search" content="A phased work plan for the Patterns in Place data platform: restart a daily chart series from published New York articles, finish the next article, then build a semantic layer track and a steady data release schedule, with build automation and cloud hosting later. Milestones carry build steps, done-when criteria and sizes, drawn as a transit-map roadmap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#eef0f3);--mute:light-dark(#596170,#9aa3b2);--rule:light-dark(#e2e5ea,#272c35);--soft:light-dark(#f3f4f6,#161a21);--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--amberT:light-dark(#b07a00,#ffc640);--green:#00a05a;--grey:light-dark(#b9bec7,#4a515d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Figtree,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:800}
+h1{font-size:clamp(32px,5vw,52px);max-width:20ch}
+h2{font-size:clamp(26px,3.4vw,38px);max-width:28ch}
+h3{font-size:19px;line-height:1.25}
+p{margin:0 0 1em;max-width:70ch}
+a{color:inherit;text-decoration-color:var(--grey);text-underline-offset:2px}
+sup a{font-size:12px;font-weight:600;color:var(--blue);text-decoration:none;padding:0 1px}
+.dek{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:64ch}
+.soft{background:var(--soft)}
+.dark{background:#111418;color:#eef0f3}
+.dark .dek{color:#aab2bf}
+.mute{color:var(--mute)}
+.small{font-size:14.5px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:6px 20px;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-weight:600;font-size:15px;white-space:nowrap}
+nav a{flex:none;text-decoration:none}nav a:hover{color:var(--red)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:2}}
+.map{margin-top:26px}
+.map svg{display:block;width:100%;min-width:820px;height:auto}
+.map text{font-family:Figtree,system-ui,sans-serif;fill:currentColor}
+.map .l{fill:none;stroke-width:9;stroke-linecap:round}
+.map .d{stroke-dasharray:2 16}
+.map .tb{font-size:13px;font-weight:800}.map .t{font-size:12.5px}.map .tm{font-size:12px;opacity:.65}
+.map circle{stroke-width:4}
+figcaption{font-size:14.5px;color:var(--mute);margin-top:10px;max-width:84ch}
+.phase{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:26px}
+.phase>div{border-top:6px solid var(--c);padding-top:12px}
+.phase b{display:block;font-size:18px}
+.phase span{font-size:15px;color:var(--mute)}
+.track{margin-top:34px}
+.track>h3{display:flex;align-items:center;gap:10px;font-size:22px}
+.track>h3::before{content:"";width:28px;height:9px;border-radius:5px;background:var(--c)}
+.track>p{color:var(--mute)}
+.ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:14px}
+.m{background:var(--bg);border-left:6px solid var(--c);padding:16px 18px}
+.soft .m{background:var(--bg)}
+.band:not(.soft) .m{background:var(--soft)}
+.m header{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.m h4{margin:0;font-size:17.5px;line-height:1.25}
+.m .id{font-weight:800;color:var(--c);margin-right:6px}
+.m .sz{font-size:13px;font-weight:600;color:var(--mute);border:1px solid var(--rule);border-radius:20px;padding:1px 9px;white-space:nowrap}
+.m p{font-size:15px;margin:8px 0}
+.m ol{margin:6px 0 10px;padding-left:20px;font-size:15px}
+.m li{margin-bottom:5px}
+.m .done{font-size:14.5px;border-top:1px solid var(--rule);padding-top:8px;margin:0}
+.m .done b{color:var(--c)}
+.gate{font-weight:700;color:var(--red)}
+code{font-size:.9em;overflow-wrap:anywhere;background:var(--soft);padding:1px 4px;border-radius:3px}
+.band:not(.soft) .m code{background:var(--bg)}
+.dark code{background:#232832}
+.exit{margin-top:22px;padding:16px 18px;border:2px dashed var(--c);font-size:15.5px}
+.exit b{color:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px}
+.find{border-top:3px solid var(--ink);padding-top:12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;margin:22px 0 8px}
+.fig b{display:block;font-size:clamp(30px,3.6vw,42px);font-weight:800;line-height:1}
+.fig span{display:block;font-size:14.5px;color:var(--mute);margin-top:6px;max-width:24ch}
+.bars{margin:18px 0 6px;display:grid;gap:7px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px}
+.bt{display:flex;height:22px}.bt i{display:block;height:100%}
+.row .n{text-align:right;color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:10px}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.find.r{border-color:var(--red)}
+.sess{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:16px}
+.sess>div{background:var(--bg);border:2px solid var(--ink);padding:16px 18px}
+.sess i{font-style:normal;font-size:13px;font-weight:700;color:var(--red)}
+.sess b{display:block;font-size:18px;margin:4px 0 6px;line-height:1.25}
+.sess p{font-size:15px;margin:0}
+ol.src{columns:2 380px;column-gap:40px;padding-left:28px;font-size:14px}
+ol.src li{margin-bottom:6px;break-inside:avoid}
+ol.src code{background:none;padding:0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="in">
+<p class="mute small">Patterns in Place · work plan · updated 14 December 2026 with your decisions · companion to <a href="2026-12_architecture.html">architecture and framing</a></p>
+<h1>Get the writing and the charts moving, then the releases, then the plumbing.</h1>
+<p class="dek">Three phases in the order you set. Phase 1 restarts Chart a Day from the New York pieces and finishes the Growth article. Phase 2 adds warehouse questions, a semantic layer track for your career, and a regular release schedule. Build automation and cloud hosting wait for Phase 3, because the source data changes slowly.</p>
+
+<figure class="map">
+<div class="scroll">
+<svg viewBox="0 0 1000 400" role="img" aria-label="Roadmap drawn as a transit map across three phases. The NY writing line runs from the Growth ranking through Growth published, Albany Part 2 and What Is Upstate. The Chart a Day line runs from an NY exhibit queue to ten posts live, then warehouse questions. Semantic layer and data release lines start in Phase 2. A dashed build and host line sits in Phase 3.">
+<g stroke="var(--grey)" stroke-width="1.5" stroke-dasharray="4 6"><path d="M400 34V390"/><path d="M760 34V390"/></g>
+<text x="30" y="24" class="tb">Phase 1 · Restart the rhythm</text>
+<text x="420" y="24" class="tb">Phase 2 · Stabilize and widen</text>
+<text x="780" y="24" class="tb">Phase 3 · Later</text>
+
+<path class="l" stroke="var(--red)" d="M30 80H900"/>
+<text x="30" y="62" class="tb" style="fill:var(--red)">NY writing</text>
+<g stroke="var(--red)" fill="var(--bg)"><circle cx="130" cy="80" r="9"/><circle cx="220" cy="80" r="9"/><circle cx="300" cy="80" r="9"/><circle cx="375" cy="80" r="12" fill="var(--red)"/><circle cx="520" cy="80" r="9"/><circle cx="650" cy="80" r="9"/><circle cx="860" cy="80" r="9"/></g>
+<g text-anchor="middle" class="t"><text x="130" y="106">Ranking</text><text x="220" y="62">Peers, maps</text><text x="300" y="106">PEP ingest</text><text x="375" y="58" class="tb">Growth out</text><text x="520" y="106">Albany Part 2</text><text x="650" y="62">What Is Upstate</text><text x="860" y="106">Next pieces</text></g>
+
+<path class="l" stroke="var(--amber)" d="M30 150H900"/>
+<text x="30" y="132" class="tb" style="fill:var(--amberT)">Chart a Day</text>
+<g stroke="var(--amber)" fill="var(--bg)"><circle cx="130" cy="150" r="9"/><circle cx="220" cy="150" r="9"/><circle cx="300" cy="150" r="12" fill="var(--amber)"/><circle cx="375" cy="150" r="9"/><circle cx="520" cy="150" r="9"/><circle cx="650" cy="150" r="9"/><circle cx="860" cy="150" r="9"/></g>
+<g text-anchor="middle" class="t"><text x="130" y="176">NY queue</text><text x="220" y="132">Exhibit to post</text><text x="300" y="176" class="tb">10 posts live</text><text x="375" y="132">Skills</text><text x="520" y="176">Warehouse questions</text><text x="650" y="132">One render stack</text><text x="860" y="176">Auto-post</text></g>
+
+<path class="l" stroke="var(--blue)" d="M420 220H760"/>
+<text x="420" y="202" class="tb" style="fill:var(--blue)">Semantic layer</text>
+<g stroke="var(--blue)" fill="var(--bg)"><circle cx="480" cy="220" r="9"/><circle cx="585" cy="220" r="9"/><circle cx="660" cy="220" r="12" fill="var(--blue)"/><circle cx="745" cy="220" r="9"/></g>
+<g text-anchor="middle" class="t"><text x="480" y="246">Validator</text><text x="590" y="202">Metric types</text><text x="660" y="246" class="tb">Tech posts</text><text x="745" y="202">MCP server</text></g>
+
+<path class="l" stroke="currentColor" d="M420 290H900"/>
+<text x="420" y="272" class="tb">Data releases</text>
+<g stroke="currentColor" fill="var(--bg)"><circle cx="480" cy="290" r="9"/><circle cx="585" cy="290" r="9"/><circle cx="660" cy="290" r="12" fill="currentColor"/><circle cx="745" cy="290" r="9"/><circle cx="860" cy="290" r="9"/></g>
+<g text-anchor="middle" class="t"><text x="480" y="316">Tag v2026.1</text><text x="590" y="272">First analysis</text><text x="660" y="316" class="tb">Release calendar</text><text x="745" y="272">Vintage check</text><text x="860" y="316">v2 release</text></g>
+
+<path class="l d" stroke="var(--grey)" d="M790 360H965"/>
+<text x="780" y="342" class="tb mute">Build and host</text>
+<g stroke="var(--grey)" fill="var(--bg)"><circle cx="830" cy="360" r="9"/><circle cx="945" cy="360" r="9"/></g>
+<g text-anchor="middle" class="t"><text x="830" y="386">Runner, checks</text><text x="935" y="386">Cloud, apps</text></g>
+</svg>
+</div>
+<figcaption>Each line is a track and each station is a milestone. Big filled stations are the outcomes each phase is built around: Growth published, 10 posts live, the first technical posts and a release calendar. Phase boundaries are set by exit criteria, not dates.</figcaption>
+</figure>
+
+<div class="phase">
+<div style="--c:var(--red)"><b>Phase 1: Restart the rhythm</b><span>Exit: Growth is published, 10 or more Chart a Day posts are live, and the posting cadence has held for 4 weeks in a row.</span></div>
+<div style="--c:var(--blue)"><b>Phase 2: Stabilize and widen</b><span>Exit: a second NY piece is out, warehouse questions are in the post mix, the semantic validator runs, and a release calendar is published.</span></div>
+<div style="--c:var(--grey)"><b>Phase 3: Later</b><span>Starts when a product needs the build to be repeatable or hosted: a public chatbot, a public dashboard, or a release refresh.</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#start">Starting point</a><a href="#p1">Phase 1</a><a href="#p2">Phase 2</a><a href="#p3">Phase 3</a><a href="#decide">Decisions</a><a href="#sessions">Sessions to come back to</a><a href="#measure">Measures</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="start">
+<div class="in">
+<h2>Starting point: the platform is ahead of the pipeline that turns it into writing</h2>
+<p class="dek">Why the plan is ordered this way. The full picture of what exists is in <a href="2026-12_architecture.html">architecture and framing</a>.</p>
+<div class="figs">
+<div class="fig"><b>354</b><span>warehouse tables across staging, Silver and Gold <sup><a href="#s22">22</a></sup></span></div>
+<div class="fig"><b>3</b><span>public outputs: Series Intro, Albany Part 1, panel v2026.1 <sup><a href="#s23">23</a></sup></span></div>
+<div class="fig"><b>43 of 62</b><span>NY series questions marked Ready to answer today <sup><a href="#s24">24</a></sup></span></div>
+<div class="fig"><b>28 / 0</b><span>Chart a Day questions run / marked posted <sup><a href="#s1">1</a></sup></span></div>
+</div>
+<h3 style="margin-top:26px">Files changed per month, by area</h3>
+<div class="bars" id="effort"></div>
+<div class="key" id="effortKey"></div>
+<p class="small mute" style="margin-top:10px">Platform work in June, Publisher's chart engine in July, the legacy Deep Dive in August, the new program in September, the NY series from late October. A rough proxy for attention, not hours. <sup><a href="#s25">25</a></sup></p>
+<div class="cols" style="margin-top:26px">
+<div class="find"><h3>Data is not the bottleneck</h3><p>Most NY questions are ready, and the Growth probe found the data holds for all 27 NY CBSAs. The gaps are narrow and specific to pieces. <sup><a href="#s24">24</a><a href="#s7">7</a></sup></p></div>
+<div class="find r"><h3>The working pipeline is a document</h3><p>The visuals workflow is 6 phases and 34 rules in a markdown file, written to become a skill but not yet one. <sup><a href="#s6">6</a></sup></p></div>
+<div class="find r"><h3>Charts never reached the feed</h3><p>Chart a Day ran 28 questions with none marked posted, and nothing connects it to the published pieces yet. <sup><a href="#s1">1</a><a href="#s5">5</a></sup></p></div>
+<div class="find"><h3>The build can wait</h3><p>The full rebuild isn't one command yet, but sources update slowly. Analytics and writing come first, by your call. <sup><a href="#s15">15</a></sup></p></div>
+</div>
+</div>
+</section>
+
+<section class="band soft" id="p1">
+<div class="in">
+<h2>Phase 1: Restart Chart a Day from the NY pieces, and finish Growth</h2>
+<p class="dek">Two tracks running side by side. The charts already exist in the two published pieces, so Chart a Day can restart without new SQL. Growth follows the seven epics already in its build plan.</p>
+
+<div class="track" style="--c:var(--amber)">
+<h3>Track A · Chart a Day from the NY pieces</h3>
+<p>The queue, runner and three prompt skills already exist; 28 warehouse questions ran in July, and none is marked posted. Series Intro has 6 draft exhibits and Albany Part 1 has 13. <sup><a href="#s1">1</a><a href="#s9">9</a><a href="#s10">10</a></sup></p>
+<div class="ms">
+<div class="m" style="--c:var(--amberT)">
+<header><h4><span class="id">A1</span>NY exhibit queue</h4><span class="sz">Small</span></header>
+<p>Turn exhibits from the published pieces into queue entries.</p>
+<ol>
+<li>Go through the 19 draft exhibits. Keep the ones whose title states a claim and that read without the article (R2, R20). Aim for 10 to 12. <sup><a href="#s6">6</a></sup></li>
+<li>Add an exhibit entry type to <code>backlog.yaml</code>: <code>source: ny_series</code>, <code>piece</code>, <code>exhibit_id</code>, <code>asset_path</code>, <code>piece_url</code>. Existing entries default to <code>source: warehouse</code>. <sup><a href="#s1">1</a></sup></li>
+<li>Give the new fields defaults on <code>QueueEntry</code>. <code>from_dict</code> passes every key straight to the dataclass, so unknown keys raise today. <sup><a href="#s2">2</a></sup></li>
+<li>Confirm <code>run_next.py --status</code> lists the NY entries.</li>
+</ol>
+<p class="done"><b>Done when</b> 10 or more NY entries sit in the queue as <code>ready</code>.</p>
+</div>
+<div class="m" style="--c:var(--amberT)">
+<header><h4><span class="id">A2</span>Exhibit to post</h4><span class="sz">Medium</span></header>
+<p>A repeatable step from an approved exhibit to a social post.</p>
+<ol>
+<li>Add a social export size next to the 1456 px Substack size the visuals notebooks save (R17). Check labels at phone size. <sup><a href="#s6">6</a></sup></li>
+<li>Write <code>piece_to_post.md</code> beside the existing skills. Inputs: piece, exhibit, the piece's Reads and check table. It reuses <code>social_copy.md</code> and adds the Substack link. <sup><a href="#s3">3</a></sup></li>
+<li>Rule for the skill: every number comes from the published piece. The skill makes no new claims.</li>
+<li>Write to <code>chart_a_day/output/ny_&lt;piece&gt;_&lt;exhibit&gt;/</code>, matching the layout of the existing outputs.</li>
+<li>Run it on 3 exhibits. <span class="gate">Gate:</span> you review all 3.</li>
+</ol>
+<p class="done"><b>Done when</b> 3 posts are drafted and approved.</p>
+</div>
+<div class="m" style="--c:var(--amberT)">
+<header><h4><span class="id">A3</span>First 10 posts live</h4><span class="sz">Small · mostly your time</span></header>
+<ol>
+<li>Set the cadence and platforms in their own session first (see Sessions to come back to). The roadmap default is Bluesky first and X only after 30 posts. <sup><a href="#s4">4</a></sup></li>
+<li>Post by hand, then set <code>posted</code> and <code>posted_at</code> in the queue.</li>
+<li>Log engagement per post. The format decision between standalone and thread uses a set threshold: 25% better across at least 10 posts. <sup><a href="#s4">4</a></sup></li>
+</ol>
+<p class="done"><b>Done when</b> 10 posts are live. That also clears the gate for the visual library technical post. <sup><a href="#s5">5</a></sup></p>
+</div>
+<div class="m" style="--c:var(--amberT)">
+<header><h4><span class="id">A4</span>Chart a Day as Claude Code skills</h4><span class="sz">Small</span></header>
+<ol>
+<li>Move <code>sql_agent</code>, <code>chart_request</code>, <code>social_copy</code>, <code>piece_to_post</code> and <code>chart-question-generator</code> into <code>.claude/skills/</code>, with <code>.codex</code> pointing to them. <sup><a href="#s3">3</a><a href="#s18">18</a></sup></li>
+<li>Retire or retarget <code>metro-explorer-section-spec</code>, which writes into the legacy tree. <sup><a href="#s18">18</a><a href="#s17">17</a></sup></li>
+</ol>
+<p class="done"><b>Done when</b> one skill call drafts the next post from the queue.</p>
+</div>
+</div>
+</div>
+
+<div class="track" style="--c:var(--red)">
+<h3>Track B · The Growth ranking article</h3>
+<p>Phase 1 of its build plan is approved and Epic 1 is next. The probe confirmed the data for all 27 NY CBSAs. Its title question: which metros grew over the past decade, and which are beating or trailing places like them? <sup><a href="#s7">7</a></sup></p>
+<div class="ms">
+<div class="m" style="--c:var(--red)">
+<header><h4><span class="id">B0</span>ACS window: keep D5</h4><span class="sz">Decided 14 Dec</span></header>
+<p>Growth keeps D5: ACS 2010–14 against 2020–24. The newer 2021 to 2025 release waits for the data source review, after posts are going. <sup><a href="#s7">7</a><a href="#s8">8</a></sup></p>
+<p class="done"><b>To do</b> record it in the Growth plan's Locked decisions and close open decision 8.</p>
+</div>
+<div class="m" style="--c:var(--red)">
+<header><h4><span class="id">B1</span>Epic 1: the K.2 ranking</h4><span class="sz">Medium</span></header>
+<ol>
+<li><code>growth_cbsa.sql</code>, <code>growth_benchmarks.sql</code>, <code>growth_national_cbsa.sql</code>.</li>
+<li><code>GROWTH_EXPLORATION.py</code> skeleton and the QS1 section.</li>
+<li>Check table: 27 CBSAs (13 metros, 14 micros); totals match the county rollup; state and US rates match the probe.</li>
+<li>Views 1a to 1e with the "about flat" flag; dated Reads. <span class="gate">Gate:</span> ranking and Reads.</li>
+</ol>
+<p class="done"><b>Done when</b> you sign off the QS1 Reads. <sup><a href="#s7">7</a></sup></p>
+</div>
+<div class="m" style="--c:var(--red)">
+<header><h4><span class="id">B2</span>Epics 2 and 3: peers and geography</h4><span class="sz">Medium</span></header>
+<ol>
+<li>Define the size-and-region peer group and state its threshold in the text (R15). Build <code>growth_peer_gap.sql</code> with three peer definitions; flag gaps that change sign.</li>
+<li>Only 14 of the 27 NY CBSAs have frame peers. The size-and-region group covers the rest.</li>
+<li><code>growth_county.sql</code> and quick maps for QS2. <span class="gate">Gates:</span> pick the printed peer definition; review the map Reads.</li>
+</ol>
+<p class="done"><b>Done when</b> QS2 and QS3 Reads are signed off. <sup><a href="#s7">7</a></sup></p>
+</div>
+<div class="m" style="--c:var(--red)">
+<header><h4><span class="id">B3</span>Epic 4: data the piece pulls in</h4><span class="sz">Large · the only build work in Phase 1</span></header>
+<ol>
+<li>Census PEP components of change: write the spec (<span class="gate">gate</span>), stage <code>get_pep_components.R</code>, check the data (<span class="gate">gate</span>), then Silver and a CBSA rollup with sum checks.</li>
+<li>IRS migration goes into the warehouse, after a full source review in its own session: suppression of pairs under 20 returns (N11), the October direction fix, county totals against pairs. Then stage the "Total Migration" rows and build Silver.</li>
+<li>ACS 1-year B01003 and B05002, plus B01003 margins of error in a small side table.</li>
+<li>One layer at a time, with sequential writes, per <code>AGENTS.md</code> §5.1. <sup><a href="#s17">17</a></sup></li>
+</ol>
+<p class="done"><b>Done when</b> QS4 reads from warehouse tables and the reconciliations pass. <sup><a href="#s7">7</a></sup></p>
+</div>
+<div class="m" style="--c:var(--red)">
+<header><h4><span class="id">B4</span>Epics 5 to 7: components, exhibits, review</h4><span class="sz">Medium</span></header>
+<ol>
+<li>QS4 views: natural increase vs. domestic vs. international migration by CBSA.</li>
+<li><code>GROWTH_VISUALS.py</code>: one exhibit at a time, with a look at every PNG (R21). <span class="gate">Gate</span> on each.</li>
+<li>Dated review rounds; finals as PNG and SVG; the article-edits checklist (R27). <sup><a href="#s6">6</a></sup></li>
+</ol>
+<p class="done"><b>Done when</b> finals are signed off.</p>
+</div>
+<div class="m" style="--c:var(--red)">
+<header><h4><span class="id">B5</span>Write, publish, feed the queue</h4><span class="sz">Your time</span></header>
+<ol>
+<li>Draft in the vault, then one line-edit pass (E15). <sup><a href="#s8">8</a></sup></li>
+<li>Publish on Substack. Update the Question Bank and Exhibit Bank in the same change.</li>
+<li>Queue 2 or 3 Growth exhibits through A2 for the same week. <sup><a href="#s5">5</a></sup></li>
+</ol>
+<p class="done"><b>Done when</b> Growth is live and its posts are queued.</p>
+</div>
+</div>
+<p class="small mute" style="margin-top:14px">An optional speed-up during Track B: when Growth needs the theme, save and map helpers, promote them into one series module rather than copying them a third time. That meets your own two-consumer promotion rule. <sup><a href="#s6">6</a><a href="#s19">19</a></sup></p>
+</div>
+
+<div class="exit" style="--c:var(--red)"><b>Phase 1 exit:</b> Growth published · 10 or more posts live · 4 straight weeks on cadence. Then Phase 2 starts.</div>
+</div>
+</section>
+
+<section class="band" id="p2">
+<div class="in">
+<h2>Phase 2: Warehouse questions, the semantic layer, and a release schedule</h2>
+<p class="dek">Once the rhythm holds, widen it. Chart a Day starts asking new questions of the warehouse, so the semantic layer has to be accurate. That makes it the right moment for the career track. The panel gets a published calendar.</p>
+
+<div class="track" style="--c:var(--red)">
+<h3>Track C · The next NY pieces</h3>
+<div class="ms">
+<div class="m" style="--c:var(--red)">
+<header><h4><span class="id">C1</span>Albany Part 2</h4><span class="sz">Large</span></header>
+<p>Its exploration notebook and flow queries already exist. Same path as Growth, ending with 2 or 3 posts. <sup><a href="#s11">11</a></sup></p>
+<p class="done"><b>Done when</b> it is published and its posts are queued.</p>
+</div>
+<div class="m" style="--c:var(--red)">
+<header><h4><span class="id">C2</span>What Is Upstate</h4><span class="sz">Large</span></header>
+<p>Next in the article sequence. Track days from outline to publish across the three pieces to see whether the skills are speeding things up. <sup><a href="#s8">8</a><a href="#s21">21</a></sup></p>
+<p class="done"><b>Done when</b> it is published and its posts are queued.</p>
+</div>
+</div>
+</div>
+
+<div class="track" style="--c:var(--amber)">
+<h3>Track D · Chart a Day from the warehouse: the question engine, curated mode</h3>
+<div class="ms">
+<div class="m" style="--c:var(--amberT)">
+<header><h4><span class="id">D1</span>New questions, agent-written SQL</h4><span class="sz">Medium</span></header>
+<ol>
+<li>Generate q029 and on with <code>chart-question-generator</code>, leaning toward topics near the NY series. <sup><a href="#s18">18</a></sup></li>
+<li>Run them through <code>sql_agent</code> → <code>chart_request</code> → <code>social_copy</code>, with your review as today. <sup><a href="#s3">3</a></sup></li>
+<li>Mix them with NY exhibits in the posting cadence.</li>
+</ol>
+<p class="done"><b>Done when</b> 5 warehouse-question posts are live.</p>
+</div>
+<div class="m" style="--c:var(--amberT)">
+<header><h4><span class="id">D2</span>One render stack</h4><span class="sz">Medium</span></header>
+<p>Chart a Day renders with the Python chart engine, and the chatbot renders with the R library. Build the planned <code>chart_bridge.py</code> seam (CE-3) so both use one path. Then the chatbot can join the same engine later. <sup><a href="#s4">4</a></sup></p>
+<p class="done"><b>Done when</b> Chart a Day renders only through the bridge.</p>
+</div>
+</div>
+</div>
+
+<div class="track" style="--c:var(--blue)">
+<h3>Track E · The semantic layer: career track</h3>
+<p>The October review compared the catalogs with dbt, Cube, LookML, Snowflake and the OSI spec. Its finding: the structure is sound, but nothing checks it. For example, 112 metrics point at columns the table catalog doesn't list. The tech landscape notes that semantic layers as grounding for AI is where the industry is moving. <sup><a href="#s12">12</a><a href="#s13">13</a></sup></p>
+<div class="ms">
+<div class="m" style="--c:var(--blue)">
+<header><h4><span class="id">E1</span>Catalog validator</h4><span class="sz">Medium</span></header>
+<ol>
+<li>Pydantic schemas for each catalog's entries.</li>
+<li>Checks that every reference between catalogs exists.</li>
+<li>Checks against DuckDB's <code>information_schema</code>, skipped with a warning if the warehouse isn't built locally.</li>
+<li>Fix what it flags, then have <code>sql_agent</code> read only validated catalogs.</li>
+</ol>
+<p class="done"><b>Done when</b> the validator passes clean and is part of the Chart a Day run. <sup><a href="#s12">12</a></sup></p>
+</div>
+<div class="m" style="--c:var(--blue)">
+<header><h4><span class="id">E2</span>Metric types, aggregation, time, synonyms</h4><span class="sz">Medium</span></header>
+<p>The review's recommendations R2, R3 and R6. Give each metric a type and structured inputs, aggregation rules (for example, <code>pop_total</code> sums across counties and <code>median_age</code> doesn't) and vintage fields, plus synonyms for LLM readers. Remove the logic hard-coded in the parser. <sup><a href="#s12">12</a></sup></p>
+<p class="done"><b>Done when</b> the parser reads these from the catalogs instead of from code.</p>
+</div>
+<div class="m" style="--c:var(--blue)">
+<header><h4><span class="id">E3</span>Two technical posts</h4><span class="sz">Medium · writing</span></header>
+<ol>
+<li>The visual library and chart engine post; its gate is about 10 Chart a Day posts live (A3). <sup><a href="#s5">5</a></sup></li>
+<li>The semantic layer post, which comes after the visual library post: a hand-rolled YAML layer as grounding for AI, what it borrows from dbt, Cube and OSI, and why you didn't adopt MetricFlow. <sup><a href="#s5">5</a><a href="#s12">12</a></sup></li>
+</ol>
+<p class="done"><b>Done when</b> both are published, the professional-visibility payoff.</p>
+</div>
+<div class="m" style="--c:var(--blue)">
+<header><h4><span class="id">E4</span>Stretch: a semantic layer MCP server</h4><span class="sz">Medium · optional</span></header>
+<p>Expose the catalogs and approved query templates as an MCP server, so an agent asks through the semantic layer instead of writing free SQL. This is the frontier the tech landscape map points to, and it gives the chatbot's eventual public mode a tested interface. <sup><a href="#s13">13</a></sup></p>
+<p class="done"><b>Done when</b> a Claude session can answer a backlog question through the server.</p>
+</div>
+</div>
+</div>
+
+<div class="track" style="--c:currentColor">
+<h3>Track F · A steady release schedule for the panel</h3>
+<p>v2026.1 is on Zenodo. Epics 5 to 7 hold the remaining work. <sup><a href="#s14">14</a></sup></p>
+<div class="ms">
+<div class="m" style="--c:var(--ink)">
+<header><h4><span class="id">F1</span>Release hygiene (Epic 5)</h4><span class="sz">Small</span></header>
+<p>Create the GitHub tag <code>v2026.1</code> with notes that call Zenodo canonical. Check that the citation widget and both DOIs resolve. Record the check in <code>RELEASES.md</code>. Decide on the Source Cooperative mirror. <sup><a href="#s14">14</a></sup></p>
+<p class="done"><b>Done when</b> the Epic 5 boxes are ticked.</p>
+</div>
+<div class="m" style="--c:var(--ink)">
+<header><h4><span class="id">F2</span>First analysis and outreach (Epic 6)</h4><span class="sz">Medium</span></header>
+<p>The candidate is ACS industry concentration: one chart, a reproducible query, and a DuckDB snippet. Post the chart through Chart a Day. Submit to Data Is Plural and NICAR-L, and post a Bluesky thread. <sup><a href="#s14">14</a></sup></p>
+<p class="done"><b>Done when</b> the analysis is published and the submissions are sent.</p>
+</div>
+<div class="m" style="--c:var(--ink)">
+<header><h4><span class="id">F3</span>Source and release calendar</h4><span class="sz">Medium · dedicated session</span></header>
+<p>First, in its own session, build a calendar of when each upstream source publishes: ACS, BEA, BLS, HUD FMR, delineations and the rest. Then set the panel's own schedule from it. Corrections ship as new Zenodo versions under the concept DOI; published files never change. <sup><a href="#s14">14</a></sup></p>
+<p class="done"><b>Done when</b> the source calendar exists and the panel schedule is written into its README.</p>
+</div>
+<div class="m" style="--c:var(--ink)">
+<header><h4><span class="id">F4</span>Vintage check and v2 candidates (Epic 7)</h4><span class="sz">Medium</span></header>
+<p>A scheduled check for new ACS, BEA, HUD FMR and delineation vintages that opens an issue when one lands. This is the first piece of automation, and a small one. Also: release-to-release comparisons and the v2 candidate list. <sup><a href="#s14">14</a></sup></p>
+<p class="done"><b>Done when</b> the check runs on a schedule and v2 has a scoped candidate list.</p>
+</div>
+</div>
+</div>
+
+<div class="exit" style="--c:var(--blue)"><b>Phase 2 exit:</b> a second NY piece out · warehouse questions in the post mix · validator passing · release calendar published.</div>
+</div>
+</section>
+
+<section class="band soft" id="p3">
+<div class="in">
+<h2>Phase 3, later: make the build repeatable, then host it</h2>
+<p class="dek">Start this when a product needs it: a public chatbot, a public dashboard or a release refresh. The source data changes slowly enough to wait.</p>
+<div class="ms">
+<div class="m" style="--c:var(--grey)">
+<header><h4><span class="id">G1</span>Runnable pipeline</h4><span class="sz">Large</span></header>
+<p>Write the small runner <code>pipeline_manifest.md</code> already specifies: take the enabled steps, sort by dependency, stop on the first failure. Fold in the staging scripts that sit outside <code>create_DB.R</code> today, and retire the seed scripts. <sup><a href="#s15">15</a></sup></p>
+<p class="done"><b>Done when</b> one command rebuilds the warehouse from sources.</p>
+</div>
+<div class="m" style="--c:var(--grey)">
+<header><h4><span class="id">G2</span>Checks after each layer</h4><span class="sz">Medium</span></header>
+<p>Row counts, keys, null thresholds and a diff against the last build, modeled on the panel validator. These are the checks that would have caught the ACS labor and IRS direction bugs. <sup><a href="#s14">14</a><a href="#s16">16</a></sup></p>
+<p class="done"><b>Done when</b> a rebuild fails loudly on a broken layer.</p>
+</div>
+<div class="m" style="--c:var(--grey)">
+<header><h4><span class="id">G3</span>Cloud warehouse</h4><span class="sz">Medium</span></header>
+<p>Push Gold, the marts and the semantic layer to MotherDuck, which the foundations roadmap names for any deployed app. <sup><a href="#s16">16</a></sup></p>
+<p class="done"><b>Done when</b> the apps read from the hosted copy.</p>
+</div>
+<div class="m" style="--c:var(--grey)">
+<header><h4><span class="id">G4</span>Public apps</h4><span class="sz">Large</span></header>
+<p>The chatbot in public mode, on validated templates through the same engine, once access is decided. The public Area Explorer as the place people browse each panel release. <sup><a href="#s20">20</a><a href="#s21">21</a></sup></p>
+<p class="done"><b>Done when</b> each one is live with an audience you have chosen.</p>
+</div>
+</div>
+<p class="small mute" style="margin-top:16px">Parked until something pulls them: Stoop, formally parked by <a href="https://github.com/dberle22/patterns-in-place/blob/main/docs/decisions/2026-12_park-stoop.md">decision</a> on 14 December; Thematic A1 to A10, Corridor Intelligence, and retiring the legacy Deep Dive tree.</p>
+</div>
+</section>
+
+<section class="band" id="decide">
+<div class="in">
+<h2>Decided on 14 December</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Decision</th><th>Outcome</th><th>Affects</th></tr></thead>
+<tbody>
+<tr><td><b>ACS window for Growth</b></td><td>Keep D5 for now. Revisit data sources and new data soon, after posts are going.</td><td>B0, B1</td></tr>
+<tr><td><b>Posting cadence and platforms</b></td><td>Explore in depth in a new session before posting starts.</td><td>A3</td></tr>
+<tr><td><b>IRS migration data</b></td><td>Goes into the warehouse, after a full review of the source.</td><td>B3</td></tr>
+<tr><td><b>Phase 1 exit criteria</b></td><td>Confirmed: Growth published, 10 or more posts, 4 weeks on cadence.</td><td>Phase 1</td></tr>
+<tr><td><b>Release calendar</b></td><td>A dedicated session to build a calendar of data releases from our sources.</td><td>F3, F4</td></tr>
+<tr><td><b>Stoop</b></td><td>Parked formally; it can come back. <a href="https://github.com/dberle22/patterns-in-place/blob/main/docs/decisions/2026-12_park-stoop.md">Decision record</a> written.</td><td>Phase 3</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band soft" id="sessions">
+<div class="in">
+<h2>Sessions to come back to</h2>
+<p class="dek">Each gets its own working session. They're listed in the order the plan needs them.</p>
+<div class="sess">
+<div><i>Before A3</i><b>Posting cadence and platforms</b><p>How often, which platforms, standalone posts or threads, what a post links back to, and how engagement gets tracked. The roadmap's starting defaults are Bluesky first and a 25% threshold for the format choice. <sup><a href="#s4">4</a></sup></p></div>
+<div><i>Before B3</i><b>IRS migration source review</b><p>The whole IRS SOI migration source: suppressed small pairs, the October direction fix, county totals against county pairs, and what the Albany extract taught. It ends with the staging plan. <sup><a href="#s7">7</a><a href="#s8">8</a></sup></p></div>
+<div><i>Phase 2, F3</i><b>Calendar of source data releases</b><p>When each of the 27 source families publishes a new vintage. The calendar sets the panel's release schedule and the targets for the vintage check. <sup><a href="#s14">14</a></sup></p></div>
+<div><i>After posts are going</i><b>Revisit data sources and new data</b><p>Which sources to refresh or add, including the ACS 2021 to 2025 release and the Growth plan's gaps: Census components of change and margins of error. <sup><a href="#s7">7</a></sup></p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="measure">
+<div class="in">
+<h2>Three numbers to watch</h2>
+<div class="cols">
+<div class="find"><h3>Posts per week</h3><p>Against the cadence you pick in A3. The publishing plan's weekly question: "is the Deep Dive moving, and did at least one chart go out?" <sup><a href="#s5">5</a></sup></p></div>
+<div class="find"><h3>Days from outline to publish</h3><p>Measured on Growth, Albany Part 2 and What Is Upstate, to see whether the skills cut the data and outlining time while your review time stays the same.</p></div>
+<div class="find"><h3>Posts per published piece</h3><p>The publishing plan expects 2 to 3 charts from each Deep Dive piece. <sup><a href="#s5">5</a></sup></p></div>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="sources">
+<div class="in">
+<h2>Sources</h2>
+<p class="dek">Links open the file on GitHub at <code>main</code>. Sizes are my estimates, relative to each other. Exit criteria and the ordering follow your direction from 12 December.</p>
+<ol class="src" id="srcList"></ol>
+</div>
+</section>
+
+<script>
+{
+const G='https://github.com/dberle22/patterns-in-place/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src=[
+['publisher/chart_a_day/backlog.yaml','Chart a Day queue: entry format; 28 ran, 10 ready, none posted'],
+['publisher/chart_a_day/runner/queue_manager.py','QueueEntry and from_dict; statuses ready, ran, reviewed, posted'],
+['publisher/chart_a_day/skills','Prompt skills: sql_agent, chart_request, social_copy','tree'],
+['publisher/PUBLISHER_ROADMAP.md','Chart engine milestones, chart_bridge seam, Bluesky first, format threshold'],
+['docs/strategy/PUBLISHING.md','Streams, 2 to 3 charts per piece, technical post gates, the weekly question'],
+['metro-deep-dive-program/issues/VISUALS_BUILD_RULES.md','Issue visuals phases and rules R1 to R34'],
+['metro-deep-dive-program/issues/ny_state/rankings_and_analyses/growth/GROWTH_VISUALS_BUILD_PLAN.md','Growth plan: findings, epics 1 to 7, open decisions'],
+['metro-deep-dive-program/issues/ny_state/upstate_downstate_repo_context.md','NY series entry doc: rules, open issues, editorial pointers'],
+['metro-deep-dive-program/issues/ny_state/primer/series_intro','Series Intro exhibits (6 drafts)','tree'],
+['metro-deep-dive-program/issues/ny_state/metro_deep_dives/albany/part_1','Albany Part 1 exhibits (13 drafts)','tree'],
+['metro-deep-dive-program/issues/ny_state/README.md','NY folder layout; shared files; Albany Part 2'],
+['foundations/semantic_layer/SEMANTIC_LAYER_REVIEW.md','Semantic layer review vs. dbt, Cube, LookML, OSI; recommendations R1 to R6'],
+['docs/strategy/TECH_LANDSCAPE_MAP.md','Semantic layers as AI grounding; MCP servers'],
+['public-cbsa-panel/BUILD_PLAN.md','Panel epics 5 to 7'],
+['foundations/etl/pipeline_manifest.md','Manifest runner specification'],
+['foundations/ROADMAP.md','Fixes, MotherDuck, consumer-pulled work'],
+['AGENTS.md','ETL workflow rules; no new work in legacy'],
+['.codex/skills','Repo skills: chart-question-generator, metro-explorer-section-spec','tree'],
+['metro-deep-dive-program/metro_deep_dive_program.md','Promotion rule: two consumers'],
+['area-explorer/README.md','Public app open questions'],
+['docs/ROADMAP.md','Article sequence; blockers for paused areas'],
+['docs/ARCHITECTURE.md','Warehouse schemas and table counts'],
+['docs/STATUS.md','Status per area'],
+['metro-deep-dive-program/issues/ny_state/question_bank.md','NY question readiness: 43 of 62 Ready'],
+['commits/main','Analysis: files changed per top-level folder per month, May to Dec 2026','raw'],
+['docs/decisions/2026-12_park-stoop.md','Decision: Stoop is parked']
+];
+document.getElementById('srcList').innerHTML=src.map(([p,d,k],i)=>`<li id="s${i+1}"><a href="${esc(G+(k==='raw'?'':k==='tree'?'tree/main/':'blob/main/')+p)}"><code>${esc(p)}</code></a>. ${esc(d)}</li>`).join('');
+const areas=[['Foundations','var(--blue)'],['Deep Dive (program and legacy)','var(--red)'],['Publisher','var(--amber)'],['Apps (Area Explorer, Stoop)','var(--green)'],['Panel','currentColor'],['Exploration, docs, other','var(--grey)']];
+const months=[['May',[0,0,0,0,0,16]],['Jun',[821,67,111,226,0,129]],['Jul',[253,127,381,7,0,58]],['Aug',[1,231,0,0,0,9]],['Sep',[83,370,0,0,27,6]],['Oct',[12,18,7,6,1,45]],['Nov',[34,273,2,2,0,26]],['Dec',[0,1,0,0,0,0]]];
+const max=Math.max(...months.map(m=>m[1].reduce((a,b)=>a+b,0)));
+document.getElementById('effort').innerHTML=months.map(([m,v])=>`<div class="row"><span>${m}</span><div class="bt">${v.map((n,i)=>n?`<i style="width:${n/max*100}%;background:${areas[i][1]}" title="${areas[i][0]}: ${n}"></i>`:'').join('')}</div><span class="n">${v.reduce((a,b)=>a+b,0).toLocaleString()}</span></div>`).join('');
+document.getElementById('effortKey').innerHTML=areas.map(([n,c])=>`<span style="--c:${c}">${n}</span>`).join('');
+}
+</script>
+</body>
+</html>

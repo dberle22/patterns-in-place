@@ -10,6 +10,7 @@ Dated records of choices that shouldn't be re-argued. Each file covers one decis
 
 | Date | Decision |
 |---|---|
+| 2026-12-14 | [Stoop is parked](2026-12_park-stoop.md) |
 | 2026-09-29 | [Documentation approach](2026-09_documentation-approach.md) |
 | 2026-09 | [First Metro Deep Dive work: the New York series](2026-09_ny-series-first.md) |
 | 2026-09 | [Public CBSA panel: narrow scope, no Zillow lineage](2026-09_public-panel-scope.md) |
