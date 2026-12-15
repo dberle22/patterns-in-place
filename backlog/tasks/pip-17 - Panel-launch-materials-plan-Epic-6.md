@@ -1,9 +1,10 @@
 ---
 id: PIP-17
-title: 'Panel Epic 6: launch materials'
+title: 'Panel: launch materials (plan Epic 6)'
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:19Z'
+updated_date: '2026-12-15T00:24:34Z'
 labels:
   - panel
 milestone: m-2
@@ -14,6 +15,7 @@ documentation:
   - public-cbsa-panel/public_cbsa_panel_spec.md
 priority: medium
 type: docs
+project: Public Panel
 ordinal: 21000
 ---
 

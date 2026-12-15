@@ -1,10 +1,12 @@
 ---
 id: PIP-4.3
-title: 'Growth Epic 4c: IRS county totals into foundations (staging half of N11)'
+title: >-
+  Growth ranking: IRS county totals into foundations, staging half of N11 (plan
+  Epic 4c)
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:15Z'
-updated_date: '2026-12-15T00:13:34Z'
+updated_date: '2026-12-15T00:24:34Z'
 labels:
   - mdd-program
   - foundations
@@ -18,6 +20,7 @@ documentation:
 parent_task_id: PIP-4
 priority: high
 type: feature
+project: NY Series
 ordinal: 7000
 ---
 

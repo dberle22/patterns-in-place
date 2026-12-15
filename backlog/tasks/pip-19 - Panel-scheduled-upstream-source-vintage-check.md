@@ -4,6 +4,7 @@ title: 'Panel: scheduled upstream source vintage check'
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:19Z'
+updated_date: '2026-12-15T00:24:33Z'
 labels:
   - panel
 milestone: m-3
@@ -12,6 +13,7 @@ documentation:
   - public-cbsa-panel/BUILD_PLAN.md
 priority: low
 type: feature
+project: Public Panel
 ordinal: 23000
 ---
 

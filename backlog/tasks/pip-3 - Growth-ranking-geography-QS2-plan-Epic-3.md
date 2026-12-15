@@ -1,9 +1,10 @@
 ---
 id: PIP-3
-title: 'Growth ranking Epic 3: geography (QS2)'
+title: 'Growth ranking: geography, QS2 (plan Epic 3)'
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:14Z'
+updated_date: '2026-12-15T00:24:33Z'
 labels:
   - mdd-program
 milestone: m-0
@@ -14,6 +15,7 @@ documentation:
     metro-deep-dive-program/issues/ny_state/rankings_and_analyses/growth/GROWTH_VISUALS_BUILD_PLAN.md
 priority: high
 type: feature
+project: NY Series
 ordinal: 3000
 ---
 

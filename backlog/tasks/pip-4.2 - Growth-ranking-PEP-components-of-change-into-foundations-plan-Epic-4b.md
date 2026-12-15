@@ -1,10 +1,10 @@
 ---
 id: PIP-4.2
-title: 'Growth Epic 4b: PEP components of change into foundations'
+title: 'Growth ranking: PEP components of change into foundations (plan Epic 4b)'
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:15Z'
-updated_date: '2026-12-15T00:13:34Z'
+updated_date: '2026-12-15T00:24:34Z'
 labels:
   - mdd-program
   - foundations
@@ -17,6 +17,7 @@ documentation:
 parent_task_id: PIP-4
 priority: high
 type: feature
+project: NY Series
 ordinal: 6000
 ---
 

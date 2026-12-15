@@ -1,9 +1,10 @@
 ---
 id: PIP-5
-title: 'Growth ranking Epic 5: components of change (QS4)'
+title: 'Growth ranking: components of change, QS4 (plan Epic 5)'
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:16Z'
+updated_date: '2026-12-15T00:24:34Z'
 labels:
   - mdd-program
 milestone: m-0
@@ -14,6 +15,7 @@ documentation:
     metro-deep-dive-program/issues/ny_state/rankings_and_analyses/growth/GROWTH_VISUALS_BUILD_PLAN.md
 priority: high
 type: feature
+project: NY Series
 ordinal: 9000
 ---
 

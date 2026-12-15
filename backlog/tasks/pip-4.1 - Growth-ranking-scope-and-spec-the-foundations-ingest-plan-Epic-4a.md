@@ -1,9 +1,10 @@
 ---
 id: PIP-4.1
-title: 'Growth Epic 4a: scope and spec the foundations ingest'
+title: 'Growth ranking: scope and spec the foundations ingest (plan Epic 4a)'
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:15Z'
+updated_date: '2026-12-15T00:24:34Z'
 labels:
   - mdd-program
   - foundations
@@ -15,6 +16,7 @@ documentation:
 parent_task_id: PIP-4
 priority: high
 type: docs
+project: NY Series
 ordinal: 5000
 ---
 

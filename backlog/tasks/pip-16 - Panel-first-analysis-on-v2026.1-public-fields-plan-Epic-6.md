@@ -1,9 +1,10 @@
 ---
 id: PIP-16
-title: 'Panel Epic 6: first analysis on v2026.1 public fields'
+title: 'Panel: first analysis on v2026.1 public fields (plan Epic 6)'
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:18Z'
+updated_date: '2026-12-15T00:24:34Z'
 labels:
   - panel
 milestone: m-2
@@ -14,6 +15,7 @@ documentation:
   - public-cbsa-panel/public_cbsa_panel_spec.md
 priority: medium
 type: feature
+project: Public Panel
 ordinal: 20000
 ---
 

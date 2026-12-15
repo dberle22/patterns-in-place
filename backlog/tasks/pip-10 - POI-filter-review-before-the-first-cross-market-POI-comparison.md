@@ -4,6 +4,7 @@ title: POI filter review before the first cross-market POI comparison
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:17Z'
+updated_date: '2026-12-15T00:24:32Z'
 labels:
   - mdd-program
 dependencies: []
@@ -12,6 +13,7 @@ documentation:
   - metro-deep-dive-program/issues/ny_state/upstate_downstate_repo_context.md
 priority: medium
 type: spike
+project: NY Series
 ordinal: 14000
 ---
 

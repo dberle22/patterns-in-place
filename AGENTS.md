@@ -72,7 +72,13 @@ For multi-step tasks, state a brief plan:
 
 **Tasks live in Backlog.md; plans hold the design.**
 
-- Task progress is tracked in Backlog.md (`backlog/`), using the workflow in the Backlog.md block at the end of this file. Label each task with its area (`mdd-program`, `panel`, `foundations`, and so on). Add any unplanned tasks the work required as new tasks.
+- Task progress is tracked in Backlog.md (`backlog/`), using the workflow in the Backlog.md block at the end of this file. Add any unplanned tasks the work required as new tasks.
+- Work is organized in four levels:
+  - **Initiative**: a large body of work, such as NY Series, Foundations or Chart a Day. Set it as the task's `--project`; the list is in `backlog/config.yml`.
+  - **Epic**: a major deliverable, such as one article or one release. It is a milestone (`-m`).
+  - **Task**: a building block, about one working session or PR, with acceptance criteria.
+  - **Acceptance criteria**: the small checks inside a task, ticked with `--check-ac`. Use subtasks (`-p`) only when a task splits into pieces reviewed separately.
+- Label each task with the folder area it touches (`mdd-program`, `panel`, `foundations`, and so on); a task can carry more than one.
 - Build plans and specs keep the design, method and rationale. Don't add new checkbox task lists to them; create Backlog.md tasks and link them from the plan instead. Plans not yet migrated keep their checklists until they are.
 - When you finish a task or end a working session, add a dated entry to `docs/WORKLOG.md`: the task IDs, what changed, and what's next.
 

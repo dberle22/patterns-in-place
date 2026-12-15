@@ -1,10 +1,12 @@
 ---
 id: PIP-4.4
-title: 'Growth Epic 4d: ACS 1 year population and nativity, plus B01003 MOEs'
+title: >-
+  Growth ranking: ACS 1 year population and nativity, plus B01003 MOEs (plan
+  Epic 4d)
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:15Z'
-updated_date: '2026-12-15T00:13:34Z'
+updated_date: '2026-12-15T00:24:34Z'
 labels:
   - mdd-program
   - foundations
@@ -17,6 +19,7 @@ documentation:
 parent_task_id: PIP-4
 priority: medium
 type: feature
+project: NY Series
 ordinal: 8000
 ---
 

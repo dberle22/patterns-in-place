@@ -1,10 +1,11 @@
 ---
 id: PIP-18
-title: 'Panel Epic 6: publish the analysis and outreach'
+title: 'Panel: publish the analysis and outreach (plan Epic 6)'
 status: To Do
 assignee:
   - '@dan'
 created_date: '2026-12-15T00:13:19Z'
+updated_date: '2026-12-15T00:24:34Z'
 labels:
   - panel
 milestone: m-2
@@ -15,6 +16,7 @@ documentation:
   - public-cbsa-panel/BUILD_PLAN.md
 priority: medium
 type: task
+project: Public Panel
 ordinal: 22000
 ---
 

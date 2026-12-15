@@ -1,9 +1,10 @@
 ---
 id: PIP-6
-title: 'Growth ranking Epic 6: exhibit selection and print build'
+title: 'Growth ranking: exhibit selection and print build (plan Epic 6)'
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:16Z'
+updated_date: '2026-12-15T00:24:34Z'
 labels:
   - mdd-program
 milestone: m-0
@@ -18,6 +19,7 @@ documentation:
   - metro-deep-dive-program/issues/VISUALS_BUILD_RULES.md
 priority: high
 type: feature
+project: NY Series
 ordinal: 10000
 ---
 

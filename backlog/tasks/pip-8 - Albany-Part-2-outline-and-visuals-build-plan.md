@@ -4,6 +4,7 @@ title: 'Albany Part 2: outline and visuals build plan'
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:16Z'
+updated_date: '2026-12-15T00:24:32Z'
 labels:
   - mdd-program
 milestone: m-1
@@ -18,6 +19,7 @@ documentation:
     metro-deep-dive-program/issues/ny_state/metro_deep_dives/albany/part_1/ALBANY_LENS1_VISUALS_BUILD_PLAN.md
 priority: medium
 type: docs
+project: NY Series
 ordinal: 12000
 ---
 

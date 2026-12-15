@@ -4,7 +4,7 @@ title: 'N11: rebuild IRS net migration from county totals and rerun frames and p
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:17Z'
-updated_date: '2026-12-15T00:13:34Z'
+updated_date: '2026-12-15T00:24:33Z'
 labels:
   - foundations
   - mdd-program
@@ -15,6 +15,7 @@ documentation:
   - metro-deep-dive-program/issues/ny_state/upstate_downstate_repo_context.md
 priority: medium
 type: bug
+project: Foundations
 ordinal: 13000
 ---
 

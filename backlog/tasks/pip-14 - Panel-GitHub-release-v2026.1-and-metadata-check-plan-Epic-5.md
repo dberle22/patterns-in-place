@@ -1,10 +1,11 @@
 ---
 id: PIP-14
-title: 'Panel Epic 5: GitHub release v2026.1 and metadata check'
+title: 'Panel: GitHub release v2026.1 and metadata check (plan Epic 5)'
 status: To Do
 assignee:
   - '@dan'
 created_date: '2026-12-15T00:13:18Z'
+updated_date: '2026-12-15T00:24:34Z'
 labels:
   - panel
 milestone: m-2
@@ -13,6 +14,7 @@ documentation:
   - public-cbsa-panel/BUILD_PLAN.md
 priority: medium
 type: chore
+project: Public Panel
 ordinal: 18000
 ---
 

@@ -4,6 +4,7 @@ title: Close out the Series Intro and Albany Part 1 build plans
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:18Z'
+updated_date: '2026-12-15T00:24:33Z'
 labels:
   - mdd-program
 dependencies: []
@@ -14,6 +15,7 @@ documentation:
     metro-deep-dive-program/issues/ny_state/metro_deep_dives/albany/part_1/ALBANY_LENS1_VISUALS_BUILD_PLAN.md
 priority: low
 type: docs
+project: NY Series
 ordinal: 17000
 ---
 

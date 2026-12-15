@@ -4,6 +4,7 @@ title: Fix the Internal Structure and Infrastructure Explorer notebooks
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:17Z'
+updated_date: '2026-12-15T00:24:32Z'
 labels:
   - mdd-program
 dependencies: []
@@ -18,6 +19,7 @@ documentation:
   - metro-deep-dive-program/issues/ny_state/NY_STATEWIDE_DATA_BUILD_PLAN.md
 priority: low
 type: bug
+project: NY Series
 ordinal: 15000
 ---
 

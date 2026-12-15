@@ -1,9 +1,12 @@
 ---
 id: PIP-4
-title: 'Growth ranking Epic 4: foundations ingest (PEP, IRS totals, ACS 1 year, MOEs)'
+title: >-
+  Growth ranking: foundations ingest of PEP, IRS totals, ACS 1 year and MOEs
+  (plan Epic 4)
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:15Z'
+updated_date: '2026-12-15T00:24:33Z'
 labels:
   - mdd-program
   - foundations
@@ -15,6 +18,7 @@ documentation:
   - foundations/ROADMAP.md
 priority: high
 type: feature
+project: NY Series
 ordinal: 4000
 ---
 

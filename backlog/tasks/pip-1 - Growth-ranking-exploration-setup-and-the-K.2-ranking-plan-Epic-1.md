@@ -1,9 +1,10 @@
 ---
 id: PIP-1
-title: 'Growth ranking Epic 1: exploration setup and the K.2 ranking'
+title: 'Growth ranking: exploration setup and the K.2 ranking (plan Epic 1)'
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:14Z'
+updated_date: '2026-12-15T00:24:33Z'
 labels:
   - mdd-program
 milestone: m-0
@@ -14,6 +15,7 @@ documentation:
   - metro-deep-dive-program/issues/ny_state/upstate_downstate_repo_context.md
 priority: high
 type: feature
+project: NY Series
 ordinal: 1000
 ---
 

@@ -4,6 +4,7 @@ title: 'Panel: investigate BEA GDP-share coverage and GDP industry HHI'
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:20Z'
+updated_date: '2026-12-15T00:24:33Z'
 labels:
   - panel
 milestone: m-3
@@ -14,6 +15,7 @@ documentation:
   - public-cbsa-panel/BUILD_PLAN.md
 priority: low
 type: spike
+project: Public Panel
 ordinal: 25000
 ---
 

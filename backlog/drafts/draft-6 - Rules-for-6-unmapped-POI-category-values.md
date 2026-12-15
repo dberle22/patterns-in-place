@@ -4,9 +4,11 @@ title: Rules for 6 unmapped POI category values
 status: Draft
 assignee: []
 created_date: '2026-12-15T00:13:21Z'
+updated_date: '2026-12-15T00:24:41Z'
 labels:
   - mdd-program
 dependencies: []
+project: NY Series
 ---
 
 ## Description

@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:17Z'
+updated_date: '2026-12-15T00:24:33Z'
 labels:
   - mdd-program
 dependencies: []
@@ -18,6 +19,7 @@ documentation:
   - metro-deep-dive-program/issues/ny_state/upstate_downstate_repo_context.md
 priority: low
 type: chore
+project: NY Series
 ordinal: 16000
 ---
 
