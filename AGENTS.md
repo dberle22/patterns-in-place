@@ -68,14 +68,13 @@ For multi-step tasks, state a brief plan:
 
 ---
 
-## 5. Update Planning Docs
+## 5. Track Work in Backlog.md
 
-**Tick off tasks as you complete them.**
+**Tasks live in Backlog.md; plans hold the design.**
 
-When working on a sprint or series of tasks:
-- Tick off tasks as you complete them.
-- Add any unplanned tasks that were required and tick them off once done.
-- Add a short summary of completed work to the planning doc for easy review.
+- Task progress is tracked in Backlog.md (`backlog/`), using the workflow in the Backlog.md block at the end of this file. Label each task with its area (`mdd-program`, `panel`, `foundations`, and so on). Add any unplanned tasks the work required as new tasks.
+- Build plans and specs keep the design, method and rationale. Don't add new checkbox task lists to them; create Backlog.md tasks and link them from the plan instead. Plans not yet migrated keep their checklists until they are.
+- When you finish a task or end a working session, add a dated entry to `docs/WORKLOG.md`: the task IDs, what changed, and what's next.
 
 When creating or editing docs, follow `docs/CONVENTIONS.md`: doc type names, the status header, the README sections and the archive rules. Apply them to old docs only as you touch them.
 
@@ -144,3 +143,27 @@ Comments should help a human quickly understand:
 
 Favor section headers and brief walkthrough-style comments in the style of `foundations/etl/silver/acs_age_silver.R`.
 Do not comment every line; focus on the parts that would otherwise take time to reason through.
+
+<!-- BACKLOG.MD GUIDELINES START -->
+<!-- backlog.md-instructions-version: 1.57.4 -->
+<CRITICAL_INSTRUCTION>
+
+## Backlog.md Workflow
+
+This project uses Backlog.md for task and project management.
+
+**At the beginning of each conversation in this project, run `backlog instructions overview` before answering or taking action. Re-read it only if you have not read it yet in the current conversation.**
+
+Use the overview to decide whether to search, read, create, or update Backlog tasks.
+
+Before task lifecycle actions, read the matching detailed guide:
+- `backlog instructions task-creation` before creating or splitting tasks
+- `backlog instructions task-execution` before planning, changing status or assignee, adding a plan or implementation notes, or implementing task work
+- `backlog instructions task-finalization` before checking acceptance criteria, writing final summaries, or moving tasks to terminal statuses
+
+Use `backlog <command> --help` before running unfamiliar commands. Help shows options, fields, and examples.
+
+Do not edit Backlog task, draft, document, decision, or milestone markdown files directly. Use the `backlog` CLI so metadata, relationships, and history stay consistent.
+
+</CRITICAL_INSTRUCTION>
+<!-- BACKLOG.MD GUIDELINES END -->
