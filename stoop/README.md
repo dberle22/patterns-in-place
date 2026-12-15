@@ -32,5 +32,5 @@ There's no `stoop/.venv` in the monorepo yet; the docs assume one from before th
 ## Where we left off
 
 - Explore v1 is live; Search is scaffolded only.
-- On return, start with v2 planning. The open product questions are at the end of [docs/README.md](docs/README.md).
+- On return, start with v2 planning, Backlog.md task pip-60. Every open item from the sprint backlog is on the board under the initiative Stoop, labeled `paused`, and waits on it. The open product questions are at the end of [docs/README.md](docs/README.md).
 - The migration left one manual step: copy `data/raw/geography/nta_boundaries.geojson` into `stoop/data/` (data folders are gitignored). The migration plan is archived in `archive/2026-09_monorepo_migration/`.
