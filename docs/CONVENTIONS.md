@@ -89,8 +89,8 @@ When two docs could answer the same question, one of them owns it and the other 
 | Topic | Owner |
 |---|---|
 | Folder map, DB path, Python environments | Root [README.md](../README.md) |
-| Where each area stands and its next step | [STATUS.md](STATUS.md); the root README's status labels must match it |
-| Strategy and sequencing across areas | [ROADMAP.md](ROADMAP.md) |
+| Where each area stands, and the board filter for its open work | [STATUS.md](STATUS.md); the root README's status labels must match it |
+| Strategy and sequencing across areas: phases, initiatives and epics | [ROADMAP.md](ROADMAP.md) |
 | Open tasks, their status and acceptance criteria | Backlog.md (`backlog/`); plans and roadmaps link task IDs |
 | Finished work, by initiative | [WORK_HISTORY.md](WORK_HISTORY.md) |
 | What changed each working session | [WORKLOG.md](WORKLOG.md) |

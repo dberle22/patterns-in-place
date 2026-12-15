@@ -1,11 +1,11 @@
 ---
 id: PIP-39
 title: Reconcile engine build plans with delivered work
-status: Review
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-15T00:28:27Z'
-updated_date: '2026-12-15T01:51:36Z'
+updated_date: '2026-12-15T11:50:44Z'
 labels:
   - mdd-program
 dependencies: []

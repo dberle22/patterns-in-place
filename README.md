@@ -22,7 +22,7 @@ Read this file first. Agent behaviour rules are in [AGENTS.md](AGENTS.md).
 | `scripts/` | Repo-level launchers (e.g. `start_research_tool.sh`). | — | — |
 | `config/` | Local R environment helper. | — | — |
 
-Details and next steps per area: [docs/STATUS.md](docs/STATUS.md). **Status meanings:** Active = in development. Paused = not in development, intended to resume. Legacy = kept only until its live parts move elsewhere; don't build new work here.
+Details per area, and the board filter for each area's open work: [docs/STATUS.md](docs/STATUS.md). **Status meanings:** Active = in development. Paused = not in development, intended to resume. Legacy = kept only until its live parts move elsewhere; don't build new work here.
 
 ## Context docs
 

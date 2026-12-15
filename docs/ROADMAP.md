@@ -1,10 +1,10 @@
 # Roadmap
 
 **Status:** Active
-**Updated:** 2026-11-02
+**Updated:** 2026-12-15
 **Supersedes:** `ROADMAP.md` and `PLATFORM_ROADMAP.md` (archived in [archive/2026-09_platform_roadmaps/](archive/2026-09_platform_roadmaps/))
 
-Strategy and sequencing across areas. Two products are active: the **Metro Deep Dive**, the destination, and the **public CBSA panel**, the first thing shipped. Foundations supports both. Everything else is paused and can resume on the same shared core. Current state per area is in [STATUS.md](STATUS.md); task lists live in each area's own plan.
+Strategy and sequencing across areas: what comes first and why. Where each area stands is in [STATUS.md](STATUS.md). The tasks themselves are on the Backlog.md board, so this file names initiatives and epics (milestones) rather than listing tasks.
 
 ---
 
@@ -12,40 +12,54 @@ Strategy and sequencing across areas. Two products are active: the **Metro Deep 
 
 - **Foundations is infrastructure.** It's complete enough for current work. New sources and promotions happen when a consumer pulls them ([foundations/ROADMAP.md](../foundations/ROADMAP.md)).
 - **Metro Deep Dive is the destination product**: long-form, comparable market work, starting with a [series on New York State](decisions/2026-09_ny-series-first.md). The program works backward from the issue to analyses to engines, and the Intelligence Framework routes which analyses a market gets ([program](../metro-deep-dive-program/metro_deep_dive_program.md)).
+- **Chart a Day is the heartbeat.** Short posts, sourced first from the New York pieces, keep a publishing rhythm between long pieces. It's the first part of Publisher to restart; the chatbot follows later.
 - **The public panel makes the platform's harmonization work visible and citable.** It's the first public artifact, and future releases grow from Gold in narrow, validated steps.
 - **Exploration is where discovery starts.** Finished work gets promoted out rather than living there.
-- **Area Explorer, Publisher and Stoop are paused**, not abandoned. Each can resume without rebuilding its data. Publishing strategy for when Publisher resumes is in [strategy/PUBLISHING.md](strategy/PUBLISHING.md).
+- **Area Explorer, the chatbot and Stoop are paused**, not abandoned. Each can resume without rebuilding its data. Publishing strategy is in [strategy/PUBLISHING.md](strategy/PUBLISHING.md).
 
-The Intelligence Framework (phases 0–7) is finished: CBSA frames, Cross-Frame, trajectory and tract/ZCTA zones are promoted to `mart_intelligence`. What remains is consumer-side review, which happens through the Deep Dive's Position analyses.
+The Intelligence Framework (phases 0–7) is finished: CBSA frames, Cross-Frame, trajectory and tract/ZCTA zones are promoted to `mart_intelligence`. What remains is consumer-side review, through the Deep Dive's Position analyses.
 
-## Now
+## Phases
 
-1. **Metro Deep Dive: the New York series.** The Series Intro and Albany Part 1 are published. Next are the growth ranking, Albany Part 2 and What Is Upstate; the [repo context](../metro-deep-dive-program/issues/ny_state/upstate_downstate_repo_context.md) is the entry point. Review Profile, Peers and Trajectory interactively for New York CBSAs. Continue the Explanation analyses already in flight (Q2, Q3, Q4, Q1).
-2. **Public panel: finish v2026.1.** Release hygiene (Epic 5), then the first analysis and outreach (Epic 6). This runs alongside the Deep Dive, not after it: Deep Dive issues cite the panel as their public data source.
+Set in the [December work plan](review/2026-12_work_plan.html) from Dan's order of 2026-12-12: get the writing and the charts moving, then the releases, then the plumbing. Phases end on exit criteria, not dates.
 
-## Next
+### Phase 1: Restart the rhythm (now)
 
-- **The rest of the New York series.** A rotation of metro deep dives, statewide analyses and regional arguments, with New York City as the finale.
-- **Public panel v2 scope** (Epic 7), pulling the held-back sources through Foundations.
-- **Promotions into Foundations** as engines reach two unchanged consumers, starting with POI.
+Finish the Growth ranking piece and restart Chart a Day from the New York pieces.
 
-## Later
+| Initiative | Epics |
+|---|---|
+| NY Series | NY: Growth Ranking |
+| Chart a Day | Chart a Day: restart (posting starts before the runner is built) |
 
-- **Resume Publisher.** Chart a day as the heartbeat, fed by Deep Dive pieces; technical posts as their gates clear.
-- **Resume Area Explorer.** Verify the internal app; a public deploy needs the semantic layer alignment pass and a cloud-hosted warehouse.
-- **Resume Stoop** (parked by [decision](decisions/2026-12_park-stoop.md) on 2026-12-14). v2 planning; Stoop Search waits on a product decision and listings data.
-- **Richmond** (paused), and formalizing what proved reusable across the New York series.
+**Exit:** Growth is published, 10 or more Chart a Day posts are live, and the posting cadence has held for 4 weeks in a row.
+
+### Phase 2: Stabilize and widen
+
+| Initiative | Epics and work |
+|---|---|
+| NY Series | NY: Albany Part 2, then What Is Upstate (draft-1). The rest of the series follows: a rotation of metro deep dives, statewide analyses and regional arguments, with New York City as the finale |
+| Chart a Day | Chart a Day: runner; warehouse questions join the post mix |
+| Foundations | Semantic layer alignment pass (pip-54), which also makes warehouse questions trustworthy |
+| Public Panel | Panel: v2026.1 launch (release hygiene, first analysis and outreach), then a published release calendar and Panel: v2 |
+
+**Exit:** a second NY piece is out, warehouse questions are in the post mix, the semantic validator runs, and a release calendar is published.
+
+**Alongside both phases,** pulled by the NY pieces as they need them: Position: interactive review (Intelligence) and Explanation: close out Q1 to Q4 (Deep Dive Program), plus promotions into Foundations as engines reach two unchanged consumers (pip-40).
+
+### Phase 3: Later
+
+Starts when a product needs the build to be repeatable or hosted: a public chatbot, a public dashboard, or a release refresh. Build automation and a cloud warehouse belong here, because the source data changes slowly. The paused areas resume from here unless a priority call brings one forward.
 
 ## Resuming a paused area
 
-| Area | First step on return | Blocked on | Plan |
-|---|---|---|---|
-| Publisher | Restart chart a day from the backlog | Nothing; it's a priority call | [PUBLISHER_ROADMAP.md](../publisher/PUBLISHER_ROADMAP.md), [PUBLISHING.md](strategy/PUBLISHING.md) |
-| Chatbot (in Publisher) | Wire the theme, intelligence and question catalogs into the query pipeline | Cloud warehouse and an auth decision before any public deploy | [PUBLISHER_ROADMAP.md](../publisher/PUBLISHER_ROADMAP.md) |
-| Area Explorer | End-to-end verification run of the internal CBSA app | Semantic layer alignment pass and cloud warehouse for the public app | [AREA_EXPLORER_ROADMAP.md](../area-explorer/AREA_EXPLORER_ROADMAP.md) |
-| Stoop | v2 planning | A shared Points pipeline for new markets; a product decision for Search | [current_backlog.md](../stoop/docs/planning/current_backlog.md) |
+| Area | First step on return | Blocked on |
+|---|---|---|
+| Chatbot (in Publisher) | pip-59: wire the theme, intelligence and question catalogs into the query pipeline | Cloud warehouse and an auth decision before any public deploy |
+| Area Explorer | pip-58: end-to-end verification run of the internal CBSA app | Semantic layer alignment pass and cloud warehouse for the public app |
+| Stoop | pip-60: v2 planning; every other Stoop task waits on it | A shared Points pipeline for new markets; a product decision for Search |
+| Richmond | Reuse what the New York series formalizes | Nothing; it's a priority call |
 
 ## Open strategic questions
 
-- **When does Publisher resume:** with the first New York piece, with panel outreach, or independently?
 - **Chatbot access:** open to the public, or shared link only? (Open since July.)

@@ -1,6 +1,6 @@
 # Publisher — Product Roadmap
 
-**Status:** Paused (since 2026-07). Resume plan: `docs/ROADMAP.md` → Resuming a paused area; publishing strategy in `docs/strategy/PUBLISHING.md`.
+**Status:** Paused (since 2026-07), except Chart a Day, which restarts in Phase 1 (`docs/ROADMAP.md` → Phases). The chatbot's return is in `docs/ROADMAP.md` → Resuming a paused area; publishing strategy in `docs/strategy/PUBLISHING.md`.
 **Updated:** 2026-09-29 (status header only; content unchanged since 2026-07-13)
 
 *Last updated: 2026-07-13. This roadmap is referenced from `docs/ROADMAP.md` (previously `PLATFORM_ROADMAP.md` → Track G and Track H). It covers three distinct products that share the same foundations layer (DuckDB warehouse, `chart_engine_py`, semantic layer, Gold tables) but have different execution models, outputs, and distribution channels.*

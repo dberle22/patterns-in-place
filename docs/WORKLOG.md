@@ -27,8 +27,11 @@ When a "come back to" item becomes a task, add its ID to the line rather than de
 ## 2026-12-15
 
 - **Session:** Wrote [WORK_HISTORY.md](WORK_HISTORY.md), a record of finished work since May by initiative. Updated [CONVENTIONS.md](CONVENTIONS.md) so build plans link Backlog.md tasks instead of carrying checkbox lists. Moved Stoop's frozen sprint backlog onto the board as paused tasks: pip-60 (v2 planning, promoted from draft-46) gates pip-61 to pip-81 across six Stoop milestones. Started this log and the hook that writes to it.
-  - **Come back to:** pip-39 (engine plan reconciliation) is in Review, waiting on Dan.
-  - **Come back to:** Step 5 of the Backlog.md setup, slimming STATUS.md and ROADMAP.md so they point at board filters.
+  - **Come back to:** pip-39 (engine plan reconciliation) is in Review, waiting on Dan. Done: Dan approved it the same day (below).
+  - **Come back to:** Step 5 of the Backlog.md setup, slimming STATUS.md and ROADMAP.md so they point at board filters. Done the same day (below).
+- **PIP-39 Done:** Reconcile engine build plans with delivered work (Deep Dive Program). Reconciled the Geography, Infrastructure and POI engine plans against what consumers delivered. Ticked 13 items with evidence from the consumer plans (Geography s10 Place-to-CBSA membership, s8 consumer integration; Infrastructure Richmond and Jacksonville run; POI supply to Q4), rewrote 7 only-when items as conditional guidance without checkboxes, and pointed promotion and unchanged-interface recording to pip-40. Rewrote build_sequence.md Where we are as a current table linked to Backlog.md tasks, and removed the matching open question from docs/STATUS.md. Verified: zero open checkboxes remain in the three engine plans. Risk: ZCTA allocation has no consumer yet, noted in the Geography plan rather than tracked.
+- **Session:** Step 5, the last step of the Backlog.md setup. [STATUS.md](STATUS.md) keeps one row per area with its status and where it stands; its Next column became the board filter for each area, with a short guide to reading the board. [ROADMAP.md](ROADMAP.md) replaced Now/Next/Later with the three phases from the December work plan, naming initiatives and epics rather than tasks; Chart a Day moved from Later to Phase 1, and the panel's release work sits in Phase 2.
+  - **Come back to:** Confirm the panel's release hygiene (GitHub tag, citation check) belongs in Phase 2 rather than now.
 
 ## 2026-12-14
 

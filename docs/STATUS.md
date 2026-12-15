@@ -1,17 +1,31 @@
 # Status
 
-**Updated:** 2026-11-02
+**Updated:** 2026-12-15
 
-One row per area. Update this when an area changes status or finishes a milestone. Agents: read this before starting work in an area. Strategy and sequencing are in [ROADMAP.md](ROADMAP.md).
+One row per folder area: whether it's active and where it stands. Update a row when an area changes status or finishes a milestone. Agents: read this before starting work in an area.
 
-| Area | Status | Where it stands | Next | Plan |
-|---|---|---|---|---|
-| `metro-deep-dive-program/` | Active | First published work is the [New York series](decisions/2026-09_ny-series-first.md), `issues/ny_state/`, with the Series Intro and Albany Part 1 published ([repo context and open issues](../metro-deep-dive-program/issues/ny_state/upstate_downstate_repo_context.md)). POIs and OSM context layers now cover all of New York ([build plan](../metro-deep-dive-program/issues/ny_state/NY_STATEWIDE_DATA_BUILD_PLAN.md)). Richmond is paused; its work proved the engines and analyses. Position (Profile, Peers, Trajectory) is implemented, with interactive review pending. Explanation: Q6, Regional Role and Catchment are complete; Q2, Q3 and Q4 are mid-build; Q1 has finished its audit. Thematic A1–A10 are scaffolds. | Growth ranking data pass, then Albany Part 2; review the Position notebooks; Q2 national-pattern review; Q3 Epic 5 review; Q1 mart design | [build_sequence.md](../metro-deep-dive-program/docs/build_sequence.md), per-analysis READMEs |
-| `public-cbsa-panel/` | Active | **v2026.1 published on Zenodo, 2026-09-28** ([DOI 10.5281/zenodo.23020706](https://doi.org/10.5281/zenodo.23020706)). | Epic 5 release hygiene (GitHub tag, citation checks); Epic 6 first analysis and outreach; Epic 7 v2 candidates | [BUILD_PLAN.md](../public-cbsa-panel/BUILD_PLAN.md) |
-| `foundations/` | Active | 22 Gold tables, governed geography marts, Intelligence Framework promoted. Work is pulled by consumers. | Promotions from the MDD program; panel v2 sources when Epic 7 pulls them | [foundations/ROADMAP.md](../foundations/ROADMAP.md) |
-| `exploration/` | Active | Intelligence Framework phases 0–7 complete and promoted to `mart_intelligence`; national EDA; TX school districts. | Framework method now lives in [methodology/intelligence_framework/](methodology/intelligence_framework/README.md); the folder is its build record | [README.md](../exploration/README.md) |
-| `metro-deep-dive/` | Legacy | Retiring into the program. Still live: the research tool, and `metro-area-explorer/` code the program depends on. | Nothing now. Reviewing and archiving it is a separate future project; its README lists what's still depended on | [README.md](../metro-deep-dive/README.md) |
-| `area-explorer/` | Paused since 2026-07 | Internal CBSA app (Phase 1) fully built but never verified end to end. Public app, county explorer and zone layer not started. | On return: one end-to-end verification run of the internal app | [AREA_EXPLORER_ROADMAP.md](../area-explorer/AREA_EXPLORER_ROADMAP.md) |
-| `publisher/` | Paused since 2026-07 | Chart a day ran 28 questions (q001–q028). Chatbot works locally, not deployed. Housing and vacancy content drafted, not published. | On return: restart chart a day from [PUBLISHING.md](strategy/PUBLISHING.md) | [PUBLISHER_ROADMAP.md](../publisher/PUBLISHER_ROADMAP.md) |
-| `stoop/` | Paused since 2026-06; [parked](decisions/2026-12_park-stoop.md) 2026-12-14 | Stoop Explore v1 is live (NYC). Stoop Search is scaffolded only. | On return: v2 planning | [current_backlog.md](../stoop/docs/planning/current_backlog.md) |
+Open work isn't listed here. It's on the Backlog.md board, and each row gives its filter. Sequencing across areas is in [ROADMAP.md](ROADMAP.md); finished work is in [WORK_HISTORY.md](WORK_HISTORY.md).
 
+| Area | Status | Where it stands | Open work |
+|---|---|---|---|
+| `metro-deep-dive-program/` | Active | First published work is the [New York series](decisions/2026-09_ny-series-first.md): the Series Intro and Albany Part 1 are out, and POIs and OSM context layers cover all of New York. Richmond is paused; its work proved the engines and analyses. Position is implemented, with interactive review pending. Explanation: Q6, Regional Role and Catchment are complete; Q1 to Q4 are mid-build. Thematic A1 to A10 are scaffolds. Per-analysis detail: [build_sequence.md](../metro-deep-dive-program/docs/build_sequence.md); NY entry point: [repo context](../metro-deep-dive-program/issues/ny_state/upstate_downstate_repo_context.md) | `-l mdd-program`; initiatives NY Series, Deep Dive Program, Intelligence |
+| `public-cbsa-panel/` | Active | **v2026.1 published on Zenodo, 2026-09-28** ([DOI 10.5281/zenodo.23020706](https://doi.org/10.5281/zenodo.23020706)). Release hygiene, outreach and v2 remain | `-l panel` |
+| `foundations/` | Active | 22 Gold tables, governed geography marts, Intelligence Framework promoted. Work is pulled by consumers ([ROADMAP.md](../foundations/ROADMAP.md)) | `-l foundations` |
+| `exploration/` | Active | Intelligence Framework phases 0 to 7 complete and promoted to `mart_intelligence`; its method now lives in [methodology/intelligence_framework/](methodology/intelligence_framework/README.md). National EDA; TX school districts | `-l exploration` |
+| `metro-deep-dive/` | Legacy | Retiring into the program. Still live: the research tool, and `metro-area-explorer/` code the program depends on ([README](../metro-deep-dive/README.md)) | None; the retirement review is draft-47 |
+| `area-explorer/` | Paused since 2026-07 | Internal CBSA app (Phase 1) built but never verified end to end. Public app, county explorer and zone layer not started | `-l area-explorer`; first step on return is pip-58 |
+| `publisher/` | Paused since 2026-07; Chart a Day restarts in Phase 1 | Chart a Day ran 28 questions (q001 to q028), none posted. Chatbot works locally, not deployed. Housing and vacancy content drafted, not published | `-l publisher`; initiatives Chart a Day, Publisher |
+| `stoop/` | Paused since 2026-06; [parked](decisions/2026-12_park-stoop.md) 2026-12-14 | Stoop Explore v1 is live (NYC). Stoop Search is scaffolded only | `-l stoop`; everything waits on pip-60, v2 planning |
+
+## Reading the board
+
+The filters above go after `backlog task list`, with `--exclude-status Done --plain`. For example, `backlog task list -l panel --exclude-status Done --plain`.
+
+| To see | Run |
+|---|---|
+| The whole board | `backlog board`, or `backlog browser` for the web view |
+| Work that can start now | `backlog task list --ready --exclude-status Done --plain`; skip tasks labeled `paused` |
+| One initiative | `backlog task list --project "NY Series" --plain` |
+| One epic | `backlog task list -m "NY: Growth Ranking" --plain`; `backlog milestone list` names them all |
+| Waiting on Dan | `backlog task list -s Review --plain` |
+| Ideas not yet scheduled | `backlog draft list --plain` |
