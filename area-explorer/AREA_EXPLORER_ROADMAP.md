@@ -335,6 +335,8 @@ Streamlit `session_state` tracks:
 
 ## Build phases
 
+Paused. The first step on return is pip-58 (end-to-end verification of the internal CBSA app). Phases 2 to 4 are Backlog.md drafts under the initiative **Area Explorer**: draft-43, draft-44 and draft-45.
+
 ### Phase 1 — Shared foundation + CBSA Internal
 
 **Goal:** Replace `data_explorer.py` with the new architecture. Ship a working internal CBSA app with Intelligence frame support.

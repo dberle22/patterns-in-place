@@ -347,6 +347,8 @@ publisher/
 
 ### Milestones
 
+Paused. Tracked as Backlog.md drafts under the initiative **Publisher**: draft-35 (DS-0) and draft-36 (DS-1, then DS-2 and DS-4).
+
 | ID | Milestone | Description | Status | Depends on |
 |---|---|---|---|---|
 | DS-0 | Folder rename | `content/` → `data_stories/`; update CLAUDE.md + README | Ready | — |
@@ -358,13 +360,15 @@ publisher/
 
 ### Non-technical work (parallel, no build dependency)
 
-- [ ] Set up Substack publication: name, tagline, welcome post placeholder — before or alongside DS-1
-- [ ] Set up PiP X account: handle, bio, profile image, pinned post slot
-- [ ] Set up PiP Bluesky account: same
-- [ ] Build urban-econ follow list on X: Parsons, Stone, Kolko, Cortright, EIG, Armlovich, Gray, Darrell Owens, M. Nolan Gray
-- [ ] Daily X engagement habit: 10 min/day; replies with charts or analysis before original posts
-- [ ] Submit Substack RSS to R-bloggers after first R-adjacent post
-- [ ] Engagement tracker: YAML or spreadsheet — post date, platform, likes, replies, follows gained, notes. One row per post. Reviewed weekly.
+The X and Bluesky accounts are pip-41 and the engagement tracker is pip-43 (Chart a Day). The Substack publication exists: the NY series publishes there. The rest stay as guidance.
+
+- Set up Substack publication: name, tagline, welcome post placeholder — before or alongside DS-1
+- Set up PiP X account: handle, bio, profile image, pinned post slot
+- Set up PiP Bluesky account: same
+- Build urban-econ follow list on X: Parsons, Stone, Kolko, Cortright, EIG, Armlovich, Gray, Darrell Owens, M. Nolan Gray
+- Daily X engagement habit: 10 min/day; replies with charts or analysis before original posts
+- Submit Substack RSS to R-bloggers after first R-adjacent post
+- Engagement tracker: YAML or spreadsheet — post date, platform, likes, replies, follows gained, notes. One row per post. Reviewed weekly.
 
 ### Distribution activations (artifact-gated)
 
@@ -581,6 +585,8 @@ Tracked as pip-41 (accounts, posting time) and pip-45 (communities); the engagem
 
 ### Milestones
 
+Paused. The first step on return is pip-59 (CH-0). The rest are Backlog.md drafts under the initiative **Publisher**: draft-37 (CH-1, CH-2), draft-38 (CH-3), draft-39 (CH-4, CH-5), draft-40 (CH-6) and draft-41 (CH-7, CH-8).
+
 | ID | Milestone | Description | Status | Depends on |
 |---|---|---|---|---|
 | CH-0 | Wire intelligence catalogs | Load `theme_catalog.yml`, `intelligence_catalog.yml`, `question_catalog.yml` into `chatbot/query/catalogs.py`; required before Intelligence frame queries work | Unblocked | — |
@@ -595,10 +601,10 @@ Tracked as pip-41 (accounts, posting time) and pip-45 (communities); the engagem
 
 ### Non-technical work (parallel)
 
-- [ ] Auth decision also involves: email list/waitlist gate? That's a Substack or Mailchimp list-building moment — think through before CH-3
-- [ ] Show HN post framing: "Show HN: constrained NL-to-SQL for US metro data using a semantic layer instead of free-form LLM queries" — prep framing before CH-5 deploy
-- [ ] Basic usage telemetry: log questions asked to an append-CSV or DuckDB table before going public — you'll want data on what people actually ask; set up at CH-5
-- [ ] Join communities before CH-7: Hacker News account (post on the day of Show HN), MotherDuck Slack, dbt Slack semantic layer channels; the HIB-2 post lands better from a warm account
+- Auth decision also involves: email list/waitlist gate? That's a Substack or Mailchimp list-building moment — think through before CH-3
+- Show HN post framing: "Show HN: constrained NL-to-SQL for US metro data using a semantic layer instead of free-form LLM queries" — prep framing before CH-5 deploy
+- Basic usage telemetry: log questions asked to an append-CSV or DuckDB table before going public — you'll want data on what people actually ask; set up at CH-5
+- Join communities before CH-7: Hacker News account (post on the day of Show HN), MotherDuck Slack, dbt Slack semantic layer channels; the HIB-2 post lands better from a warm account
 
 ### Distribution activations (artifact-gated)
 

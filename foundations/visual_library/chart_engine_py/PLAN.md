@@ -19,10 +19,10 @@
 - [x] Phase 2 complete: generated Python specs exist for all 16 chart types
 - [x] Phase 3 complete: Python prep/render coverage exists for all 16 chart types
 - [x] Phase 4 complete: Python tests are in place and reliable
-- [ ] Phase 5 complete: manual publisher content runs pass visual review
-- [ ] Phase 6 complete: chatbot and publisher are wired to `chart_engine_py`
-- [ ] Phase 7 complete: Python package is publishable
-- [ ] R repackaging complete
+- Not yet (pip-55): Phase 5, manual publisher content runs pass visual review
+- Not yet (pip-46, draft-37): Phase 6, chatbot and publisher are wired to `chart_engine_py`
+- Not yet (draft-33): Phase 7, Python package is publishable
+- Not yet (draft-34): R repackaging
 
 ### Current package status
 - [x] Core request/orchestrator/registry skeleton exists
@@ -31,11 +31,13 @@
 - [x] Python test harness exists
 - [x] Generated spec workflow exists
 - [x] Remaining 5 Python chart types exist
-- [ ] Real consuming-app integration exists
+- Not yet (pip-46, draft-37): real consuming-app integration
 
 ---
 
 ## Task Board
+
+Open work is tracked in Backlog.md: pip-55 (Phase 5 parity QA and close-out), pip-56 (Phase 3 matplotlib design layer and renderer layout), pip-46 (Phase 6 publisher bridge, as Chart a Day CE-3.2) and draft-37 (Phase 6 for the chatbot). Phase 7 is draft-33 and R repackaging is draft-34. Open items below are plain bullets kept as spec detail; status lives on the board.
 
 ### Phase 1 — Python Theme and Standards
 
@@ -126,23 +128,23 @@
 - Chart a Day becomes the refinement and QA layer after the shared code paths exist.
 
 **Shared infrastructure**
-- [ ] Create final Python renderer folder structure: `prep/`, `charts/`, `geo/`
-- [ ] Add shared Altair helper module for transitional declarative charts that remain in place during migration
-- [ ] Add shared matplotlib/geopandas helper module
-- [ ] Add reusable Python visual classes/helpers for:
-  - [ ] layout and composition presets
-  - [ ] semantic color tokens
-  - [ ] typography and caption hierarchy
-  - [ ] legend placement
-  - [ ] annotation / label behavior
-  - [ ] map framing and context layers
-- [ ] Move existing bar and line renderers from `render/` into `charts/`
-- [ ] Update `registry.py` to point at the final module layout
+- Create final Python renderer folder structure: `prep/`, `charts/`, `geo/`
+- Add shared Altair helper module for transitional declarative charts that remain in place during migration
+- Add shared matplotlib/geopandas helper module
+- Add reusable Python visual classes/helpers for:
+  - layout and composition presets
+  - semantic color tokens
+  - typography and caption hierarchy
+  - legend placement
+  - annotation / label behavior
+  - map framing and context layers
+- Move existing bar and line renderers from `render/` into `charts/`
+- Update `registry.py` to point at the final module layout
 
 **Matplotlib convergence backlog**
-- [ ] Define the shared matplotlib design-system layer before migrating more chart families
-- [ ] Choose the migration order for current Altair-backed charts into matplotlib
-- [ ] Decide which current Altair charts are acceptable temporary chatbot renderers versus which need migration before broader use
+- Define the shared matplotlib design-system layer before migrating more chart families
+- Choose the migration order for current Altair-backed charts into matplotlib
+- Decide which current Altair charts are acceptable temporary chatbot renderers versus which need migration before broader use
 
 **Altair chart tasks**
 - [x] `bar_chart`
@@ -165,12 +167,12 @@
 - [x] `bivariate_choropleth`
 
 **Per-chart checklist**
-- [ ] Generate package spec
-- [ ] Port prep function
-- [ ] Port render function
-- [ ] Register chart in `registry.py`
-- [ ] Add or update example fixture data if needed
-- [ ] Add chart-level tests before moving to the next type
+- Generate package spec
+- Port prep function
+- Port render function
+- Register chart in `registry.py`
+- Add or update example fixture data if needed
+- Add chart-level tests before moving to the next type
 
 **Recommended build order**
 1. [x] `scatter`
@@ -244,7 +246,7 @@
 - [x] Create `parity_audit/PARITY_REGISTER.md`
 - [x] Create `parity_audit/EXECUTION_ORDER.md`
 - [x] Create one per-chart audit file for all 16 chart types
-- [ ] Review the audit findings before treating CE runs as parity validation instead of discovery
+- Review the audit findings before treating CE runs as parity validation instead of discovery
 
 **Post-audit implementation progress**
 - [x] Close the shared spec-body generation gap in `scripts/generate_chart_specs.py`
@@ -312,26 +314,26 @@ Legacy `status: ran` entries in `backlog.yaml` do not automatically count as com
 - The end-state target is still full backlog coverage, not a three-question sample.
 
 **Vacancy rate content run tasks**
-- [ ] Install `chart_engine_py` in editable mode
-- [ ] Run `metro_rankings` through both stacks and save `chart_r.*` plus `chart_py.*`
-- [ ] Run `national_trend` through both stacks and save `chart_r.*` plus `chart_py.*`
+- Install `chart_engine_py` in editable mode
+- Run `metro_rankings` through both stacks and save `chart_r.*` plus `chart_py.*`
+- Run `national_trend` through both stacks and save `chart_r.*` plus `chart_py.*`
 - [x] Run one early geo/manual parity case (`q024` / map path) through both stacks and save `chart_r.*` plus `chart_py.*`
-- [ ] Save output artifacts for review
-- [ ] Record issues and fixes needed in `publisher/chart_a_day/MANUAL_RUN_LOG.md`, classifying each Python or workflow gap by `spec`, `prep`, `render`, `theme`, `export`, `sql`, `agent_prompt`, or `review_process`
+- Save output artifacts for review
+- Record issues and fixes needed in `publisher/chart_a_day/MANUAL_RUN_LOG.md`, classifying each Python or workflow gap by `spec`, `prep`, `render`, `theme`, `export`, `sql`, `agent_prompt`, or `review_process`
 
 **Second-content validation**
-- [ ] Pick one housing content question that exercises a different chart type
-- [ ] Build the `ChartRequest` by hand
-- [ ] Render and save both the R reference chart and the Python parity chart
-- [ ] Review against `question.md`, `findings.md`, and the R reference output
+- Pick one housing content question that exercises a different chart type
+- Build the `ChartRequest` by hand
+- Render and save both the R reference chart and the Python parity chart
+- Review against `question.md`, `findings.md`, and the R reference output
 
 **Verification**
-- [ ] Python charts match the visual hypothesis in the content docs
-- [ ] Python charts match the current R reference closely enough to be considered parity candidates
-- [ ] Benchmarks appear where expected in both outputs
-- [ ] Axis labels, captions, and formatting are acceptable in the Python output
-- [ ] Someone reading the findings would recognize the Python chart as the same story as the R chart
-- [ ] The cross-run log clearly identifies which fixes belong in `chart_engine_py` versus the Chart-a-Day prompts and reviewer instructions
+- Python charts match the visual hypothesis in the content docs
+- Python charts match the current R reference closely enough to be considered parity candidates
+- Benchmarks appear where expected in both outputs
+- Axis labels, captions, and formatting are acceptable in the Python output
+- Someone reading the findings would recognize the Python chart as the same story as the R chart
+- The cross-run log clearly identifies which fixes belong in `chart_engine_py` versus the Chart-a-Day prompts and reviewer instructions
 
 **Notes**
 - CE-0 and CE-1 are complete in `publisher/`: the backlog, queue scaffold, and manual prompt skills are in place, and the first real Phase 5 proof point is now the CE-2 manual run for `q003` (fallback `q006` if the Gold data is missing).
@@ -347,23 +349,23 @@ Legacy `status: ran` entries in `backlog.yaml` do not automatically count as com
 **Goal:** replace app-specific chart wiring with `chart_engine_py`.
 
 **Chatbot tasks**
-- [ ] Audit current chart selection and render path
-- [ ] Replace R subprocess rendering bridge with Python `render()`
-- [ ] Replace chart selector logic with `question_to_chart_request()`
-- [ ] Ensure result profiler still feeds the skill correctly
-- [ ] Validate HTML chart output in the chatbot UI
+- Audit current chart selection and render path
+- Replace R subprocess rendering bridge with Python `render()`
+- Replace chart selector logic with `question_to_chart_request()`
+- Ensure result profiler still feeds the skill correctly
+- Validate HTML chart output in the chatbot UI
 
 **Publisher tasks**
-- [ ] Audit current chart packaging flow
-- [ ] Call `question_to_chart_request()` after `QueryExecutor`
-- [ ] Route output persistence through `OutputConfig`
-- [ ] Embed chart output in publisher output directly
-- [ ] Validate at least one real packaged run end to end
+- Audit current chart packaging flow
+- Call `question_to_chart_request()` after `QueryExecutor`
+- Route output persistence through `OutputConfig`
+- Embed chart output in publisher output directly
+- Validate at least one real packaged run end to end
 
 **Verification**
-- [ ] Chatbot renders charts without shelling out to R
-- [ ] Publisher packaging works without the old chart bridge
-- [ ] One end-to-end run in each consumer is reviewed successfully
+- Chatbot renders charts without shelling out to R
+- Publisher packaging works without the old chart bridge
+- One end-to-end run in each consumer is reviewed successfully
 
 ---
 
@@ -372,22 +374,22 @@ Legacy `status: ran` entries in `backlog.yaml` do not automatically count as com
 **Goal:** make the Python package installable, documented, and releasable.
 
 **Packaging tasks**
-- [ ] Choose final package name
-- [ ] Add public `README.md`
-- [ ] Add `CHANGELOG.md`
-- [ ] Review package metadata and dependencies
-- [ ] Confirm packaged assets include specs and theme file
+- Choose final package name
+- Add public `README.md`
+- Add `CHANGELOG.md`
+- Review package metadata and dependencies
+- Confirm packaged assets include specs and theme file
 
 **CI/CD tasks**
-- [ ] Add Python test workflow
-- [ ] Add release workflow
-- [ ] Validate versioning approach
-- [ ] Tag `v0.1.0`
+- Add Python test workflow
+- Add release workflow
+- Validate versioning approach
+- Tag `v0.1.0`
 
 **Verification**
-- [ ] Fresh install works
-- [ ] Examples run from the installed package
-- [ ] Release flow is documented
+- Fresh install works
+- Examples run from the installed package
+- Release flow is documented
 
 ---
 
@@ -396,38 +398,40 @@ Legacy `status: ran` entries in `backlog.yaml` do not automatically count as com
 **Goal:** package the existing R implementation after the Python package shape is stable.
 
 **Scaffolding**
-- [ ] Create `chart_engine_r/`
-- [ ] Add `DESCRIPTION`
-- [ ] Add roxygen/NAMESPACE workflow
-- [ ] Add `README.md`
+- Create `chart_engine_r/`
+- Add `DESCRIPTION`
+- Add roxygen/NAMESPACE workflow
+- Add `README.md`
 
 **Code migration**
-- [ ] Flatten package source under `R/`
-- [ ] Port theme/palette/formatter/caption/config helpers
-- [ ] Port prep files
-- [ ] Port chart files
-- [ ] Port geo files
+- Flatten package source under `R/`
+- Port theme/palette/formatter/caption/config helpers
+- Port prep files
+- Port chart files
+- Port geo files
 
 **Tests**
-- [ ] Add `testthat` harness
-- [ ] Add contract tests
-- [ ] Add prep tests
-- [ ] Add render tests
-- [ ] Add `vdiffr` snapshots
+- Add `testthat` harness
+- Add contract tests
+- Add prep tests
+- Add render tests
+- Add `vdiffr` snapshots
 
 **Verification**
-- [ ] Package loads
-- [ ] Representative charts render
-- [ ] Package layout is valid for normal R tooling
+- Package loads
+- Representative charts render
+- Package layout is valid for normal R tooling
 
 ---
 
 ## Immediate Next Tasks
 
-- [ ] Start the Chart a Day parity QA loop with `q001` to `q015`
+Both open items are pip-55.
+
+- Start the Chart a Day parity QA loop with `q001` to `q015`
 - [x] Continue the Chart a Day parity QA loop across `q016` to `q018`, including the new `hexbin` path
 - [x] Continue the Chart a Day parity QA loop across `q022` to `q028`
-- [ ] Log analytical or visual drift discovered in QA as refinement work instead of reopening the structural parity tranche
+- Log analytical or visual drift discovered in QA as refinement work instead of reopening the structural parity tranche
 
 ---
 

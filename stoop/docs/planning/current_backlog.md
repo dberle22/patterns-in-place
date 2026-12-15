@@ -2,6 +2,8 @@
 
 Last updated: 2026-05-12
 
+**Frozen 2026-12-14.** Stoop is [parked](../../../docs/decisions/2026-12_park-stoop.md). These sprint lists are kept as they were and are not tracked in Backlog.md. On return, v2 planning starts from Backlog.md draft-46 and moves the work that still matters onto the board.
+
 This is the active product backlog. Work is organized into sprints. Each task
 is labeled `[agent]`, `[you]`, or `[you+agent]`.
 
