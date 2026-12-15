@@ -15,6 +15,3 @@ One row per area. Update this when an area changes status or finishes a mileston
 | `publisher/` | Paused since 2026-07 | Chart a day ran 28 questions (q001–q028). Chatbot works locally, not deployed. Housing and vacancy content drafted, not published. | On return: restart chart a day from [PUBLISHING.md](strategy/PUBLISHING.md) | [PUBLISHER_ROADMAP.md](../publisher/PUBLISHER_ROADMAP.md) |
 | `stoop/` | Paused since 2026-06; [parked](decisions/2026-12_park-stoop.md) 2026-12-14 | Stoop Explore v1 is live (NYC). Stoop Search is scaffolded only. | On return: v2 planning | [current_backlog.md](../stoop/docs/planning/current_backlog.md) |
 
-## Open status questions
-
-- `metro-deep-dive-program/docs/build_sequence.md` "Where we are" lags the per-analysis READMEs. Refresh it the next time the program is planned.

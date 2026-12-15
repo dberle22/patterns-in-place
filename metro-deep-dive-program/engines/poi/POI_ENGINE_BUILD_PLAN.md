@@ -221,12 +221,16 @@ point-in-polygon assignment, never a tract-to-Place allocation.
 
 ### 6. Support the first analysis
 
-- [ ] Supply Q4 with a Richmond POI inventory and explicit category evidence.
-- [ ] Keep the daily-needs basket and access calculation in the Q4 analysis.
-- [ ] Use Jacksonville as a portability and regression check.
-- [ ] Record which interfaces the analysis used unchanged.
-- [ ] Promote stable code or tables to `foundations/` only when the program's
-  reuse rule is met.
+Reconciled 2026-12-14 (Backlog.md pip-39).
+
+- [x] Supply Q4 with a Richmond POI inventory and explicit category evidence.
+  Q4's workbench holds 52,550 Richmond POIs with governed categories.
+- [x] Keep the daily-needs basket and access calculation in the Q4 analysis.
+- [x] Use Jacksonville as a portability and regression check. Jacksonville is
+  Q4's second pilot (74,279 POIs).
+- Recording which interfaces consumers used unchanged, and promotion to
+  `foundations/` when the reuse rule is met, are tracked in Backlog.md as
+  pip-40.
 
 ## First implementation slice
 
