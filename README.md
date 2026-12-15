@@ -30,6 +30,7 @@ Details and next steps per area: [docs/STATUS.md](docs/STATUS.md). **Status mean
 |---|---|
 | Where each area stands and what's next | [docs/STATUS.md](docs/STATUS.md) |
 | Strategy and sequencing across areas | [docs/ROADMAP.md](docs/ROADMAP.md) |
+| What has been finished, by initiative and month | [docs/WORK_HISTORY.md](docs/WORK_HISTORY.md) |
 | What we're building and how we think about places | [docs/OVERVIEW.md](docs/OVERVIEW.md) |
 | Data flow, warehouse schemas, which folder reads what | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Vocabulary (frames, acts, marts, zones) | [docs/GLOSSARY.md](docs/GLOSSARY.md) |
