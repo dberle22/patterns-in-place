@@ -241,8 +241,6 @@ artifacts, and neither output location is a downstream data source.
 - [x] Create `trajectory_run_inventory.sql`.
 - [x] Create the selected-market frame, metric, and annual-series queries.
 - [x] Create the all-market frame and turn-context queries.
-- [ ] Add query-level uniqueness, coverage, endpoint, and nested-threshold
-  checks.
 
 ### Marimo notebook
 
@@ -257,21 +255,11 @@ artifacts, and neither output location is a downstream data source.
 
 ### Headless QA and verification
 
-- [ ] Create `trajectory.py` separately from the notebook.
-- [ ] Write CBSA-specific HTML QA outputs without writing derived data.
-- [ ] Reconcile Richmond notebook values to the four mart tables.
-- [ ] Test one standout-signal metro and one ordinary-signal metro.
-- [ ] Test one confirmed or emerging turn and one `no_turn_signal` case.
-- [ ] Verify that invalid frame/window combinations cannot be selected.
-- [ ] Review the rendered notebook in both the VS Code Marimo view and
-  `marimo edit`.
+Open QA and the interactive review are tracked in Backlog.md as pip-26, including the query-level checks from the contract section.
 
 ### Engine gates carried forward
 
-- [ ] Expand the audited core KPI panel in the Time-Series engine before
-  treating frame labels as publication-ready.
-- [ ] Re-run topic-balance, coverage, and threshold review after expansion.
-- [ ] Freeze and catalog the full engine contract before downstream issue use.
+Tracked in Backlog.md as pip-27 (Time-Series engine: expand the core KPI panel and freeze the contract).
 
 ## Success Check
 

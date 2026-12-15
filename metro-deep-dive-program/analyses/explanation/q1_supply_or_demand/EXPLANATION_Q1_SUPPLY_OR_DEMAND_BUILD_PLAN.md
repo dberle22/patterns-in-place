@@ -220,28 +220,14 @@ are now tracked as dedicated research work below.
 
 ## Epic 10 — Deep dive on overheating composites
 
-- [ ] Compare component-led diagnosis, the equal-weight four-family composite,
-  two scenario-weight composites, and the momentum-versus-supply matrix.
-- [ ] Test whether rankings remain stable under reasonable metric, weight, and
-  threshold changes.
-- [ ] Compare candidate outputs with the publisher overheating mart as an
-  external benchmark, without inheriting its formula.
-- [ ] Decide whether Q1 adopts a standard index, retains a nonstandard
-  exploratory rank, or uses component-led diagnosis only.
+Tracked in Backlog.md as pip-31.
 
 **Done when:** the Spec records an evidence-backed index decision and its
 appropriate scope, or explicitly records the decision not to standardize one.
 
 ## Epic 11 — Document initial multi-market notebook reads
 
-- [ ] Run the notebooks for Richmond, contrasting momentum/demand markets,
-  and at least one no-signal case.
-- [ ] Record the observed components, geographic-lens evidence, data gaps,
-  and analyst interpretation for each market.
-- [ ] Confirm that the descriptive conditions matrices remain understandable
-  and do not imply causal claims at Tract, ZCTA, or Place grain.
-- [ ] Identify stable mart fields for Q2/Q3 or the Housing satellite and any
-  later Foundations migration candidates.
+Tracked in Backlog.md as pip-32.
 
 **Done when:** Q1 has a concise, reviewable initial market-read record and a
 documented reuse recommendation.

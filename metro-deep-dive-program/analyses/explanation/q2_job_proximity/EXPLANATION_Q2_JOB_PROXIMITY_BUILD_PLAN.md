@@ -108,24 +108,11 @@ Marimo static and full execution checks passed against the local mart.
 
 ## Epic 4 — Hand off to later thematic notebooks
 
-- [ ] Document the reviewed job-center proximity surface so Q3 can analyze
-  growth, Q4 can contextualize daily-needs access, and Q6 can assess
-  multi-anchor structure without recreating job-center selection.
-- [ ] Require each consumer to declare its outcome grain, time treatment,
-  controls, and interpretation independently.
-- [ ] Defer a broader market synthesis until multiple reviewed theme results
-  exist; it is not another Q2 notebook now.
+The Richmond review of the Epic 3 notebook is pip-33; this handoff is pip-34.
 
 ## Epic 5 — National calibration and access promotion, only if earned
 
-- [ ] Run the reviewed job-center method and one thematic comparison in a
-  second contrasting market.
-- [ ] Open a national job-center-versus-outcome calibration notebook only when
-  the local method and outcome definition survive those runs.
-- [ ] Test sensitivity and `no clear signal` behavior rather than producing a
-  national market ranking.
-- [ ] Evaluate a routed travel-time challenger once for the family before
-  promoting a 15-minute-access definition.
+Held as Backlog.md draft-7, to be promoted only if the review and handoff earn it.
 
 ## Guardrails
 

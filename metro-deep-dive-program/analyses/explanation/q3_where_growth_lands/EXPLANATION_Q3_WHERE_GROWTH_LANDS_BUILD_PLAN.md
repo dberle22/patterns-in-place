@@ -144,8 +144,6 @@ grain and does not depend on a site-development classification.
   concentration curve, county bars, and Place ranked lens specified above.
 - [x] Build the population-versus-housing-unit comparison and a concentration
   versus dispersion read from the tract evidence.
-- [ ] Optionally read growth against Q2's physical job-center proximity surface,
-  preserving its distance-only label.
 - [x] Add permit context at its own grain, clearly labeled.
 
 **Done when:** the growth geography is inspectable across tracts, counties, and
@@ -153,14 +151,7 @@ Places; permit and job-proximity context remain separate explanatory lenses.
 
 ## Epic 5 — Review and handoff
 
-- [ ] Test sensitivity to material-growth statuses and the selected horizons.
-- [ ] Confirm residual, unincorporated, and split-Place groups are visible and
-  explicable.
-- [ ] Decide whether the observed patterns support an issue-layer
-  infill/greenfield interpretation; do not promote it into the Q3 method.
-- [ ] Determine whether a Q3-scoped ACS MOE check is needed before publishing
-  short-horizon tract findings.
-- [ ] Decide what the harmonization work should become for other analyses.
+Tracked in Backlog.md as pip-35, which also carries Epic 4's optional read against Q2's job-center proximity surface.
 
 **Done when:** the outputs are sensitivity-reviewed, their publication limits
 are explicit, and the reusable harmonization lessons are handed back to

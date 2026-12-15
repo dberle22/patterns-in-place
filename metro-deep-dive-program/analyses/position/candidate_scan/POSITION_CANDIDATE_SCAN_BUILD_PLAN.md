@@ -43,6 +43,8 @@ comes from DuckDB; the legacy CSV is comparison-only.
 
 ## Epic 3 — Review the Ranking
 
+The interactive review is tracked in Backlog.md as pip-28.
+
 - [x] Compare the updated scan with the legacy ordering.
 - [x] Review Richmond, Jacksonville, and several contrasting metros in the
   quantitative review.
@@ -59,6 +61,8 @@ No method adjustment is recommended before interactive analyst review.
 without reverse-engineering the notebook.
 
 ## Epic 4 — Close the Port
+
+Tracked in Backlog.md as pip-29.
 
 - Document the final method version and remaining caveats in the notebook.
 - Update the Position and program documentation to point to the Marimo surface.
