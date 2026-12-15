@@ -4,7 +4,7 @@ title: 'Stoop: v2 planning, on return'
 status: To Do
 assignee: []
 created_date: '2026-12-15T01:49:18Z'
-updated_date: '2026-12-15T11:38:37Z'
+updated_date: '2026-12-15T11:40:12Z'
 labels:
   - stoop
   - paused

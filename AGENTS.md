@@ -80,7 +80,7 @@ For multi-step tasks, state a brief plan:
   - **Acceptance criteria**: the small checks inside a task, ticked with `--check-ac`. Use subtasks (`-p`) only when a task splits into pieces reviewed separately.
 - Label each task with the folder area it touches (`mdd-program`, `panel`, `foundations`, and so on); a task can carry more than one.
 - Build plans and specs keep the design, method and rationale. Don't add new checkbox task lists to them; create Backlog.md tasks and link them from the plan instead. Plans not yet migrated keep their checklists until they are.
-- When you finish a task or end a working session, add a dated entry to `docs/WORKLOG.md`: the task IDs, what changed, and what's next.
+- Moving a task to Done adds its entry to `docs/WORKLOG.md` automatically, from the task's final summary (a Backlog.md hook runs `scripts/worklog_hook.py`), so write the final summary as the record. At the end of a working session, add a **Session** line under today's date by hand: what changed, with task IDs, plus **Come back to** lines for anything left open that isn't a task yet.
 - When a milestone closes, or a task delivers something someone will look for later, add a line to `docs/WORK_HISTORY.md` under its initiative.
 
 When creating or editing docs, follow `docs/CONVENTIONS.md`: doc type names, the status header, the README sections and the archive rules. Apply them to old docs only as you touch them.
