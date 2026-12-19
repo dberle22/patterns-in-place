@@ -24,6 +24,10 @@ When a "come back to" item becomes a task, add its ID to the line rather than de
 
 <!-- Entries below, newest date first. The Backlog.md hook adds task lines here. -->
 
+## 2026-12-19
+
+- **PIP-14 Done:** Panel: GitHub release v2026.1 and metadata check (plan Epic 5) (Public Panel). Published the companion GitHub release v2026.1 on dberle22/metro_micro_panel (tag on 32a9e0a, merge of PR #1). The release notes say Zenodo is canonical, link the version DOI (10.5281/zenodo.23020706) and the concept DOI (10.5281/zenodo.23020705), and attach no data files. Before releasing, Dan turned off the Zenodo GitHub integration so the release would not create a duplicate Zenodo record titled as the dataset. Verified: no webhook on the repo, and Zenodo still holds 1 version and no GitHub-archived record. The live metadata check passed on 2026-12-19: both DOIs resolve to record 23020706; Zenodo shows v2026.1, CC BY 4.0, Dataset, 7 files; the GitHub citation box and the license and attribution links work. The result is recorded in RELEASES.md in both repos, and the stale 'Unreleased v2026.1' CHANGELOG heading is fixed.
+
 ## 2026-12-15
 
 - **Session:** Wrote [WORK_HISTORY.md](WORK_HISTORY.md), a record of finished work since May by initiative. Updated [CONVENTIONS.md](CONVENTIONS.md) so build plans link Backlog.md tasks instead of carrying checkbox lists. Moved Stoop's frozen sprint backlog onto the board as paused tasks: pip-60 (v2 planning, promoted from draft-46) gates pip-61 to pip-81 across six Stoop milestones. Started this log and the hook that writes to it.
