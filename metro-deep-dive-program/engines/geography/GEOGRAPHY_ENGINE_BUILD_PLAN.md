@@ -266,14 +266,15 @@ refactor and governance pass, not a broad geometry reinvention.
 - [x] Define the new display products with explicit role and boundary-vintage
   metadata. The on-demand build writes `geo.*_display` and leaves legacy
   `geo.states`, `geo.counties`, `geo.cbsas`, and `geo.tracts_all_us` intact.
-- [ ] Add full TIGER/Line analytical geometry only where a spatial consumer
-  needs it; do not duplicate current display products.
+- Conditional, not scheduled: add full TIGER/Line analytical geometry only
+  where a spatial consumer needs it; do not duplicate current display products.
 - [x] Register the existing current tract, county, and CBSA products as
   approved read-only display geometry in `mart_geography.geometry_catalog`.
   Their 2024 Census cartographic-boundary provenance and stable join keys are
   documented without a national rebuild or a consumer migration.
-- [ ] Defer place, ZCTA, division, region, and US geometry until a named
-  consumer requires it; derive higher-level shapes from states where needed.
+- Conditional, not scheduled: defer place, ZCTA, division, region, and US
+  geometry until a named consumer requires it; derive higher-level shapes from
+  states where needed.
 
 #### Epic 5 disposition (2026-09-08)
 
@@ -339,14 +340,22 @@ vintage, and interpretation risk are concrete.
 
 ### 8. Integrate program consumers
 
-- [ ] Move Position / Internal Structure to governed tract geometry.
-- [ ] Use current county-to-CBSA rollups in Regional Role and Q6.
-- [ ] Use temporal harmonization in Q3 Where Growth Lands.
-- [ ] Use explicit place/ZCTA allocation in the first readability consumer.
-- [ ] Promote stable helpers to `foundations/geography/` after the second
-  unchanged consumer.
-- [ ] Update `docs/build_sequence.md` and the classification workbook as tasks
-  are completed.
+Reconciled 2026-12-14 against the consumer plans (Backlog.md pip-39).
+
+- [x] Move Position / Internal Structure to governed tract geometry. Its
+  closeout records `mart_geography` allocation and current display geometry
+  as consumed interfaces.
+- [x] Use current county-to-CBSA rollups in Regional Role and Q6. Q6 reports
+  `silver.xwalk_cbsa_county`; Regional Role reads the `mart_geography` region
+  lenses.
+- [x] Use temporal harmonization in Q3 Where Growth Lands. The Q3 audit
+  reuses the 2010-to-2020 temporal crosswalk and builds only its metric panel.
+- [x] Use explicit Place allocation in the first readability consumer. Q6 uses
+  the tract-to-Place allocation edges. No consumer uses ZCTA allocation yet.
+- Promotion of stable helpers to `foundations/geography/` after the second
+  unchanged consumer is tracked in Backlog.md as pip-40.
+- Keep `docs/build_sequence.md` and the classification workbook current as
+  consumers change.
 
 ### 9. Build regional-lens interfaces for Regional Role
 
@@ -401,19 +410,22 @@ that a Place is an exact child of a CBSA. This is a reusable Geography
 relationship: Places can span counties and CBSA boundaries, and unincorporated
 metro geography has no Place membership.
 
-- [ ] Build a 2020 `Place × CBSA` weighted membership relationship from the
+Delivered; the Q3 build plan's Geography dependency section records each
+item complete (reconciled 2026-12-14, pip-39).
+
+- [x] Build a 2020 `Place × CBSA` weighted membership relationship from the
   governed block registry's Place assignment, exact county-to-CBSA membership,
   and 2020 population, housing-unit, and land-area numerators.
-- [ ] Retain both directions of share, denominators, quality/coverage flags,
+- [x] Retain both directions of share, denominators, quality/coverage flags,
   source, and Place/CBSA boundary vintages. This is an allocation/membership
   surface, never an exact containment edge.
-- [ ] Publish a declared primary-CBSA association for each Place using its
+- [x] Publish a declared primary-CBSA association for each Place using its
   largest 2020 population share, while keeping every secondary/split membership
   available to consumers.
-- [ ] Document the consumer rule: direct Place measures are whole-Place values;
+- [x] Document the consumer rule: direct Place measures are whole-Place values;
   split Places need explicit allocation or a whole-Place caveat, and
   unincorporated geography must remain visible in a metro read.
-- [ ] Add national cardinality/weight checks plus Richmond and a split-Place
+- [x] Add national cardinality/weight checks plus Richmond and a split-Place
   smoke test; expose the result through `mart_geography`.
 
 **Done when:** a consumer can retrieve every Place associated with a CBSA,

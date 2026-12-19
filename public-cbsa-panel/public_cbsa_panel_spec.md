@@ -280,12 +280,12 @@ The core rule: a dataset alone is a link nobody clicks. A dataset attached to a 
 
 ### Post assets to produce
 
-These are build deliverables, not afterthoughts:
+These are build deliverables, not afterthoughts. They are tracked as pip-16 (the chart) and pip-17 (the rest):
 
-- [ ] One chart from `economics_industry_wide` that carries the analysis on its own
-- [ ] The quickstart query as a copy and paste block, tested
-- [ ] A 100 word dataset description reusable across Data Is Plural, NICAR and the repo
-- [ ] A screenshot or code snippet showing the query returning rows, for social
+- One chart from `economics_industry_wide` that carries the analysis on its own
+- The quickstart query as a copy and paste block, tested
+- A 100 word dataset description reusable across Data Is Plural, NICAR and the repo
+- A screenshot or code snippet showing the query returning rows, for social
 
 ### What not to do
 

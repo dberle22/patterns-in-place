@@ -22,7 +22,7 @@ Read this file first. Agent behaviour rules are in [AGENTS.md](AGENTS.md).
 | `scripts/` | Repo-level launchers (e.g. `start_research_tool.sh`). | — | — |
 | `config/` | Local R environment helper. | — | — |
 
-Details and next steps per area: [docs/STATUS.md](docs/STATUS.md). **Status meanings:** Active = in development. Paused = not in development, intended to resume. Legacy = kept only until its live parts move elsewhere; don't build new work here.
+Details per area, and the board filter for each area's open work: [docs/STATUS.md](docs/STATUS.md). **Status meanings:** Active = in development. Paused = not in development, intended to resume. Legacy = kept only until its live parts move elsewhere; don't build new work here.
 
 ## Context docs
 
@@ -30,6 +30,8 @@ Details and next steps per area: [docs/STATUS.md](docs/STATUS.md). **Status mean
 |---|---|
 | Where each area stands and what's next | [docs/STATUS.md](docs/STATUS.md) |
 | Strategy and sequencing across areas | [docs/ROADMAP.md](docs/ROADMAP.md) |
+| What has been finished, by initiative and month | [docs/WORK_HISTORY.md](docs/WORK_HISTORY.md) |
+| What changed each session, and what to come back to | [docs/WORKLOG.md](docs/WORKLOG.md) |
 | What we're building and how we think about places | [docs/OVERVIEW.md](docs/OVERVIEW.md) |
 | Data flow, warehouse schemas, which folder reads what | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Vocabulary (frames, acts, marts, zones) | [docs/GLOSSARY.md](docs/GLOSSARY.md) |

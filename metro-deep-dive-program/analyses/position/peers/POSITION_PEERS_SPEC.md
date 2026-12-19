@@ -204,9 +204,6 @@ durable issue assets remain out of scope.
   `mart_benchmarking`.
 - [x] Make `pip_benchmarking` importable in the Marimo environment through a
   documented repo-relative package install.
-- [ ] Add `queries/peer_overlap_summary.sql` without a synthetic composite
-  score.
-- [ ] Add rank, self-peer, duplicate, and null checks to headless QA.
 
 ### Marimo notebook
 
@@ -222,15 +219,10 @@ durable issue assets remain out of scope.
 
 ### Headless QA and verification
 
+Open QA and the interactive review are tracked in Backlog.md as pip-25, including `peer_overlap_summary.sql` and the headless QA checks from the contract section.
+
 - [x] Retain `peers.py` as a separate QA runner.
 - [x] Preserve CBSA-specific HTML output folders.
-- [ ] Reconcile notebook peer counts and ordering with the headless runner for
-  Richmond.
-- [ ] Run at least one additional CBSA and one frame-specific peer lens.
-- [ ] Confirm that every displayed peer traces to a promoted engine field.
-- [ ] Verify that the notebook performs no DuckDB writes.
-- [ ] Review the rendered notebook in both the VS Code Marimo view and
-  `marimo edit`.
 
 ## Success Check
 

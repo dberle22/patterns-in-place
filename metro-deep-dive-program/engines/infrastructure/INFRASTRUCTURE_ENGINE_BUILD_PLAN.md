@@ -235,18 +235,23 @@ explicitly as an empty adoption registry rather than inferred reuse.
 
 ### 6. Widen and promote
 
-- [ ] Run the same contract for Richmond and Jacksonville.
-- [ ] Add additional markets or infrastructure families only when routed
-  analyses call for them.
-- [ ] Open a national road, rail, or water-network extraction only when a
-  named all-market analysis needs it and the two-market interface is reused
+Reconciled 2026-12-14 (Backlog.md pip-39). The rest of this section is
+conditional guidance, not scheduled work.
+
+- [x] Run the same contract for Richmond and Jacksonville. Both markets'
+  candidates are validated and exposed through the versioned handoff; the
+  New York statewide build later reused it.
+- Add additional markets or infrastructure families only when routed analyses
+  call for them.
+- Open a national road, rail, or water-network extraction only when a named
+  all-market analysis needs it and the two-market interface is reused
   unchanged.
-- [ ] Reconcile with official or specialist sources only where comparison
-  shows a meaningful gain.
-- [ ] Promote stable code or tables to `foundations/` when the program's reuse
-  rule is met.
-- [ ] Update the engine contract, limitations, and program planning documents
-  as decisions are made.
+- Reconcile with official or specialist sources only where comparison shows a
+  meaningful gain.
+- Promote stable code or tables to `foundations/` when the program's reuse
+  rule is met (see Backlog.md pip-40).
+- Update the engine contract, limitations, and program planning documents as
+  decisions are made.
 
 ## First implementation slice
 

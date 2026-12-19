@@ -184,18 +184,18 @@ Approved as initial mappings 2026-11-02, with further review expected as analyse
 
 ## Deferred
 
-| Item | Why | Pick up when |
-|---|---|---|
-| Core Place overlap for NY (26 sec) | Only the Q6 notebook reads it. It would become the first file the notebook picks up, blanking Richmond's infrastructure context | A NY piece needs infrastructure by Census Place; do it together with the Q6 fix |
-| Q6 notebook infrastructure fix | Only needed once the overlap exists | Same |
-| Q4 market wiring | Markets are hardcoded in four places | A NY piece needs Q4 |
-| Corridor Intelligence inputs | Needs per-market entries, a mapping version update and CBSA-level NY infrastructure | A NY piece needs corridors |
-| **POI filter review** | Raw counts overstate some markets until this is done. Test the candidate filter against known places; decide its threshold and its closed-record and unmapped conditions; decide where it lives (shared view or each query); then check Internal Structure, other POI queries and Albany Part 1's posted POI counts | Before the first cross-market POI comparison |
-| Rules for 6 unmapped category values | 187 POIs, mostly `waterfall`; review with the taxonomy | Next taxonomy update |
-| Ports | Barely present in OSM tags; would need mapping review | A NY piece needs ports |
-| Fix Internal Structure Part 1 notebook | Crashes for every market. See [Notebook fixes](#notebook-fixes) | A NY piece needs the notebook |
-| Fix Internal Structure Part 2 notebook | Fails for every market, including Richmond. See [Notebook fixes](#notebook-fixes) | A NY piece needs the notebook |
-| Fix Infrastructure Explorer notebook | Can't start, for any market. See [Notebook fixes](#notebook-fixes) | A NY piece needs the notebook |
+| Item | Why | Pick up when | Backlog.md |
+|---|---|---|---|
+| Core Place overlap for NY (26 sec) | Only the Q6 notebook reads it. It would become the first file the notebook picks up, blanking Richmond's infrastructure context | A NY piece needs infrastructure by Census Place; do it together with the Q6 fix | draft-2 |
+| Q6 notebook infrastructure fix | Only needed once the overlap exists | Same | draft-2 |
+| Q4 market wiring | Markets are hardcoded in four places | A NY piece needs Q4 | draft-3 |
+| Corridor Intelligence inputs | Needs per-market entries, a mapping version update and CBSA-level NY infrastructure | A NY piece needs corridors | draft-4 |
+| **POI filter review** | Raw counts overstate some markets until this is done. Test the candidate filter against known places; decide its threshold and its closed-record and unmapped conditions; decide where it lives (shared view or each query); then check Internal Structure, other POI queries and Albany Part 1's posted POI counts | Before the first cross-market POI comparison | pip-10 |
+| Rules for 6 unmapped category values | 187 POIs, mostly `waterfall`; review with the taxonomy | Next taxonomy update | draft-6 |
+| Ports | Barely present in OSM tags; would need mapping review | A NY piece needs ports | draft-5 |
+| Fix Internal Structure Part 1 notebook | Crashes for every market. See [Notebook fixes](#notebook-fixes) | A NY piece needs the notebook | pip-11 |
+| Fix Internal Structure Part 2 notebook | Fails for every market, including Richmond. See [Notebook fixes](#notebook-fixes) | A NY piece needs the notebook | pip-11 |
+| Fix Infrastructure Explorer notebook | Can't start, for any market. See [Notebook fixes](#notebook-fixes) | A NY piece needs the notebook | pip-11 |
 
 ## Notebook fixes
 

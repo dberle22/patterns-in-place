@@ -2,6 +2,22 @@
 
 Last updated: 2026-05-12
 
+**Frozen 2026-12-14; open items moved to Backlog.md 2026-12-15.** Stoop is [parked](../../../docs/decisions/2026-12_park-stoop.md). Every open item below is now a task on the board under the initiative **Stoop**, labeled `paused` (`backlog task list --project Stoop --plain`). All of them wait on pip-60, v2 planning, which decides what to keep. This file keeps the sprint record as it was; don't tick items here.
+
+| Sprint section | Backlog.md |
+|---|---|
+| S1 Crime, School Quality, Crowd / Excel Upload | pip-61, pip-62, pip-63 (milestone *Stoop: Data platform foundation*) |
+| S2 Stoop Search Livability Scoring | pip-68 (*Stoop: Search Phase 1*) |
+| S3 Launch and Follow-Through; S4 UX Polish and Public Launch | pip-65, pip-66 (*Stoop: Explore v1 launch*) |
+| S4 Intelligence Platform (Foundation, Character, Livability, Opportunity, Cross-Product) | pip-72 to pip-76 (*Stoop: Intelligence platform*) |
+| S4 Rebrand and Docs Alignment; S4 Intelligence Layer | Not moved: already done in Sprint 3 (`app/stoop_explore.py`, the Explore intelligence panel and rankings) |
+| S4 Stoop Search Phase 1 (App Foundation, Demographic Expansion, Launch) | pip-70, pip-69, pip-71 (*Stoop: Search Phase 1*) |
+| S5 Shortlists | pip-77, pip-78, pip-79 (*Stoop: Shortlists*) |
+| S6 Property Listings and Search Phase 2 | pip-80, pip-81 (*Stoop: Search Phase 2*) |
+| Deferred table | Not moved; reviewed in pip-60 |
+
+Open items left in [workstreams.md](workstreams.md) went to pip-63 (WS7), pip-64 (WS6 Bon Appetit and NY Mag), pip-67 and pip-69 (WS4 follow-ups); the rest were overtaken by the sprints below.
+
 This is the active product backlog. Work is organized into sprints. Each task
 is labeled `[agent]`, `[you]`, or `[you+agent]`.
 

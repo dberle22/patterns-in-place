@@ -50,9 +50,8 @@ The complete sequenced workplan, acceptance criteria, and Dan-owned publication 
   - [x] Freeze the approved allowlist in `config/tables.yml`.
 - [x] Complete Epics 2–3: build the exporter, validation, and coverage report.
 - [x] Complete Epic 4 documentation and configurable examples; run them against the canonical public URL during Epic 5.
-- [ ] Complete Epic 5: establish public accounts and publish v2026.1.
-- [ ] Complete Epic 6: publish the analysis and outreach materials.
-- [ ] Complete Epic 7: automate source checks and prepare v2 candidates.
+- [x] Epic 5 data release: v2026.1 published on Zenodo, 2026-09-28.
+- Remaining work for Epics 5 to 7 is tracked in Backlog.md under the milestones **Panel: v2026.1 launch** and **Panel: v2** (pip-14 to pip-23). See [BUILD_PLAN.md](BUILD_PLAN.md).
 
 ## Handoff rule
 

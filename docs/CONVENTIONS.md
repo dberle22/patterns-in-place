@@ -1,7 +1,7 @@
 # Documentation Conventions
 
 **Status:** Active
-**Updated:** 2026-09-29
+**Updated:** 2026-12-15
 
 How docs in this repo are named, structured, kept current and retired. The docs are written for Dan and AI agents; public-facing docs are built separately for each release (e.g. `public-cbsa-panel/`).
 
@@ -31,13 +31,15 @@ Name planning docs `<SCOPE>_<TYPE>.md` in capitals, e.g. `POI_ENGINE_BUILD_PLAN.
 | Type | Purpose | Lifecycle |
 |---|---|---|
 | `README` | Entry point for a folder | Always current |
-| `ROADMAP` | What's next for an area | Always current |
+| `ROADMAP` | What's next for an area, in order, linking to Backlog.md tasks and milestones | Always current |
 | `SPEC` | What we're building and why | Frozen once built; later changes get a dated note at the top |
-| `BUILD_PLAN` | Task list with checkboxes | Archived when all tasks are done |
+| `BUILD_PLAN` | How a piece of work gets built: approach, epics, method, findings and the review record. Open work is Backlog.md tasks, linked by ID | Archived when all of its tasks are Done |
 | `CONTRACT` | An interface other code relies on: tables, columns, functions | Always current; update it in the same change as the code |
 | `AUDIT` / `REVIEW` | Findings at a point in time | Dated in the header; never edited afterwards |
 | `NOTES` | Working notes and open questions | Pruned, or archived when the work closes |
 | `DECISIONS` | Dated records of choices that shouldn't be re-argued | Append-only; a reversal is a new entry |
+
+**Tasks live in Backlog.md, not in docs.** Don't add checkbox lists to any doc; create Backlog.md tasks with acceptance criteria and link their IDs from the plan, as [AGENTS.md](../AGENTS.md) §5 describes. Ticked items already in a plan stay as its history. A plan that still has unticked boxes hasn't been migrated yet: move them to Backlog.md when you next work from it.
 
 **Names already in use** stay as they are. Treat them as the closest type:
 
@@ -87,9 +89,11 @@ When two docs could answer the same question, one of them owns it and the other 
 | Topic | Owner |
 |---|---|
 | Folder map, DB path, Python environments | Root [README.md](../README.md) |
-| Where each area stands and its next step | [STATUS.md](STATUS.md); the root README's status labels must match it |
-| Strategy and sequencing across areas | [ROADMAP.md](ROADMAP.md) |
-| Area task lists | Each area's `ROADMAP.md` or build plan, linked from STATUS |
+| Where each area stands, and the board filter for its open work | [STATUS.md](STATUS.md); the root README's status labels must match it |
+| Strategy and sequencing across areas: phases, initiatives and epics | [ROADMAP.md](ROADMAP.md) |
+| Open tasks, their status and acceptance criteria | Backlog.md (`backlog/`); plans and roadmaps link task IDs |
+| Finished work, by initiative | [WORK_HISTORY.md](WORK_HISTORY.md) |
+| What changed each working session | [WORKLOG.md](WORKLOG.md) |
 | Publishing strategy | [strategy/PUBLISHING.md](strategy/PUBLISHING.md) |
 | What we're building, the thinking model, principles | [OVERVIEW.md](OVERVIEW.md) |
 | Data flow, warehouse schemas, folder dependencies | [ARCHITECTURE.md](ARCHITECTURE.md) |

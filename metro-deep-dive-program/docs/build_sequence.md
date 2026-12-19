@@ -20,44 +20,31 @@ except as the reason an analysis is worth building.
 
 ## Where we are
 
-The initial engine/component work gives us enough underneath the first
-Position notebooks:
+Updated 2026-12-14 to match the per-analysis READMEs and `docs/STATUS.md`.
+Next steps for every item below are tracked in Backlog.md: run
+`backlog task list --project Intelligence --plain` or
+`backlog task list --project "Deep Dive Program" --plain`.
 
-| Engine or component | Readiness for analyses | Next use |
+| Engine, component or analysis | Where it stands | Backlog.md |
 |---|---|---|
-| Intelligence Framework | Ready for current Position use; Phase 7 consumer contract review is next | Profile, Peers, Candidate Scan, Internal Structure |
-| Profile surfaces and notebook | Implemented; interactive review pending | Position / Profile notebook |
-| Peer surfaces and notebook | Implemented; interactive review pending | Position / Peers notebook |
-| Benchmarking | Ready for the current national and peer comparisons | Profile, Peers, then routed Explanation and Thematic work |
-| Time-Series / Trajectory | 50-metric direct recurring panel and notebook implemented; interactive review and contract freeze pending | Position / Trajectory notebook |
-| Zone model and geography | Phase 7 tract/ZCTA marts and Geography relationships exist; next geographic priority is sourced local-neighborhood mapping with tract/ZCTA relationships | Position / Internal Structure |
-| Corridor Intelligence | Paused prototype; Jacksonville/Richmond artifacts are method reference only, not a consumer dependency | Optional, analysis-local corridor exploration |
-| POI Engine | Ready for Richmond analysis: classified, provenance-rich points with tract/county assignment | Q4 access method and Position / Internal Structure activity views |
-| Infrastructure Engine | Ready for analysis integration: Richmond/Jacksonville core road, rail, river/canal candidates are validated and exposed through a versioned handoff; promotion remains gated | Position / Internal Structure physical skeleton, Q4 where needed, or Q2 straight-line proximity; analytical-CBSA geometry remains a Geography gate |
+| Intelligence Framework | Phases 0 to 7 promoted to `mart_intelligence`. Remaining work is consumer-side review through Position, plus the GDP refresh and the N11 IRS rebuild | pip-24 to pip-30, pip-49, pip-9 |
+| Position: Profile, Peers, Trajectory | Notebooks implemented; headless QA and interactive review pending | pip-24, pip-25, pip-26 |
+| Position: Candidate Scan | Epics 1 and 2 and the Discovery companion complete; interactive review pending | pip-28, pip-29 |
+| Position: Internal Structure | Parts 1 and 2 implemented for Richmond; analyst review waits on notebook fixes | pip-30, pip-11 |
+| Time-Series / Trajectory engine | 50-metric panel implemented; core KPI expansion and contract freeze pending | pip-27 |
+| Explanation Q1 Supply or Demand | Operational notebooks and validation complete; index decision and multi-market reads remain | pip-31, pip-32 |
+| Explanation Q2 Job Proximity | Epic 3 outcomes notebook complete; Richmond review, then handoff | pip-33, pip-34 |
+| Explanation Q3 Where Growth Lands | Growth-location read built; review and handoff remain | pip-35 |
+| Explanation Q4 Daily Needs | Epics 1 to 4 complete for Richmond and Jacksonville; compare and reuse decision remain | pip-36 |
+| Explanation Q6, Regional Role, Catchment | Q6 and Catchment complete; Regional Role needs a second market; Site Intelligence needs a rendered review | pip-37, pip-38 |
+| Thematic A1 to A10 | Provisional scaffolds; only each Epic 1 audit is authorized | drafts |
+| Geography engine | Place-to-CBSA membership, temporal crosswalk, allocation edges and region lenses in use by Q3, Q6, Regional Role and Internal Structure | pip-40 (promotion) |
+| POI engine | Used by Q4, Internal Structure and the New York statewide build | pip-40, pip-10 |
+| Infrastructure engine | Richmond and Jacksonville validated with a versioned handoff; New York statewide layers built | pip-11 (notebooks) |
+| Corridor Intelligence | Paused prototype; method reference only | draft |
 
-The immediate move is therefore not another program-level design pass. It is
-to turn the ready Position capabilities into notebooks with viewable outputs.
-The Time-Series pilot is ready to be reviewed through the Trajectory surface,
-where metric evidence can be inspected in context.
-
-### Newly unblocked infrastructure work
-
-The engine is no longer a source-ingestion blocker. Build the first Q2
-straight-line job-proximity notebook from existing job centers and tract prices,
-without routing — that notebook also establishes the shared access method. The Q4
-daily-needs notebook then builds on it from the POI handoff, deciding explicitly
-whether it needs any physical infrastructure context.
-
-Note the ordering change: Q4 was previously listed first here, but Q4 now re-runs
-Q2's access method with POI clusters as the center input, so Q2 comes first. Q4's
-own work — the daily-needs basket and category coverage — can be designed in
-parallel.
-
-Do not open routing, barrier, catchment, or corridor work merely to exercise the
-engine. Geography's next supporting slice is an
-analytical CBSA boundary; it is required before the validated infrastructure
-candidates become authoritative consumer layers or are considered for
-promotion.
+The New York series is the program's first published work; its pieces pull
+on these analyses through `issues/ny_state/`.
 
 ## Analysis notebook sequence
 

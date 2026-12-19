@@ -190,7 +190,6 @@ must not become a second data mart or silently diverge from notebook queries.
 - [x] Create separate identity, percentile, topic/subject, and raw KPI queries.
 - [x] Make `pip_benchmarking` importable in the Marimo environment through a
   documented repo-relative package install.
-- [ ] Add query-level uniqueness, required-frame, and null checks to headless QA.
 
 ### Marimo notebook
 
@@ -206,13 +205,10 @@ must not become a second data mart or silently diverge from notebook queries.
 
 ### Headless QA and verification
 
+Open QA and the interactive review are tracked in Backlog.md as pip-24, including the query-level checks from the contract section.
+
 - [x] Retain `profile.py` as a separate QA runner.
 - [x] Preserve CBSA-specific HTML output folders.
-- [ ] Reconcile notebook row counts with the headless runner for Richmond.
-- [ ] Run at least one additional CBSA to verify parameterization.
-- [ ] Verify that the notebook performs no DuckDB writes.
-- [ ] Review the rendered notebook in both the VS Code Marimo view and
-  `marimo edit`.
 
 ## Success Check
 

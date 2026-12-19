@@ -110,12 +110,12 @@ succeeded for both formats.
 
 ## Epic 5 — Validate, promote, and hand off
 
+The rendered HTML and PDF review is tracked in Backlog.md as pip-38.
+
 - [x] Run the complete path for Baymeadows and a second Jacksonville site with
   no code changes between sites.
 - [x] Reconcile every client-visible KPI, table row, chart value, and map
   caption against the adapter contract.
-- [ ] Review actual HTML/PDF for layout, page breaks, chart labels, map
-  readability, citations, missingness, and no absolute local paths.
 - [x] Run focused tests, `marimo check --strict` for both notebooks, and
   `git diff --check`.
 - [x] Revisit every provisional section and either promote it to

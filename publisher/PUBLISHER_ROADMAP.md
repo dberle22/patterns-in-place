@@ -1,6 +1,6 @@
 # Publisher — Product Roadmap
 
-**Status:** Paused (since 2026-07). Resume plan: `docs/ROADMAP.md` → Resuming a paused area; publishing strategy in `docs/strategy/PUBLISHING.md`.
+**Status:** Paused (since 2026-07), except Chart a Day, which restarts in Phase 1 (`docs/ROADMAP.md` → Phases). The chatbot's return is in `docs/ROADMAP.md` → Resuming a paused area; publishing strategy in `docs/strategy/PUBLISHING.md`.
 **Updated:** 2026-09-29 (status header only; content unchanged since 2026-07-13)
 
 *Last updated: 2026-07-13. This roadmap is referenced from `docs/ROADMAP.md` (previously `PLATFORM_ROADMAP.md` → Track G and Track H). It covers three distinct products that share the same foundations layer (DuckDB warehouse, `chart_engine_py`, semantic layer, Gold tables) but have different execution models, outputs, and distribution channels.*
@@ -347,6 +347,8 @@ publisher/
 
 ### Milestones
 
+Paused. Tracked as Backlog.md drafts under the initiative **Publisher**: draft-35 (DS-0) and draft-36 (DS-1, then DS-2 and DS-4).
+
 | ID | Milestone | Description | Status | Depends on |
 |---|---|---|---|---|
 | DS-0 | Folder rename | `content/` → `data_stories/`; update CLAUDE.md + README | Ready | — |
@@ -358,13 +360,15 @@ publisher/
 
 ### Non-technical work (parallel, no build dependency)
 
-- [ ] Set up Substack publication: name, tagline, welcome post placeholder — before or alongside DS-1
-- [ ] Set up PiP X account: handle, bio, profile image, pinned post slot
-- [ ] Set up PiP Bluesky account: same
-- [ ] Build urban-econ follow list on X: Parsons, Stone, Kolko, Cortright, EIG, Armlovich, Gray, Darrell Owens, M. Nolan Gray
-- [ ] Daily X engagement habit: 10 min/day; replies with charts or analysis before original posts
-- [ ] Submit Substack RSS to R-bloggers after first R-adjacent post
-- [ ] Engagement tracker: YAML or spreadsheet — post date, platform, likes, replies, follows gained, notes. One row per post. Reviewed weekly.
+The X and Bluesky accounts are pip-41 and the engagement tracker is pip-43 (Chart a Day). The Substack publication exists: the NY series publishes there. The rest stay as guidance.
+
+- Set up Substack publication: name, tagline, welcome post placeholder — before or alongside DS-1
+- Set up PiP X account: handle, bio, profile image, pinned post slot
+- Set up PiP Bluesky account: same
+- Build urban-econ follow list on X: Parsons, Stone, Kolko, Cortright, EIG, Armlovich, Gray, Darrell Owens, M. Nolan Gray
+- Daily X engagement habit: 10 min/day; replies with charts or analysis before original posts
+- Submit Substack RSS to R-bloggers after first R-adjacent post
+- Engagement tracker: YAML or spreadsheet — post date, platform, likes, replies, follows gained, notes. One row per post. Reviewed weekly.
 
 ### Distribution activations (artifact-gated)
 
@@ -400,6 +404,8 @@ publisher/
 | CE-9 | Automated posting via API | X API + Bluesky API integration; evaluate cost vs value once concept is proven; consider Bluesky-first since its API is free | After CE-8 | CE-8 |
 
 ### Task Breakdown by Milestone
+
+Open Chart a Day work is tracked in Backlog.md under the initiative **Chart a Day**. Milestone **Chart a Day: restart**: pip-41 (accounts and schedule), pip-42 (New York series questions), pip-43 (engagement log, CE-7.1 to CE-7.4), pip-44 (first 5 posts, CE-5) and pip-45 (communities). Milestone **Chart a Day: runner**: pip-46 (CE-3.2), pip-47 (CE-4) and pip-48 (CE-6 and CE-7.5). CE-8 and CE-9 are drafts (draft-20, draft-21). The milestone table above keeps the design; the checklists below keep only completed items as the record.
 
 ---
 
@@ -497,12 +503,6 @@ publisher/
 - [x] **CE-3.1.6** Add a second structured entry to `chart_a_day/MANUAL_RUN_LOG.md` for `q006`, then compare the `q003` and `q006` failures to identify reusable prompt fixes versus chart-specific code fixes
 
 **CE-3.2 — Build `shared/chart_bridge.py`**
-- [ ] **CE-3.2.1** Create `publisher/shared/` directory with an empty `__init__.py`
-- [ ] **CE-3.2.2** Create `publisher/shared/db.py` — a thin DuckDB connection helper: `def get_connection(read_only=True) -> duckdb.DuckDBPyConnection` that reads the DB path from `FOUNDATIONS_PATH` env var (`<FOUNDATIONS_PATH>/etl/data/duckdb/patterns_in_place.duckdb`); raise a clear error if `FOUNDATIONS_PATH` is not set
-- [ ] **CE-3.2.3** Create `publisher/shared/chart_bridge.py` with a single public function: `def render_chart(data: pd.DataFrame, chart_type: str, column_mapping: dict, title: str, subtitle: str | None, benchmark: dict | None, output_path: Path) -> Path` — internally builds a `ChartRequest` and calls `chart_engine_py.render()`; returns the path to the saved PNG
-- [ ] **CE-3.2.4** Add `BenchmarkConfig` support in `chart_bridge.py`: if `benchmark` dict is provided (keys: `value`, `label`), build a `BenchmarkConfig` and attach it to the request
-- [ ] **CE-3.2.5** Add `OutputConfig` in `chart_bridge.py`: always set `save=True` and route to `output_path`; always use `Theme.default()`
-- [ ] **CE-3.2.6** Smoke test the bridge: write a 10-line test script that loads `q003/result.csv`, calls `render_chart()`, and confirms the PNG was written; run it and confirm it passes
 
 **Verification:** `publisher/shared/` has `__init__.py`, `db.py`, `chart_bridge.py`. The smoke test script runs without error. The bridge function signature is documented with a one-line docstring.
 
@@ -514,18 +514,6 @@ publisher/
 
 **Audit note:** The scaffold from CE-0.4 already has `--next`, `--status`, `--note`, `resolve_entry`, `print_status`, `append_note`. What CE-4 adds is the `run_skill_chain()` function and wires it into the `--next` flow.
 
-- [ ] **CE-4.1** Add `run_skill_chain(entry: QueueEntry) -> Path` to `run_next.py`: orchestrates the three steps; creates `output/{q_id}/` if it doesn't exist; returns the output directory path
-- [ ] **CE-4.2** Implement `run_sql_step(entry, output_dir)` in `run_next.py`: reads `backlog.yaml` entry fields, invokes `sql_agent.md` skill via the Claude SDK, saves `result.sql` and `result.csv`; raises on empty result set
-- [ ] **CE-4.3** Implement `run_chart_step(entry, output_dir)` in `run_next.py`: reads `result.csv`, calls `shared.chart_bridge.render_chart()` with the appropriate chart type (derive from `template_id` using the same mapping as in `chart_request.md`), and saves the Python candidate as `chart_py.png`
-- [ ] **CE-4.4** Implement `run_social_step(entry, output_dir)` in `run_next.py`: reads `result.csv` + `chart_py.png`, invokes `social_copy.md` skill via the Claude SDK, saves `post.md`, and only writes `post_x.md` / `post_bluesky.md` if the skill decides the copy should diverge by platform
-- [ ] **CE-4.5** Write `question.md` at the end of `run_skill_chain()`: one-liner with question text, q_id, template, geo level, run timestamp
-- [ ] **CE-4.6** Append a runner-generated partial entry to `chart_a_day/MANUAL_RUN_LOG.md` marking the Python portion `complete` and the R/parity portion `not_reviewed`
-- [ ] **CE-4.7** After successful Python-side run, call `queue_manager.update_status(entry.id, "ran")` — this stamps `ran_at`; do not treat that status alone as parity completion
-- [ ] **CE-4.8** Add artifact completeness check at the end of `run_skill_chain()`: verify the Python-side required files exist (`question.md`, `result.sql`, `result.csv`, `chart_py.png`, `post.md`); treat `post_x.md` and `post_bluesky.md` as optional platform-specific overlays; print which required files are missing if any
-- [ ] **CE-4.9** Add `--dry-run` flag to `run_next.py`: prints which question would run and what steps would execute, but does not invoke Claude or write any files
-- [ ] **CE-4.10** Add a follow-up reviewer step outside the runner: render `chart_r.png`, compare against `chart_py.png`, and update the existing `MANUAL_RUN_LOG.md` entry with the parity verdict before checking off the corresponding Phase 5 tracker item
-- [ ] **CE-4.11** Test the runner end-to-end on `q004` (median gross rent trend): `python chart_a_day/runner/run_next.py --next`; confirm the Python-side artifact files are written and `backlog.yaml` shows `q004` as `ran`
-
 **Verification:** `python run_next.py --status` shows correct counts. `python run_next.py --dry-run` prints the next ready question without side effects. `python run_next.py --next` on a clean `ready` entry produces the Python-side artifact set and updates the backlog. The corresponding Phase 5 checklist item is only checked off after `chart_r.png` and the final `MANUAL_RUN_LOG.md` parity verdict are added manually.
 
 ---
@@ -534,12 +522,6 @@ publisher/
 
 **Goal:** Run five questions through the full `run_next.py` pipeline, review every artifact set, and produce five pairs of social copy ready to post. The emphasis is on quality review and iteration, not speed. By the end, you have five charts and ten post drafts (X + Bluesky for each) and a clear read on what the social copy still gets wrong.
 
-- [ ] **CE-5.1** Run `run_next.py --next` for q004, q005, q007, q008, q013 — five questions across `trend`, `compare_selected`, and `growth` templates (mix of chart types)
-- [ ] **CE-5.2** For each run: open the output folder; read `question.md`; review `chart_r.png` and `chart_py.png` side by side; read `post.md` plus any platform-specific variants that exist; write a one-paragraph verdict in `step_notes.md` and a structured verdict in `MANUAL_RUN_LOG.md` — is Python at parity, needs copy edit only, needs chart rework, or blocked?
-- [ ] **CE-5.3** Fix any charts that failed or rendered poorly: note the specific `column_mapping`, `chart_type`, or Python parity gap that caused the issue; fix it in `chart_request.md` or `chart_engine_py` so the next run doesn't repeat it
-- [ ] **CE-5.4** Edit social copy to post-ready quality for the best three of the five: keep edits minimal — fix factual errors, tighten the hook, cut to character limit
-- [ ] **CE-5.5** Update `backlog.yaml`: any question whose copy is post-ready gets status `reviewed`; blocked questions get a `notes` update explaining the issue
-- [ ] **CE-5.6** Write a brief skill iteration log at `chart_a_day/skills/ITERATION_LOG.md`: one section per skill, what changed after CE-5 runs and why
 - [x] **CE-5.7** Summarize the first tranche (`q003`, `q006`, `q024`) at the top of `MANUAL_RUN_LOG.md`: recurring failure modes, instruction changes adopted, and what is now stable enough to scale across the rest of the backlog
 - [x] **CE-5.8** Create a repo-local backlog-replenishment Skill at `.codex/skills/chart-question-generator/` so exhausted queues can be refilled with backlog-ready YAML entries instead of ad hoc notes; document the skill in `chart_a_day/README.md` and the roadmap orientation section
 
@@ -553,15 +535,6 @@ publisher/
 
 **Audit note:** `frontend/streamlit_app.py` already exists with a QA tab for the chatbot. The Chart Engine tab is a new tab alongside it, reading from `chart_a_day/output/` instead of the chatbot pipeline. `chart_a_day/runner/queue_manager.py` already has `update_status()` — the frontend calls it directly.
 
-- [ ] **CE-6.1** Add a `Chart Engine` tab to `streamlit_app.py` using `st.tabs()`
-- [ ] **CE-6.2** In the tab: load `backlog.yaml` via `QueueManager`; display a `st.selectbox` of questions filtered to `ran` or `reviewed` status, showing `q_id + question text`
-- [ ] **CE-6.3** On question select: show `st.image` of `chart_a_day/output/{q_id}/chart_py.png` by default, with a side-by-side option for `chart_r.png` when it exists; show `st.text_area` for `post.md` content (editable); if `post_x.md` or `post_bluesky.md` exist, expose them as optional override fields
-- [ ] **CE-6.4** Add Save button: on click, write the edited text back to `post.md` and any platform-specific override files that were edited
-- [ ] **CE-6.5** Add Approve button: calls `queue_manager.update_status(q_id, "reviewed")`; on success shows `st.success`
-- [ ] **CE-6.6** Add Reject/Reset button: calls `queue_manager.update_status(q_id, "ready")`; clears the output folder (ask for confirmation first via `st.warning` + second click)
-- [ ] **CE-6.7** Add a status summary sidebar in the tab: `st.metric` widgets showing counts by status (ready / ran / reviewed / posted)
-- [ ] **CE-6.8** Test the tab locally: run `streamlit run frontend/streamlit_app.py`; confirm all five q003–q007 entries load, image shows, copy is editable, approve/reject updates the YAML
-
 **Verification:** Tab renders without error. Approve/reject updates `backlog.yaml`. Edited copy is saved to disk. Character counts show on the text areas.
 
 ---
@@ -569,13 +542,6 @@ publisher/
 #### CE-7 — Engagement Telemetry
 
 **Goal:** Add a lightweight log so every posted entry has a performance record. Start as a YAML append-log — one file, one entry per post. Graduate to DuckDB only after 20+ data points when the field set is stable.
-
-- [ ] **CE-7.1** Create `chart_a_day/engagement_log.yaml` — empty list `[]` as initial state
-- [ ] **CE-7.2** Define the log schema (document in file header comment): `q_id`, `posted_at`, `platform` (x / bluesky), `post_url`, `likes`, `replies`, `reposts`, `follows_gained`, `notes`
-- [ ] **CE-7.3** Add a `log-engagement` subcommand to `run_next.py`: `python run_next.py --log-engagement --id q003 --platform x --url <url> --likes 12 --replies 3 --reposts 2`; appends to `engagement_log.yaml` and updates `backlog.yaml` status to `posted`
-- [ ] **CE-7.4** Add engagement summary to the `--status` output: if `engagement_log.yaml` has entries, print average likes and total posts per platform
-- [ ] **CE-7.5** Add an Engagement tab to `frontend/streamlit_app.py`: load `engagement_log.yaml`; show a table of all entries sorted by `posted_at`; show a bar chart of likes by `q_id` using `st.bar_chart`
-- [ ] **CE-7.6** After 20+ entries, evaluate whether the field set is stable; if yes, write a migration script to move `engagement_log.yaml` into a DuckDB table at `chart_a_day/engagement.duckdb` (keep the YAML as a backup)
 
 **Verification:** `run_next.py --log-engagement` appends to the YAML without overwriting prior entries. `--status` prints engagement summary when data exists. Engagement tab loads in the frontend.
 
@@ -585,11 +551,6 @@ publisher/
 
 **Goal:** Analyze engagement data from 10+ posts across both formats; establish a default. This is a data task, not a build task — the deliverable is a decision recorded in the roadmap, not code.
 
-- [ ] **CE-8.1** Ensure all canonical social drafts are tagged with format type (standalone vs thread opener), and only tag platform-specific files when they actually exist
-- [ ] **CE-8.2** Filter `engagement_log.yaml` to 10+ posted entries; compute average likes + replies by format type and platform
-- [ ] **CE-8.3** Write a one-page decision doc at `chart_a_day/FORMAT_DECISION.md`: the data, the conclusion, the default format going forward, and any exceptions (e.g. "threads for methodology-heavy charts")
-- [ ] **CE-8.4** Update `social_copy.md` skill to default to the winning format; remove the "both formats" instruction
-
 **Verification:** `FORMAT_DECISION.md` exists with numeric evidence. `social_copy.md` has a clear default format.
 
 ---
@@ -598,26 +559,13 @@ publisher/
 
 **Goal:** Replace the manual copy-and-paste posting step with API calls. Start with Bluesky (free API) and evaluate X only after concept is proven and API cost is justified.
 
-- [ ] **CE-9.1** Set up Bluesky API credentials: create an app password in Bluesky settings; store as environment variable `BLUESKY_APP_PASSWORD` and `BLUESKY_HANDLE`
-- [ ] **CE-9.2** Install `atproto` Python client: `pip install atproto`; add to `requirements.txt`
-- [ ] **CE-9.3** Create `chart_a_day/runner/post_bluesky.py`: `def post(q_id: str, copy_path: Path, image_path: Path) -> str` — authenticates, uploads image blob, creates post with text from the standalone section of `post_bluesky.md` when it exists, otherwise from `post.md`; returns the post URL
-- [ ] **CE-9.4** Add `--post` flag to `run_next.py`: `python run_next.py --post --id q003 --platform bluesky` — calls `post_bluesky.post()`, logs engagement entry with the returned URL, updates status to `posted`
-- [ ] **CE-9.5** Run a test post on a private/test Bluesky account before the real account; confirm image attaches correctly and character limit is not exceeded
-- [ ] **CE-9.6** Evaluate X API: at this point, check the current X API v2 pricing for posting (it has changed multiple times); document the monthly cost for 30 posts/month at `chart_a_day/runner/X_API_EVAL.md`; decide whether to proceed
-- [ ] **CE-9.7** If X API is justified: create `chart_a_day/runner/post_x.py` with the same interface as `post_bluesky.py`; use `tweepy` or the native `x-api-client`; store credentials as `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET`
-- [ ] **CE-9.8** Add rate limiting guard to both post functions: if `posted_at` for any entry in `engagement_log.yaml` has a timestamp within the last 2 hours, print a warning and require `--force` to override
-
 **Verification:** Bluesky test post appears on the test account with image attached. `--post` updates `backlog.yaml` and appends to `engagement_log.yaml`. Rate limit guard blocks double-posting.
 
 ---
 
 ### Non-technical work (parallel)
 
-- [ ] Finalize PiP X account handle and bio before CE-4 (posts need a destination)
-- [ ] Finalize PiP Bluesky account — same
-- [ ] Posting time decision: weekday mornings ET is the baseline for data content; adjust based on early engagement data
-- [ ] Join: MotherDuck Slack, DuckDB Discord, Locally Optimistic, dbt Slack, BetaNYC Slack, ACS Data Users Group, Bluesky #rstats — chart posts land better in communities you're already in
-- [ ] Engagement tracker setup: before CE-4 so you have data from the first posts
+Tracked as pip-41 (accounts, posting time) and pip-45 (communities); the engagement tracker is pip-43.
 
 ### Distribution activations (artifact-gated)
 
@@ -637,6 +585,8 @@ publisher/
 
 ### Milestones
 
+Paused. The first step on return is pip-59 (CH-0). The rest are Backlog.md drafts under the initiative **Publisher**: draft-37 (CH-1, CH-2), draft-38 (CH-3), draft-39 (CH-4, CH-5), draft-40 (CH-6) and draft-41 (CH-7, CH-8).
+
 | ID | Milestone | Description | Status | Depends on |
 |---|---|---|---|---|
 | CH-0 | Wire intelligence catalogs | Load `theme_catalog.yml`, `intelligence_catalog.yml`, `question_catalog.yml` into `chatbot/query/catalogs.py`; required before Intelligence frame queries work | Unblocked | — |
@@ -651,10 +601,10 @@ publisher/
 
 ### Non-technical work (parallel)
 
-- [ ] Auth decision also involves: email list/waitlist gate? That's a Substack or Mailchimp list-building moment — think through before CH-3
-- [ ] Show HN post framing: "Show HN: constrained NL-to-SQL for US metro data using a semantic layer instead of free-form LLM queries" — prep framing before CH-5 deploy
-- [ ] Basic usage telemetry: log questions asked to an append-CSV or DuckDB table before going public — you'll want data on what people actually ask; set up at CH-5
-- [ ] Join communities before CH-7: Hacker News account (post on the day of Show HN), MotherDuck Slack, dbt Slack semantic layer channels; the HIB-2 post lands better from a warm account
+- Auth decision also involves: email list/waitlist gate? That's a Substack or Mailchimp list-building moment — think through before CH-3
+- Show HN post framing: "Show HN: constrained NL-to-SQL for US metro data using a semantic layer instead of free-form LLM queries" — prep framing before CH-5 deploy
+- Basic usage telemetry: log questions asked to an append-CSV or DuckDB table before going public — you'll want data on what people actually ask; set up at CH-5
+- Join communities before CH-7: Hacker News account (post on the day of Show HN), MotherDuck Slack, dbt Slack semantic layer channels; the HIB-2 post lands better from a warm account
 
 ### Distribution activations (artifact-gated)
 

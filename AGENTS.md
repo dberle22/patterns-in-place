@@ -68,14 +68,20 @@ For multi-step tasks, state a brief plan:
 
 ---
 
-## 5. Update Planning Docs
+## 5. Track Work in Backlog.md
 
-**Tick off tasks as you complete them.**
+**Tasks live in Backlog.md; plans hold the design.**
 
-When working on a sprint or series of tasks:
-- Tick off tasks as you complete them.
-- Add any unplanned tasks that were required and tick them off once done.
-- Add a short summary of completed work to the planning doc for easy review.
+- Task progress is tracked in Backlog.md (`backlog/`), using the workflow in the Backlog.md block at the end of this file. Add any unplanned tasks the work required as new tasks.
+- Work is organized in four levels:
+  - **Initiative**: a large body of work, such as NY Series, Foundations or Chart a Day. Set it as the task's `--project`; the list is in `backlog/config.yml`.
+  - **Epic**: a major deliverable, such as one article or one release. It is a milestone (`-m`).
+  - **Task**: a building block, about one working session or PR, with acceptance criteria.
+  - **Acceptance criteria**: the small checks inside a task, ticked with `--check-ac`. Use subtasks (`-p`) only when a task splits into pieces reviewed separately.
+- Label each task with the folder area it touches (`mdd-program`, `panel`, `foundations`, and so on); a task can carry more than one.
+- Build plans and specs keep the design, method and rationale. Don't add new checkbox task lists to them; create Backlog.md tasks and link them from the plan instead. Plans not yet migrated keep their checklists until they are.
+- Moving a task to Done adds its entry to `docs/WORKLOG.md` automatically, from the task's final summary (a Backlog.md hook runs `scripts/worklog_hook.py`), so write the final summary as the record. At the end of a working session, add a **Session** line under today's date by hand: what changed, with task IDs, plus **Come back to** lines for anything left open that isn't a task yet.
+- When a milestone closes, or a task delivers something someone will look for later, add a line to `docs/WORK_HISTORY.md` under its initiative.
 
 When creating or editing docs, follow `docs/CONVENTIONS.md`: doc type names, the status header, the README sections and the archive rules. Apply them to old docs only as you touch them.
 
@@ -144,3 +150,27 @@ Comments should help a human quickly understand:
 
 Favor section headers and brief walkthrough-style comments in the style of `foundations/etl/silver/acs_age_silver.R`.
 Do not comment every line; focus on the parts that would otherwise take time to reason through.
+
+<!-- BACKLOG.MD GUIDELINES START -->
+<!-- backlog.md-instructions-version: 1.57.4 -->
+<CRITICAL_INSTRUCTION>
+
+## Backlog.md Workflow
+
+This project uses Backlog.md for task and project management.
+
+**At the beginning of each conversation in this project, run `backlog instructions overview` before answering or taking action. Re-read it only if you have not read it yet in the current conversation.**
+
+Use the overview to decide whether to search, read, create, or update Backlog tasks.
+
+Before task lifecycle actions, read the matching detailed guide:
+- `backlog instructions task-creation` before creating or splitting tasks
+- `backlog instructions task-execution` before planning, changing status or assignee, adding a plan or implementation notes, or implementing task work
+- `backlog instructions task-finalization` before checking acceptance criteria, writing final summaries, or moving tasks to terminal statuses
+
+Use `backlog <command> --help` before running unfamiliar commands. Help shows options, fields, and examples.
+
+Do not edit Backlog task, draft, document, decision, or milestone markdown files directly. Use the `backlog` CLI so metadata, relationships, and history stay consistent.
+
+</CRITICAL_INSTRUCTION>
+<!-- BACKLOG.MD GUIDELINES END -->

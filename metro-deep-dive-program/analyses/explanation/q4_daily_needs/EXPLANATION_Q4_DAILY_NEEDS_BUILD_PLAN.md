@@ -102,16 +102,7 @@ membership-based, not a tract catchment or resident-access assumption.
 
 ## Epic 5 — Compare, Review, and Decide What Reuses
 
-- [ ] Compare amenity hubs and typologies with Q2 reviewed job-center evidence
-  as a descriptive employment-context layer.
-- [ ] Compare the two pilots for taxonomy coverage, cluster stability,
-  composition, and urban-form sensitivity.
-- [ ] Record where a later network/barrier method would materially change the
-  interpretation, without inventing an access result now.
-- [ ] Decide whether the POI cluster inventory is stable enough for Catchment,
-  Corridor, and other named consumers.
-- [ ] Decide whether the basket catalog, POI interface, and cluster method are
-  mature enough for broader-market or national work.
+Tracked in Backlog.md as pip-36. It waits on the Q2 handoff (pip-34).
 
 **Done when:** Q4 has a reviewed two-market workbench, reusable cluster outputs,
 and a clear go/no-go decision for each proposed next consumer or scale-out.

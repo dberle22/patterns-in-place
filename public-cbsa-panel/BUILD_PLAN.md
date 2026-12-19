@@ -143,29 +143,24 @@ prior-release coverage change.
 
 **Goal:** make the immutable release available, citable, and independently queryable.
 
+Open work is tracked in Backlog.md, milestone **Panel: v2026.1 launch**: pip-14 (GitHub release `v2026.1` and the live metadata check) and pip-15 (Source Cooperative mirror). The release workflow guard moved to pip-20 under v2. Completed items stay below as the record.
+
 ### Dan tasks
 
 - [x] Use the personal GitHub identity `dberle22` to own `metro_micro_panel`.
 - [x] Create a personal Source Cooperative account.
 - [x] Submit the Source Cooperative beta-publisher application.
-- [ ] Obtain Source Cooperative beta-publisher access, then create an optional public distribution mirror.
 - [x] Create a Zenodo account using the `dberle22` GitHub identity.
 - [x] Enable the public GitHub repository in Zenodo after the initial push.
 - [x] Create `dberle22/metro_micro_panel` and transfer the public documentation, release metadata, examples, and public artifact verifier from this workspace. The private Foundations build remains private.
 - [x] Review the final release candidate and explicitly authorize publication.
 - [x] Publish v2026.1 Parquet, DuckDB, manifest, coverage report, and citation metadata to the canonical Zenodo dataset record.
-- [ ] Create GitHub release tag `v2026.1` as a companion code release and link it to the published Zenodo dataset.
-- [ ] In the GitHub release notes, state that Zenodo is canonical, link both Zenodo DOIs, and do not upload duplicate data artifacts to GitHub.
-- [ ] When Source Cooperative responds, either create an optional mirror using the identical Zenodo filenames and checksums, or record that access was not granted and close this task without blocking a future release.
 
 ### Code tasks
 
-- [ ] Add a release workflow that checks tag/path/manifest version agreement before a future upload.
 - [x] Make the public repo reproducibly package the docs, code, coverage report, and release metadata without private inputs or credentials.
 - [x] Verify Zenodo file hashes against the final candidate manifest.
 - [x] From a clean downloaded release with DuckDB only, query both published Parquet and bundled DuckDB files.
-- [ ] Verify the GitHub citation widget, license links, version DOI, and concept DOI resolve to the intended release.
-- [ ] Record the date and outcome of the live GitHub and Zenodo metadata check in `RELEASES.md`.
 
 **Acceptance:** the public URLs work; the clean-download query returns rows; the DOI resolves; checksums match; all public metadata identifies v2026.1. Source Cooperative access is not a v2026.1 completion dependency.
 
@@ -173,24 +168,7 @@ prior-release coverage change.
 
 **Goal:** launch through a useful finding, not a bare dataset announcement.
 
-### Code tasks
-
-- [ ] Select a first analysis question whose inputs have suitable v2026.1 coverage. Do not use sparse BEA GDP-share fields or BEA GDP industry HHI as a headline until Epic 7 resolves their missingness.
-- [ ] Produce the first analysis using only documented v2026.1 public fields; an ACS industry-concentration analysis is the initial candidate because its coverage is suitable for a broad CBSA comparison.
-- [ ] Create one publication-ready chart with a reproducible query/script and source note.
-- [ ] Draft a 100-word dataset description, downloadable-DuckDB query snippet, and screenshot/code-result asset. Do not promise a remote DuckDB endpoint until one is actually operated.
-- [ ] Draft channel-specific copy for Data Is Plural, NICAR-L, Bluesky, Cloud-Native Geospatial Forum, and LinkedIn.
-- [ ] Document the analysis query and caveats so its claims can be reproduced from v2026.1.
-
-### Dan tasks
-
-- [ ] Edit and publish the selected first analysis after the quiet release verification.
-- [ ] Submit the dataset to Data Is Plural.
-- [ ] Post the plain-text quickstart and release description to NICAR-L.
-- [ ] Post the finding-led Bluesky thread, then the crosswalk/Parquet architecture write-up to Cloud-Native Geospatial Forum.
-- [ ] Decide whether the Hacker News framing is strong enough to post; skip it if it is not.
-- [ ] Publish a later LinkedIn methodology post after there is a concrete usage or feedback story.
-- [ ] Monitor replies, issues, and reuse; log actionable documentation problems for the next release.
+Tracked in Backlog.md, milestone **Panel: v2026.1 launch**: pip-16 (first analysis), pip-17 (launch materials) and pip-18 (Dan publishes the analysis and outreach). Post-launch monitoring is in pip-22.
 
 **Acceptance:** the analysis is live and links to v2026.1; outreach is staggered rather than simultaneous; every public claim is reproducible from the released data.
 
@@ -198,23 +176,7 @@ prior-release coverage change.
 
 **Goal:** make future releases cheaper without delaying v2026.1 for automation.
 
-### Code tasks
-
-- [ ] Add a scheduled upstream-vintage check for ACS, BEA, HUD FMR, and delineation updates; open an issue when a newer source is detected.
-- [ ] Add release-to-release schema and coverage comparisons using the prior manifest.
-- [ ] Document the human review and approval step for every immutable version.
-- [ ] Investigate BEA professional GDP-share coverage end-to-end: profile raw county CAGDP9 lines 60, 64, and 65 by year; trace suppression and null handling through county-to-CBSA aggregation; and test whether all-component completeness creates avoidable nulls.
-- [ ] Investigate BEA education/health GDP-share coverage with the same method for CAGDP9 line 68, identifying the precise source or aggregation mechanism for each missingness pattern.
-- [ ] Reassess BEA GDP industry HHI only after those two reviews: reproduce the 147-of-935 2024 result, determine whether it is source sparsity or calculation behavior, and recommend retain, recalculate, or defer.
-- [ ] Write each investigation's evidence, decision, and any proposed contract change in `FUTURE_RELEASE_NOTES.md`; do not change a published v2026.1 artifact.
-- [ ] Before any v2 upload, build a new candidate directory, regenerate the manifest and coverage report, run the public artifact verifier, compare it with v2026.1, and have Dan approve the changelog and coverage diff.
-- [ ] Publish a v2 correction or refresh as a new Zenodo version under the existing concept DOI; never modify or replace files in the published v2026.1 record.
-- [ ] Maintain a v2 candidate list for BEA GDP concentration HHI; BFS, CBP, QCEW, CHAS, permits, vacancy, and occupancy, with the documentation cost and coverage threshold for each addition.
-
-### Dan tasks
-
-- [ ] Review external feedback and decide whether any v2 candidates solve a demonstrated user need.
-- [ ] Approve a refresh only after reviewing the coverage diff and changelog.
+Tracked in Backlog.md, milestone **Panel: v2**: pip-19 (upstream vintage check), pip-20 (release workflow, comparisons and the documented approval step), pip-21 (BEA GDP-share and HHI investigation), pip-22 (v2 candidate list and feedback review) and pip-23 (build and publish v2).
 
 **Acceptance:** a future refresh can identify source changes, build a candidate, show its differences, and wait for human approval before publication.
 

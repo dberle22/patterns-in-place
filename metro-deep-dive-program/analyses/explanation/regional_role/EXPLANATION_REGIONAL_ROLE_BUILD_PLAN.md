@@ -131,10 +131,7 @@ manual hypothesis surface retains analyst authorship and caveats.
 
 ## Epic 6 — Review and Split the Notebooks
 
-- [ ] Test on a second market with a different regional character.
-- [ ] Review the setup/run notebook boundary after both surfaces are in use.
-- [ ] Record which Geography interfaces are ready for Q6 reuse.
-- [ ] Record what Q6 can reuse.
+Tracked in Backlog.md as pip-37.
 
 **Done when:** the workbench is reusable across markets and its long-term
 geography ownership is written down.

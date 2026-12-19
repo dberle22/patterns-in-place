@@ -109,6 +109,8 @@ materially different market forms without market-specific notebook logic.
 
 ## Closeout
 
+The analyst review is tracked in Backlog.md as pip-30. It waits on pip-11, because both notebooks crash as committed.
+
 - [x] Run in-notebook grain, reconciliation, null, allocation, and coverage
   checks.
 - [x] Record consumed interfaces: `mart_intelligence` Phase 7 zones,

@@ -18,6 +18,8 @@ For POI category status see `docs/poi_categories.md`.
 
 ---
 
+**Open items moved to Backlog.md 2026-12-15.** The unticked WS4, WS6 and WS7 items are tasks pip-63, pip-64, pip-67 and pip-69; the other unticked items (WS2, WS3, WS5, WS8) were overtaken by the sprints in [current_backlog.md](current_backlog.md). This file is the historical record.
+
 ## Status Snapshot
 
 | Domain | Status | Blocker |

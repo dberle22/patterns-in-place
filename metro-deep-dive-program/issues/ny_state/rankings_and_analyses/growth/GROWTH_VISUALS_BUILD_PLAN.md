@@ -1,7 +1,7 @@
 # Growth Ranking: Visuals Build Plan
 
 **Status:** Active (Phase 1 approved; Epic 1 next)
-**Updated:** 2026-12-02
+**Updated:** 2026-12-14
 
 Outline: vault `rankings_and_analyses/growth/Growth Ranking.md` (status idea, questions K.2, K.6, S6.1). Rules: [VISUALS_BUILD_RULES.md](../../../VISUALS_BUILD_RULES.md). Notebooks: `GROWTH_EXPLORATION.py` and `GROWTH_VISUALS.py`, not started.
 
@@ -191,7 +191,7 @@ Claims are from the probe and will change with the reads.
 
 ## Tasks
 
-The work runs as seven epics. Each ends at a gate where Dan checks the output before the next epic that depends on it starts. Epics 1 to 3 follow the rules' one question set at a time loop; Epic 4 is foundations work and can run beside them.
+The work runs as seven epics, tracked in Backlog.md under the milestone **NY: Growth Ranking**. Each epic's checklist is now its task's acceptance criteria (`backlog task view pip-1 --plain`), so this section keeps only the shape of the work. Each epic ends at a gate where Dan checks the output before the next epic that depends on it starts. Epics 1 to 3 follow the rules' one question set at a time loop; Epic 4 is foundations work and can run beside them.
 
 ```
 Epic 1 (QS1) ──> Epic 2 (QS3) ──> Epic 3 (QS2) ──┐
@@ -199,90 +199,18 @@ Epic 1 (QS1) ──> Epic 2 (QS3) ──> Epic 3 (QS2) ──┐
 Epic 4 (foundations ingest) ──> Epic 5 (QS4) ─────┘
 ```
 
-| Epic | Scope | Gate (what Dan checks) | Status |
-|---|---|---|---|
-| 1 | Exploration setup and the K.2 ranking (QS1, QS5) | Ranking table and reads | Next |
-| 2 | Peers (QS3), all three definitions | Gap tables, which definition prints, reads | Not started |
-| 3 | Geography (QS2) | County map and reads | Not started |
-| 4 | Foundations ingest: PEP, IRS county totals, ACS 1 year, MOEs | Data review after staging; checks after Gold | Not started, can start now |
-| 5 | Components of change (QS4, plus 1f) | Component views and reads | Waits on Epic 4 |
-| 6 | Exhibit selection and print build | Each exhibit draft | Waits on 1, 2, 3, 5 |
-| 7 | Review rounds, finals, handoff | Sign off | Waits on 6 |
+| Epic | Task | Scope | Gate (what Dan checks) | Depends on |
+|---|---|---|---|---|
+| 1 | pip-1 | Exploration setup and the K.2 ranking (QS1, QS5) | Ranking table and reads | |
+| 2 | pip-2 | Peers (QS3), all three definitions | Gap tables, which definition prints, reads | pip-1 |
+| 3 | pip-3 | Geography (QS2) | County map and reads | pip-2 |
+| 4 | pip-4 (subtasks pip-4.1 to pip-4.4) | Foundations ingest: spec, PEP, IRS county totals, ACS 1 year and MOEs | Spec approval, data review after staging, checks after Gold | |
+| 5 | pip-5 | Components of change (QS4, plus 1f) | Component views and reads | pip-4 |
+| 6 | pip-6 | Exhibit selection and print build | Each exhibit draft | pip-1, pip-2, pip-3, pip-5 |
+| 7 | pip-7 | Review rounds, finals, handoff | Sign off | pip-6 |
 
-### Epic 1: Exploration setup and the K.2 ranking
+Status lives on the board, not here: `backlog task list -m "NY: Growth Ranking" --plain`.
 
-- [ ] `sql/growth_cbsa.sql`, `sql/growth_benchmarks.sql`, `sql/growth_national_cbsa.sql`
-- [ ] `GROWTH_EXPLORATION.py` skeleton: setup, connection, helpers, QS1 section
-- [ ] Check table: 27 CBSAs present (13 metros, 14 micros), published totals match the county rollup, NY State and US rates match the probe
-- [ ] Views 1a to 1e, with the about flat flag
-- [ ] 5a window comparison and 5d NYC footnote numbers
-- [ ] Reads for QS1, dated, in the notebook and the Question sets section above
-- [ ] **Gate:** Dan reviews the ranking and reads
+### Epic 4 scope note
 
-### Epic 2: Peers (K.6)
-
-- [ ] Define the size and region group: size bands and region rule, written in the notebook (the threshold is stated in the text, R15)
-- [ ] `sql/growth_peer_gap.sql`, one block per definition
-- [ ] Views 3a to 3e
-- [ ] Gap agreement across the three definitions; flag gaps that flip sign
-- [ ] Reads for QS3
-- [ ] **Gate:** Dan picks the definition that prints and confirms the reads
-
-### Epic 3: Geography
-
-- [ ] `sql/growth_county.sql`
-- [ ] Views 2a to 2c (quick maps, house colors, no print polish)
-- [ ] Reads for QS2
-- [ ] **Gate:** Dan reviews the map and reads
-
-### Epic 4: Foundations ingest (PEP, IRS totals, ACS 1 year)
-
-National tables in the warehouse, not files in this folder, so later pieces (Where New Yorkers Go, Growing Toward Harm?) can use them. Follows the foundations rules: one layer at a time (stage, inspect, then Silver, then Gold), sequential DuckDB writes, a `pipeline_manifest.yml` entry and a data dictionary page per source. The notes below are the scope; a foundations spec (`foundations/etl/PEP_COMPONENTS_SPEC.md` or similar) holds the detail once Dan approves the scope.
-
-**4a. Scope and spec**
-- [ ] Confirm the files: Census PEP county `alldata` for V2020 (2010 to 2020) and the latest vintage (2020 on); check whether V2025 is published
-- [ ] Write the foundations spec: tables, grain (county by year by component), keys, how the 2020 seam is handled, checks
-- [ ] Add the epic to `foundations/ROADMAP.md`
-- [ ] **Gate:** Dan approves the spec
-
-**4b. PEP components**
-- [ ] `foundations/etl/staging/get_pep_components.R`: download, keep population, births, deaths, natural increase, international, domestic, net migration and residual by county and year
-- [ ] Stage, then inspect: county count per year, Connecticut planning regions after 2020, NY State totals against the Census state file
-- [ ] **Data review gate (R14):** Dan reviews the staging check output
-- [ ] Silver (long, keyed by county GEOID and year) and a Gold or mart rollup to 2023 CBSAs
-- [ ] Checks: components sum to population change within the residual; CBSA rollup matches county sums
-
-**4c. IRS county totals (first half of N11)**
-- [ ] Finish the "Total Migration" parsing in `get_irs_migration.R`: US, same state and different state rows per county and year
-- [ ] Stage, then Silver; check that NY counties match `irs_county_totals_2018_2022.csv`
-- [ ] Point QS4 at the warehouse table, and note in N11 that the staging half is done; the Albany extract stays for the published piece
-- [ ] **Gate:** Dan reviews the reconciliation
-
-**4d. ACS 1 year and MOEs**
-- [ ] `acs_ingest.R` with `survey = "acs1"`: B01003 and B05002, CBSA and county, 2010 to 2025 (no 2020)
-- [ ] B01003 MOEs for CBSAs and counties at 2014 and 2024 (5 year), kept in a small separate table since `acs_drop_moe.R` strips them from the main pipeline
-- [ ] Checks: CBSA and county counts per year (65,000 threshold), 1 year vs 5 year on the overlap
-- [ ] **Gate:** Dan reviews
-
-### Epic 5: Components of change
-
-- [ ] `sql/growth_components.sql`, `sql/growth_annual.sql`, `sql/growth_nativity.sql`
-- [ ] Views 4a to 4e and 1f
-- [ ] 5e: PEP vs ACS change by CBSA; 5b significance with MOEs
-- [ ] Reads for QS4
-- [ ] **Gate:** Dan reviews the reads
-
-### Epic 6: Exhibit selection and build
-
-- [ ] Phase 2 gate: Dan picks the view for each claim; fill the exhibit table; settle open decision 8
-- [ ] `GROWTH_VISUALS.py`; promote queries (move, don't copy)
-- [ ] One exhibit at a time: data cell with asserts, settings cell, draw cell, `marimo check`, headless run, look at the PNG
-- [ ] **Gate:** Dan reviews each draft
-
-### Epic 7: Review rounds, finals and handoff
-
-- [ ] Dated review sections; v2 cells beside v1
-- [ ] Finals (`draft=False`) for approved exhibits only
-- [ ] Article edits checklist for Dan (R27), including the methods note (5a, 5c, 5d, 5e)
-- [ ] Update the question bank (K.2, K.6, S6.1) and exhibit bank in the same change
-- [ ] At publish: fill the vault `repo` property; copy final PNGs to the vault `images/`
+National tables in the warehouse, not files in this folder, so later pieces (Where New Yorkers Go, Growing Toward Harm?) can use them. Follows the foundations rules: one layer at a time (stage, inspect, then Silver, then Gold), sequential DuckDB writes, a `pipeline_manifest.yml` entry and a data dictionary page per source. The step by step scope is in pip-4.1 to pip-4.4; a foundations spec (`foundations/etl/PEP_COMPONENTS_SPEC.md` or similar) holds the detail once Dan approves the scope.

@@ -1,6 +1,6 @@
 # Stoop
 
-**Status:** Paused since 2026-06. Stoop Explore v1 is live; Stoop Search is scaffolded only.
+**Status:** Paused since 2026-06, and formally parked on 2026-12-14 ([decision](../docs/decisions/2026-12_park-stoop.md)). Stoop Explore v1 is live; Stoop Search is scaffolded only.
 **Updated:** 2026-09-29
 
 Stoop is a set of data products and apps for understanding New York City neighborhoods at the NTA level. It combines curated places, open public data and demographic context. **Stoop Explore** is a map of neighborhoods and points of interest for people exploring the city. **Stoop Search**, for people deciding where to live, hasn't been built.
@@ -32,5 +32,5 @@ There's no `stoop/.venv` in the monorepo yet; the docs assume one from before th
 ## Where we left off
 
 - Explore v1 is live; Search is scaffolded only.
-- On return, start with v2 planning. The open product questions are at the end of [docs/README.md](docs/README.md).
+- On return, start with v2 planning, Backlog.md task pip-60. Every open item from the sprint backlog is on the board under the initiative Stoop, labeled `paused`, and waits on it. The open product questions are at the end of [docs/README.md](docs/README.md).
 - The migration left one manual step: copy `data/raw/geography/nta_boundaries.geojson` into `stoop/data/` (data folders are gitignored). The migration plan is archived in `archive/2026-09_monorepo_migration/`.
