@@ -125,7 +125,10 @@ class ReleaseValidationTest(unittest.TestCase):
         self.assertRegex(BUILD_RELEASE.share_family_errors(table, "t", family)[0], "declares 13")
 
     EXCEPTION_CONTRACT = {
-        "null_exceptions": [{"key": {"geo_id": "21580", "year": 2018}, "columns": ["total", "income"], "reason": "test"}]
+        "null_exceptions": [{
+            "key": {"geo_id": "21580", "year": 2018}, "columns": ["total", "income"],
+            "zero_is_missing": ["total"], "reason": "test",
+        }]
     }
 
     @staticmethod
@@ -146,6 +149,30 @@ class ReleaseValidationTest(unittest.TestCase):
     def test_null_exception_with_real_value_fails(self):
         with self.assertRaisesRegex(ValueError, "real value 33000.0"):
             BUILD_RELEASE.apply_null_exceptions(self.exception_table(0.0, 33000.0), "t", self.EXCEPTION_CONTRACT)
+
+    def test_null_exception_zero_is_real_unless_declared(self):
+        contract = json.loads(json.dumps(self.EXCEPTION_CONTRACT))
+        contract["null_exceptions"][0]["zero_is_missing"] = []
+        with self.assertRaisesRegex(ValueError, "total, which now has the real value 0.0"):
+            BUILD_RELEASE.apply_null_exceptions(self.exception_table(0.0, float("nan")), "t", contract)
+
+    def test_null_outside_exception_row_still_counts(self):
+        tables = dict(self.tables)
+        tables["affordability_wide"] = pa.table({
+            "geo_level": ["cbsa", "cbsa"], "geo_id": ["21580", "10000"], "year": [2018, 2018],
+            "income": pa.array([33000.0, None], pa.float64()),
+        })
+        contract = json.loads(json.dumps(self.contract))
+        contract["tables"]["affordability_wide"]["columns"].append(
+            {"name": "income", "source": "income", "type": "DOUBLE", "max_null_rate": 0}
+        )
+        contract["tables"]["affordability_wide"]["null_exceptions"] = [
+            {"key": {"geo_id": "21580", "year": 2018}, "columns": ["income"], "reason": "test"}
+        ]
+        with self.lineage_path.open("a", newline="") as handle:
+            csv.writer(handle).writerow(["affordability_wide", "income", "income"])
+        with self.assertRaisesRegex(ValueError, "income null rate"):
+            BUILD_RELEASE.validate_release_tables(tables, contract, self.config_path, self.lineage_path)
 
     def test_null_exception_without_matching_row_fails(self):
         contract = {"null_exceptions": [dict(self.EXCEPTION_CONTRACT["null_exceptions"][0], key={"geo_id": "99999", "year": 2018})]}

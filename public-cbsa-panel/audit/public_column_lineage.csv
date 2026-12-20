@@ -16,21 +16,21 @@ economics_industry_wide,geo_level,geo_level,2012-2024,928 CBSAs 2012-2021; 935 2
 economics_industry_wide,geo_id,geo_id,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
 economics_industry_wide,geo_name,geo_name,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
 economics_industry_wide,year,year,2012-2024,2012-2024
-economics_industry_wide,acs_ind_total_emp,acs_ind_total_emp,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-economics_industry_wide,pct_acs_ind_ag_mining,pct_acs_ind_ag_mining,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-economics_industry_wide,pct_acs_ind_construction,pct_acs_ind_construction,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-economics_industry_wide,pct_acs_ind_manufacturing,pct_acs_ind_manufacturing,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-economics_industry_wide,pct_acs_ind_wholesale,pct_acs_ind_wholesale,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-economics_industry_wide,pct_acs_ind_retail,pct_acs_ind_retail,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-economics_industry_wide,pct_acs_ind_transport_util,pct_acs_ind_transport_util,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-economics_industry_wide,pct_acs_ind_information,pct_acs_ind_information,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-economics_industry_wide,pct_acs_ind_finance_real,pct_acs_ind_finance_real,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-economics_industry_wide,pct_acs_ind_professional,pct_acs_ind_professional,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-economics_industry_wide,pct_acs_ind_educ_health,pct_acs_ind_educ_health,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-economics_industry_wide,pct_acs_ind_arts_accomm_food,pct_acs_ind_arts_accomm_food,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-economics_industry_wide,pct_acs_ind_other_services,pct_acs_ind_other_services,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-economics_industry_wide,pct_acs_ind_public_admin,pct_acs_ind_public_admin,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-economics_industry_wide,acs_industry_concentration_hhi,acs_industry_concentration_hhi,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
+economics_industry_wide,acs_ind_total_emp,acs_ind_total_emp,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
+economics_industry_wide,pct_acs_ind_ag_mining,pct_acs_ind_ag_mining,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
+economics_industry_wide,pct_acs_ind_construction,pct_acs_ind_construction,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
+economics_industry_wide,pct_acs_ind_manufacturing,pct_acs_ind_manufacturing,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
+economics_industry_wide,pct_acs_ind_wholesale,pct_acs_ind_wholesale,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
+economics_industry_wide,pct_acs_ind_retail,pct_acs_ind_retail,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
+economics_industry_wide,pct_acs_ind_transport_util,pct_acs_ind_transport_util,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
+economics_industry_wide,pct_acs_ind_information,pct_acs_ind_information,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
+economics_industry_wide,pct_acs_ind_finance_real,pct_acs_ind_finance_real,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
+economics_industry_wide,pct_acs_ind_professional,pct_acs_ind_professional,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
+economics_industry_wide,pct_acs_ind_educ_health,pct_acs_ind_educ_health,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
+economics_industry_wide,pct_acs_ind_arts_accomm_food,pct_acs_ind_arts_accomm_food,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
+economics_industry_wide,pct_acs_ind_other_services,pct_acs_ind_other_services,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
+economics_industry_wide,pct_acs_ind_public_admin,pct_acs_ind_public_admin,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
+economics_industry_wide,acs_industry_concentration_hhi,acs_industry_concentration_hhi,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
 economics_industry_wide,bea_real_gdp_total,real_gdp_total,2012-2024,913 non-null CBSAs/year 2012-2024 of 928-935 panel rows
 economics_industry_wide,pct_bea_real_gdp_manufacturing,pct_real_gdp_manufacturing,2012-2024,2012-2024; 788-840 non-null CBSAs/year of 928-935 panel rows
 economics_industry_wide,pct_bea_real_gdp_professional,pct_real_gdp_professional,2012-2024,2012-2024; 334-471 non-null CBSAs/year of 928-935 panel rows
@@ -42,8 +42,8 @@ affordability_wide,year,year,2012-2024,2012-2024
 affordability_wide,median_gross_rent,median_gross_rent,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
 affordability_wide,annualized_median_rent,annualized_median_rent,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
 affordability_wide,median_home_value,median_home_value,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-affordability_wide,median_hh_income,median_hh_income,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-affordability_wide,rent_to_income,rent_to_income,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
-affordability_wide,value_to_income,value_to_income,2012-2024,928 CBSAs 2012-2021; 935 2022-2024
+affordability_wide,median_hh_income,median_hh_income,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
+affordability_wide,rent_to_income,rent_to_income,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
+affordability_wide,value_to_income,value_to_income,2012-2024,928 CBSAs 2012-2021; 935 2022-2024; NULL for 21580 in 2018 (documented exception)
 affordability_wide,hud_fmr_2br,fmr_2br,FY2012-FY2024,928 non-null CBSAs/year 2012-2024 of 928-935 panel rows
 affordability_wide,hud_fmr_2br_gap_vs_acs_median_rent,fmr_gap_2br_vs_median_rent,FY2012-FY2024,928 non-null CBSAs/year 2012-2024 of 928-935 panel rows

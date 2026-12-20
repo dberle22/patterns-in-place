@@ -4,8 +4,10 @@ version = "0.0.0"
 description = "Private build and verification environment for the Patterns in Place Metro & Micro Panel release."
 requires-python = "==3.12.*"
 dependencies = [
-    # The Foundations warehouse is written by DuckDB 1.4.1; older readers cannot open it.
-    "duckdb>=1.4.1",
+    # The Foundations warehouse is written by DuckDB 1.4.1, so older readers cannot open it.
+    # Stay on 1.x, the series that wrote v2026.1: a 2.x-written bundle cannot be opened by
+    # DuckDB 1.x, which many users still run.
+    "duckdb>=1.4.1,<2",
     "pyarrow>=17",
     "pyyaml>=6",
 ]

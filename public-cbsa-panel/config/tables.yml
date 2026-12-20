@@ -47,6 +47,8 @@ tables:
     # exception has to be removed once real values arrive (pip-83.1).
     null_exceptions:
       - key: {geo_id: "21580", year: 2018}
+        # C24030_001 is 0 here only because Census published no estimate.
+        zero_is_missing: [acs_ind_total_emp]
         columns: [acs_ind_total_emp, pct_acs_ind_ag_mining, pct_acs_ind_construction, pct_acs_ind_manufacturing, pct_acs_ind_wholesale, pct_acs_ind_retail, pct_acs_ind_transport_util, pct_acs_ind_information, pct_acs_ind_finance_real, pct_acs_ind_professional, pct_acs_ind_educ_health, pct_acs_ind_arts_accomm_food, pct_acs_ind_other_services, pct_acs_ind_public_admin, acs_industry_concentration_hhi]
         reason: "Census suppressed 2014-2018 ACS 5-year income, earnings, labor force and employment estimates for Rio Arriba County, NM (CBSA 21580's only county) after a data collection error: ACS errata note 125."
     columns:

@@ -59,9 +59,14 @@ standard library for argument parsing, hashing, manifests, and validation bookke
 ```sh
 uv run --project public-cbsa-panel python public-cbsa-panel/scripts/build_release.py \
   --db foundations/etl/data/duckdb/patterns_in_place.duckdb \
-  --output public-cbsa-panel/output/v2026.1 \
-  --version v2026.1
+  --output public-cbsa-panel/output/v2026.2 \
+  --version v2026.2 \
+  --prior-manifest <v2026.1-download>/manifest.json \
+  --allow-coverage-change
 ```
+
+`--version` must match `config/tables.yml`. `--allow-coverage-change` acknowledges v2026.2's
+reviewed schema change (nine added columns) against the v2026.1 manifest.
 
 Run this from the monorepo root. If you prefer an environment variable, export
 `PIP_FOUNDATIONS_DUCKDB` in your shell first; the Python builder does not read R's `.Renviron`.
@@ -72,11 +77,18 @@ intentional, add `--allow-coverage-change` as an explicit acknowledgement.
 ## Verify
 
 The public artifact verifier, `scripts/verify_release.py`, lives in the public repository
-(`dberle22/metro_micro_panel`), not here. It needs only DuckDB, so this environment runs it:
+(`dberle22/metro_micro_panel`), not here. It needs only DuckDB, so this environment runs it.
+Fetch it into a scratch folder outside the repo, then run it on a release directory:
 
 ```sh
-uv run --project public-cbsa-panel python path/to/verify_release.py --release-dir <release-dir>
+mkdir -p "$SCRATCH/verifier"
+gh api repos/dberle22/metro_micro_panel/contents/scripts/verify_release.py --jq .content \
+  | base64 -d > "$SCRATCH/verifier/verify_release.py"
+uv run --project public-cbsa-panel python -I "$SCRATCH/verifier/verify_release.py" --release-dir <release-dir>
 ```
+
+The published files for comparison come from the Zenodo record (v2026.1: record 23020706).
+The bundled DuckDB is written in DuckDB's v1.0.0 storage format, so any DuckDB 1.x can open it.
 
 Run it on every candidate before review, and on a fresh download of the prior version.
 

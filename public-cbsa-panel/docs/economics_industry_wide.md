@@ -57,7 +57,7 @@ v2026.2 they are NULL, and the release build fails on any other NaN or infinite 
 
 `pct_bea_real_gdp_professional` and `pct_bea_real_gdp_edu_health` are released for transparent
 reuse, but are not appropriate headline fields until their sparse coverage receives the planned
-review. BEA GDP industry HHI is not in v2026.1.
+review. BEA GDP industry HHI is not published.
 
 ```sql
 SELECT year,

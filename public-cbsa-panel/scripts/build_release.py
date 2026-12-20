@@ -33,6 +33,9 @@ BANNED_PUBLIC_DEPENDENCIES = re.compile(
 )
 
 
+BUNDLE_STORAGE_COMPATIBILITY = "v1.0.0"
+
+
 def quote_identifier(name: str) -> str:
     """Quote a DuckDB identifier; field names come from our reviewed local YAML contract."""
 
@@ -203,10 +206,16 @@ def read_lineage(lineage_path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
-def is_unusable(value: Any) -> bool:
-    """A value a documented exception may replace: missing, NaN, infinite or a zero count."""
+def is_unusable(value: Any, zero_is_missing: bool) -> bool:
+    """A value a documented exception may replace: missing, NaN or infinite.
 
-    return value is None or value == 0 or (isinstance(value, float) and not math.isfinite(value))
+    Zero qualifies only for columns the exception lists in ``zero_is_missing`` (a count that the
+    source reports as 0 when it has no estimate). A share of 0.0 can be a real value.
+    """
+
+    if value is None or (isinstance(value, float) and not math.isfinite(value)):
+        return True
+    return zero_is_missing and value == 0
 
 
 def exception_row_indices(table: pa.Table, exception: dict[str, Any]) -> list[int]:
@@ -239,7 +248,7 @@ def apply_null_exceptions(table: pa.Table, table_name: str, table_contract: dict
                 errors.append(f"{table_name} null exception names unknown column {column}.")
                 continue
             value = table.column(column)[row].as_py()
-            if not is_unusable(value):
+            if not is_unusable(value, column in exception.get("zero_is_missing", [])):
                 errors.append(
                     f"{table_name} null exception {exception['key']} covers {column}, which now has "
                     f"the real value {value}; remove it from the exception."
@@ -254,14 +263,24 @@ def apply_null_exceptions(table: pa.Table, table_name: str, table_contract: dict
     return table
 
 
-def exception_null_counts(table_contract: dict[str, Any]) -> dict[str, int]:
-    """Count the documented exception cells per column, for the null-rate check."""
+def exception_cells(table: pa.Table, table_contract: dict[str, Any]) -> dict[str, set[int]]:
+    """Map each column to the row positions its documented exceptions cover."""
 
-    counts: dict[str, int] = {}
+    cells: dict[str, set[int]] = {}
     for exception in table_contract.get("null_exceptions", []):
+        rows = exception_row_indices(table, exception)
         for column in exception["columns"]:
-            counts[column] = counts.get(column, 0) + 1
-    return counts
+            cells.setdefault(column, set()).update(rows)
+    return cells
+
+
+def unexpected_null_count(table: pa.Table, column: str, excepted_rows: set[int]) -> int:
+    """Count NULLs outside the documented exception rows; those rows are NULL by design."""
+
+    return sum(
+        1 for index, value in enumerate(column_values(table, column))
+        if value is None and index not in excepted_rows
+    )
 
 
 def non_finite_errors(table: pa.Table, table_name: str) -> list[str]:
@@ -348,11 +367,12 @@ def validate_release_tables(
             errors.append(f"{name} has {duplicate_count} duplicate primary keys.")
 
         # Documented exception cells are NULL by design and do not count against a field's limit.
-        exception_nulls = exception_null_counts(table_contract)
+        # Only those exact cells are excused; a NULL anywhere else still counts.
+        excepted = exception_cells(table, table_contract)
         for column in table_contract["columns"]:
             if "max_null_rate" not in column:
                 continue
-            null_count = table.column(column["name"]).null_count - exception_nulls.get(column["name"], 0)
+            null_count = unexpected_null_count(table, column["name"], excepted.get(column["name"], set()))
             null_rate = null_count / max(table.num_rows, 1)
             if null_rate > column["max_null_rate"]:
                 errors.append(
@@ -600,7 +620,11 @@ def write_artifacts(
         artifact_paths[f"{name}_parquet"] = parquet_path
 
     duckdb_path = output_dir / "pip-metro-micro-panel.duckdb"
-    with duckdb.connect(str(duckdb_path)) as bundled_connection:
+    # Write the oldest storage format DuckDB 1.x reads, so users on any 1.x release can open the
+    # bundle; a newer library's default format can lock them out.
+    with duckdb.connect(
+        str(duckdb_path), config={"storage_compatibility_version": BUNDLE_STORAGE_COMPATIBILITY}
+    ) as bundled_connection:
         for name, table in tables.items():
             bundled_connection.register("release_frame", table)
             bundled_connection.execute(f"CREATE TABLE {quote_identifier(name)} AS SELECT * FROM release_frame")

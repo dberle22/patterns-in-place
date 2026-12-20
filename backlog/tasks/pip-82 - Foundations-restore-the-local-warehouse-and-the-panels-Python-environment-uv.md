@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@dan'
 created_date: '2026-12-20T12:52:14Z'
-updated_date: '2026-12-20T15:18:30Z'
+updated_date: '2026-12-20T15:38:30Z'
 labels:
   - foundations
 dependencies: []
@@ -51,6 +51,8 @@ Python: no lockfiles exist, only unpinned requirements.txt files, so the lost ve
 Recovered audit/public_column_lineage.csv: never committed (root .gitignore *.csv), rebuilt from the published v2026.1 manifest.json; .gitignore now un-ignores that one file.
 Verification: the 4 unit tests pass; the public verifier passes on the Zenodo 23020706 download (all 7 md5s match Zenodo); a candidate built from the warehouse passes the verifier and the builder's --prior-manifest guard with no coverage change, and matches v2026.1 on every cell of all 3 tables (NaN-aware), with an identical manifest apart from generated_at and hashes, and a byte-identical coverage_report.md. Parquet bytes differ only from the newer pyarrow writer.
 build_release.py now queries through connection.sql() to avoid the duckdb 2.0 extra-copy warning; output unchanged.
+
+2026-12-20 (Claude, after code review): duckdb is now pinned >=1.4.1,<2 and locked at 1.5.6, replacing 2.0.1. A bundle written by duckdb 2.0.1 cannot be opened by DuckDB 1.x (tested: 1.1.3 fails with storage version 999), and v2026.1 was written by 1.4.4. build_release.py also writes the bundle with storage_compatibility_version v1.0.0; DuckDB 1.1.3 opens the v2026.2 candidate bundle. Re-proved under the new lock: the pip-82 commit's code rebuilds v2026.1 from the warehouse with 0 cell differences, a byte-identical coverage report and a passing verifier.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
