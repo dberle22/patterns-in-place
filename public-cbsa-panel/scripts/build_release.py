@@ -13,6 +13,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import re
 import warnings
 from datetime import datetime, timezone
@@ -177,7 +178,8 @@ def extract_release_tables(
         if name == "cbsa_county_crosswalk":
             tables[name] = extract_crosswalk(connection, table_contract)
         else:
-            tables[name] = extract_fact_table(connection, table_contract)
+            table = extract_fact_table(connection, table_contract)
+            tables[name] = apply_null_exceptions(table, name, table_contract)
     return tables
 
 
@@ -199,6 +201,83 @@ def column_values(table: pa.Table, column_name: str) -> list[Any]:
 def read_lineage(lineage_path: Path) -> list[dict[str, str]]:
     with lineage_path.open(newline="") as handle:
         return list(csv.DictReader(handle))
+
+
+def is_unusable(value: Any) -> bool:
+    """A value a documented exception may replace: missing, NaN, infinite or a zero count."""
+
+    return value is None or value == 0 or (isinstance(value, float) and not math.isfinite(value))
+
+
+def exception_row_indices(table: pa.Table, exception: dict[str, Any]) -> list[int]:
+    """Return the rows an exception's key matches; keys compare as text to avoid YAML typing."""
+
+    key = exception["key"]
+    key_values = {name: column_values(table, name) for name in key}
+    return [
+        index for index in range(table.num_rows)
+        if all(str(key_values[name][index]) == str(value) for name, value in key.items())
+    ]
+
+
+def apply_null_exceptions(table: pa.Table, table_name: str, table_contract: dict[str, Any]) -> pa.Table:
+    """Replace each documented exception's cells with NULL, and nothing else.
+
+    Fails if an exception matches no row, more than one row, or a cell that holds a real value:
+    an exception that no longer describes the data must be removed, not silently kept.
+    """
+
+    errors: list[str] = []
+    for exception in table_contract.get("null_exceptions", []):
+        rows = exception_row_indices(table, exception)
+        if len(rows) != 1:
+            errors.append(f"{table_name} null exception {exception['key']} matches {len(rows)} rows; expected 1.")
+            continue
+        row = rows[0]
+        for column in exception["columns"]:
+            if column not in table.column_names:
+                errors.append(f"{table_name} null exception names unknown column {column}.")
+                continue
+            value = table.column(column)[row].as_py()
+            if not is_unusable(value):
+                errors.append(
+                    f"{table_name} null exception {exception['key']} covers {column}, which now has "
+                    f"the real value {value}; remove it from the exception."
+                )
+                continue
+            values = column_values(table, column)
+            values[row] = None
+            position = table.column_names.index(column)
+            table = table.set_column(position, table.schema.field(position), pa.array(values, table.schema.field(position).type))
+    if errors:
+        raise ValueError("\n".join(errors))
+    return table
+
+
+def exception_null_counts(table_contract: dict[str, Any]) -> dict[str, int]:
+    """Count the documented exception cells per column, for the null-rate check."""
+
+    counts: dict[str, int] = {}
+    for exception in table_contract.get("null_exceptions", []):
+        for column in exception["columns"]:
+            counts[column] = counts.get(column, 0) + 1
+    return counts
+
+
+def non_finite_errors(table: pa.Table, table_name: str) -> list[str]:
+    """NaN and infinity are never publishable: a missing value must be an explicit NULL."""
+
+    errors = []
+    for field in table.schema:
+        if not pa.types.is_floating(field.type):
+            continue
+        bad = sum(
+            1 for value in column_values(table, field.name)
+            if value is not None and not math.isfinite(value)
+        )
+        if bad:
+            errors.append(f"{table_name}.{field.name} has {bad} NaN or infinite values.")
+    return errors
 
 
 def share_family_errors(table: pa.Table, table_name: str, family: dict[str, Any]) -> list[str]:
@@ -268,10 +347,13 @@ def validate_release_tables(
         if duplicate_count:
             errors.append(f"{name} has {duplicate_count} duplicate primary keys.")
 
+        # Documented exception cells are NULL by design and do not count against a field's limit.
+        exception_nulls = exception_null_counts(table_contract)
         for column in table_contract["columns"]:
             if "max_null_rate" not in column:
                 continue
-            null_rate = table.column(column["name"]).null_count / max(table.num_rows, 1)
+            null_count = table.column(column["name"]).null_count - exception_nulls.get(column["name"], 0)
+            null_rate = null_count / max(table.num_rows, 1)
             if null_rate > column["max_null_rate"]:
                 errors.append(
                     f"{table_contract['source_table']}.{column['name']} null rate "
@@ -295,6 +377,7 @@ def validate_release_tables(
         if any(BANNED_PUBLIC_DEPENDENCIES.search(row["private_source"] or "") for row in relevant_lineage):
             errors.append(f"{name} lineage references a held-back source.")
 
+        errors.extend(non_finite_errors(table, name))
         for family in table_contract.get("share_families", []):
             errors.extend(share_family_errors(table, name, family))
 
@@ -409,6 +492,7 @@ def build_manifest(
             "row_count": table.num_rows,
             "primary_key": table_contract["primary_key"],
             "columns": columns,
+            "documented_null_exceptions": table_contract.get("null_exceptions", []),
             "parquet": {"file": parquet_path.name, "sha256": sha256(parquet_path)},
         }
     return {
@@ -427,6 +511,19 @@ def write_coverage_report(tables: dict[str, pa.Table], contract: dict[str, Any],
     """Write the human review artifact; it complements hard validation rather than replacing it."""
 
     lines = ["# Release coverage report", "", f"Release: `{contract['release']['version']}`", ""]
+    exceptions = [
+        (name, exception) for name, table_contract in contract["tables"].items()
+        for exception in table_contract.get("null_exceptions", [])
+    ]
+    if exceptions:
+        # Row counts below include these rows, so state plainly which cells are NULL and why.
+        lines.extend(["## Documented null exceptions", "",
+                      "These cells are NULL by design. Every other required field is complete.", ""])
+        for name, exception in exceptions:
+            key = ", ".join(f"{field} = {value}" for field, value in exception["key"].items())
+            lines.append(f"- `{name}` ({key}): " + ", ".join(f"`{c}`" for c in exception["columns"])
+                         + f". {exception['reason']}")
+        lines.append("")
     for name, table in tables.items():
         lines.extend([f"## {name}", "", f"Rows: {table.num_rows}", "", "| Column | Null rate |", "| --- | ---: |"])
         lines.extend(

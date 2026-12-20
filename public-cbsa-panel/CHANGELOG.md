@@ -14,6 +14,14 @@ replaced; corrections ship as a new version with a coverage and schema compariso
   `economics_industry_wide` now carries the complete ACS C24030 sector family. The 13 shares sum
   to 1 and their squares sum to `acs_industry_concentration_hhi`, which is unchanged.
 
+### Fixed
+
+- Española, NM (CBSA `21580`) 2018: the ACS industry and income fields that v2026.1 published as
+  NaN, and `acs_ind_total_emp` published as 0, are now NULL. Census suppressed these 2014–2018
+  estimates for Rio Arriba County ([ACS errata note 125](https://www.census.gov/programs-surveys/acs/technical-documentation/errata/125.html)). It is the one documented
+  exception to the required fields, listed in the table docs, Methodology and coverage report.
+- The release build now fails on any NaN or infinite value in a numeric field.
+
 ### Changed
 
 - `economics_industry_wide` lists its 13 ACS shares in C24030 sector order, between

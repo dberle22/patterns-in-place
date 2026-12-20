@@ -37,12 +37,17 @@ omitted from `manifest.json`.
    multi-state logic in the public project.
 3. Reads each fact table with an explicit `SELECT` generated from the allowlist. It cannot export
    an undeclared Gold column.
-4. Validates the in-memory candidate: ordered schema, keys, null thresholds, CBSA geography,
-   935-CBSA crosswalk universe, lineage rows, and excluded-source boundary.
-5. If a previous manifest is supplied, compares schemas and row counts before creating the output
+4. Applies the contract's `null_exceptions`: it sets exactly the named cells to NULL, and fails if
+   an exception matches no row or a named cell now holds a real value.
+5. Validates the in-memory candidate: ordered schema, keys, null thresholds (exception cells
+   excluded), no NaN or infinite value in any numeric field, `share_families` (shares sum to 1
+   and their squares to the HHI), CBSA geography, 935-CBSA crosswalk universe, lineage rows, and
+   excluded-source boundary.
+6. If a previous manifest is supplied, compares schemas and row counts before creating the output
    directory. A difference requires `--allow-coverage-change`.
-6. Writes three ZSTD Parquet files, a bundled DuckDB containing the three tables and `_manifest`,
-   `manifest.json` with hashes/provenance, and `coverage_report.md` for human review.
+7. Writes three ZSTD Parquet files, a bundled DuckDB containing the three tables and `_manifest`,
+   `manifest.json` with hashes, provenance and the documented null exceptions, and
+   `coverage_report.md` for human review, which lists the exceptions first.
 
 The inline comments in the script explain the business rule or safety reason for each
 non-obvious block. The implementation uses DuckDB for source queries and the portable bundled

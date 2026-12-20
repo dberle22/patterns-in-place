@@ -5,6 +5,7 @@ status: To Do
 assignee:
   - '@dan'
 created_date: '2026-12-20T15:14:20Z'
+updated_date: '2026-12-20T15:33:07Z'
 labels:
   - panel
   - foundations
@@ -30,3 +31,9 @@ v2 publishes documented nulls for Española, NM (CBSA 21580, Rio Arriba County 3
 - [ ] #2 If the values exist, the ETL is fixed and Gold holds real 2018 values for the county
 - [ ] #3 v3 publishes the real values and the changelog notes the correction from v2's nulls
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-20 (from pip-23.1): Census did not publish 2018 ACS 5-year C24030 or B19013 for Rio Arriba County: ACS errata note 125 (data collection error) suppressed income/earnings and labor force/employment for 2014-2018, confirmed by data.census.gov (HTTP 204 for 2018, values for 2017 and 2019). Per this task, record and close; no ETL trace needed. Dan to confirm.
+<!-- SECTION:NOTES:END -->

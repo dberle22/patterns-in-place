@@ -53,7 +53,7 @@ The release build checks both identities for every CBSA-year, to within 10⁻⁹
 
 ## Coverage and missingness
 
-The fact tables have 928 CBSAs in 2012–2021 and 935 in 2022–2024. Required ACS fields are complete within those table rows. Optional county-derived values have narrower coverage:
+The fact tables have 928 CBSAs in 2012–2021 and 935 in 2022–2024. Required ACS fields are complete within those table rows, with one documented exception: Española, NM (CBSA `21580`) in 2018, described under known limitations. Optional county-derived values have narrower coverage:
 
 | Field family | Observed annual coverage, 2012–2024 |
 | --- | --- |
@@ -70,5 +70,7 @@ The release-specific `coverage_report.md` is authoritative: it is generated from
 The public source family references and upstream variables are in [audit/source_references.md](audit/source_references.md) and the per-table references in [`docs/`](docs/). Federal source data remain subject to their agencies' terms and attribution guidance; see [FEDERAL_SOURCE_ATTRIBUTION.md](FEDERAL_SOURCE_ATTRIBUTION.md).
 
 ## Known limitations
+
+Española, NM (CBSA `21580`, Rio Arriba County) has NULL ACS income and industry fields for 2018: `acs_ind_total_emp`, the 13 `pct_acs_ind_*` shares, `acs_industry_concentration_hhi`, `median_hh_income`, `rent_to_income` and `value_to_income`. Census suppressed the county's 2014–2018 ACS 5-year income, earnings, labor force and employment estimates after a data collection error ([ACS errata note 125](https://www.census.gov/programs-surveys/acs/technical-documentation/errata/125.html)). The same note advises against comparing the county's 2013–2017 estimates for those topics with other ACS estimates. This is the only exception to the required fields' completeness, it is recorded in the release contract and coverage report, and the build fails on any NaN or infinite value. v2026.1 published these cells as NaN (and `acs_ind_total_emp` as 0).
 
 BEA professional and education/health GDP shares have unexpectedly low coverage for major sectors. They remain optional, source-faithful fields—not headline measures—until a dedicated review determines whether the gaps arise from upstream suppression, industry-line mapping, or county-to-CBSA aggregation behavior. The investigation plan is in [FUTURE_RELEASE_NOTES.md](FUTURE_RELEASE_NOTES.md).

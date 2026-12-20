@@ -42,6 +42,13 @@ tables:
     # A row passes only if all members and the HHI are present, or all are null.
     share_families:
       - {prefix: pct_acs_ind_, members: 13, hhi: acs_industry_concentration_hhi, tolerance: 1.0e-9}
+    # The one documented exception to the required fields' max_null_rate. The build sets exactly
+    # these cells to NULL and fails if any of them holds a real (finite, non-zero) value, so the
+    # exception has to be removed once real values arrive (pip-83.1).
+    null_exceptions:
+      - key: {geo_id: "21580", year: 2018}
+        columns: [acs_ind_total_emp, pct_acs_ind_ag_mining, pct_acs_ind_construction, pct_acs_ind_manufacturing, pct_acs_ind_wholesale, pct_acs_ind_retail, pct_acs_ind_transport_util, pct_acs_ind_information, pct_acs_ind_finance_real, pct_acs_ind_professional, pct_acs_ind_educ_health, pct_acs_ind_arts_accomm_food, pct_acs_ind_other_services, pct_acs_ind_public_admin, acs_industry_concentration_hhi]
+        reason: "Census suppressed 2014-2018 ACS 5-year income, earnings, labor force and employment estimates for Rio Arriba County, NM (CBSA 21580's only county) after a data collection error: ACS errata note 125."
     columns:
       - {name: geo_level, source: geo_level, type: VARCHAR, required: true, max_null_rate: 0.0}
       - {name: geo_id, source: geo_id, type: VARCHAR, required: true, max_null_rate: 0.0}
@@ -76,6 +83,11 @@ tables:
     row_filter: "geo_level = 'cbsa'"
     grain: "one row per CBSA-year"
     primary_key: [geo_level, geo_id, year]
+    # See economics_industry_wide: the same Census suppression removes the income inputs.
+    null_exceptions:
+      - key: {geo_id: "21580", year: 2018}
+        columns: [median_hh_income, rent_to_income, value_to_income]
+        reason: "Census suppressed 2014-2018 ACS 5-year income, earnings, labor force and employment estimates for Rio Arriba County, NM (CBSA 21580's only county) after a data collection error: ACS errata note 125."
     columns:
       - {name: geo_level, source: geo_level, type: VARCHAR, required: true, max_null_rate: 0.0}
       - {name: geo_id, source: geo_id, type: VARCHAR, required: true, max_null_rate: 0.0}

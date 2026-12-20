@@ -124,6 +124,65 @@ class ReleaseValidationTest(unittest.TestCase):
         family = dict(self.FAMILY, members=13)
         self.assertRegex(BUILD_RELEASE.share_family_errors(table, "t", family)[0], "declares 13")
 
+    EXCEPTION_CONTRACT = {
+        "null_exceptions": [{"key": {"geo_id": "21580", "year": 2018}, "columns": ["total", "income"], "reason": "test"}]
+    }
+
+    @staticmethod
+    def exception_table(total, income):
+        return pa.table({
+            "geo_id": ["21580", "21580", "10000"], "year": [2018, 2019, 2018],
+            "total": [total, 5.0, 7.0], "income": [income, 40000.0, 50000.0],
+        })
+
+    def test_null_exception_replaces_only_its_cells(self):
+        table = BUILD_RELEASE.apply_null_exceptions(
+            self.exception_table(0.0, float("nan")), "t", self.EXCEPTION_CONTRACT
+        )
+        self.assertEqual(table.column("total").to_pylist(), [None, 5.0, 7.0])
+        self.assertEqual(table.column("income").to_pylist(), [None, 40000.0, 50000.0])
+        self.assertEqual(BUILD_RELEASE.non_finite_errors(table, "t"), [])
+
+    def test_null_exception_with_real_value_fails(self):
+        with self.assertRaisesRegex(ValueError, "real value 33000.0"):
+            BUILD_RELEASE.apply_null_exceptions(self.exception_table(0.0, 33000.0), "t", self.EXCEPTION_CONTRACT)
+
+    def test_null_exception_without_matching_row_fails(self):
+        contract = {"null_exceptions": [dict(self.EXCEPTION_CONTRACT["null_exceptions"][0], key={"geo_id": "99999", "year": 2018})]}
+        with self.assertRaisesRegex(ValueError, "matches 0 rows"):
+            BUILD_RELEASE.apply_null_exceptions(self.exception_table(0.0, float("nan")), "t", contract)
+
+    def test_nan_and_infinity_fail_validation(self):
+        tables = dict(self.tables)
+        tables["affordability_wide"] = pa.table({
+            "geo_level": ["cbsa", "cbsa"], "geo_id": ["10000", "20000"], "year": [2024, 2024],
+            "income": [float("nan"), float("inf")],
+        })
+        contract = json.loads(json.dumps(self.contract))
+        contract["tables"]["affordability_wide"]["columns"].append({"name": "income", "source": "income", "type": "DOUBLE"})
+        with self.lineage_path.open("a", newline="") as handle:
+            csv.writer(handle).writerow(["affordability_wide", "income", "income"])
+        with self.assertRaisesRegex(ValueError, "income has 2 NaN or infinite values"):
+            BUILD_RELEASE.validate_release_tables(tables, contract, self.config_path, self.lineage_path)
+
+    def test_exception_cells_do_not_count_against_null_rate(self):
+        tables = dict(self.tables)
+        tables["affordability_wide"] = pa.table({
+            "geo_level": ["cbsa"], "geo_id": ["21580"], "year": [2018], "income": pa.array([None], pa.float64()),
+        })
+        contract = json.loads(json.dumps(self.contract))
+        contract["tables"]["affordability_wide"]["columns"].append(
+            {"name": "income", "source": "income", "type": "DOUBLE", "max_null_rate": 0}
+        )
+        with self.lineage_path.open("a", newline="") as handle:
+            csv.writer(handle).writerow(["affordability_wide", "income", "income"])
+        with self.assertRaisesRegex(ValueError, "null rate"):
+            BUILD_RELEASE.validate_release_tables(tables, contract, self.config_path, self.lineage_path)
+        contract["tables"]["affordability_wide"]["null_exceptions"] = [
+            {"key": {"geo_id": "21580", "year": 2018}, "columns": ["income"], "reason": "test"}
+        ]
+        BUILD_RELEASE.validate_release_tables(tables, contract, self.config_path, self.lineage_path)
+
     def test_artifacts_and_prior_manifest_guard(self):
         artifact_dir = self.root / "artifacts"
         manifest = BUILD_RELEASE.write_artifacts(self.tables, self.contract, self.lineage_path, artifact_dir)
