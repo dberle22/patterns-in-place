@@ -2,7 +2,7 @@
 
 ## Purpose and release boundary
 
-Patterns in Place: Metro & Micro Panel is a county-first panel for all current US metropolitan and micropolitan statistical areas (CBSAs). Version `v2026.1` contains a static county-to-CBSA crosswalk and annual CBSA measures for 2012–2024. It publishes only the fields documented in the table references; it does not publish Zillow, Regional Price Parities, BFS, CBP, QCEW, CHAS, permit, vacancy, or occupancy measures.
+Patterns in Place: Metro & Micro Panel is a county-first panel for all current US metropolitan and micropolitan statistical areas (CBSAs). Version `v2026.2` contains a static county-to-CBSA crosswalk and annual CBSA measures for 2012–2024. It publishes only the fields documented in the table references; it does not publish Zillow, Regional Price Parities, BFS, CBP, QCEW, CHAS, permit, vacancy, or occupancy measures.
 
 ## Geography and crosswalk
 
@@ -41,7 +41,15 @@ value\_to\_income = \frac{median\_home\_value}{median\_hh\_income}
 fmr\_gap\_2br\_vs\_median\_rent = hud\_fmr\_2br - median\_gross\_rent
 \]
 
-Each published ACS or BEA industry share is its documented industry numerator divided by its corresponding total. `acs_industry_concentration_hhi` is the sum of squared shares across the complete ACS industry family: agriculture/mining, construction, manufacturing, wholesale, retail, transportation/utilities, information, finance/real estate, professional, education/health, arts/accommodation/food, other services, and public administration.
+Each published ACS or BEA industry share is its documented industry numerator divided by its corresponding total.
+
+The ACS industry shares are the complete family of 13 sectors in ACS table C24030: agriculture/mining, construction, manufacturing, wholesale, retail, transportation/utilities, information, finance/real estate, professional, education/health, arts/accommodation/food, other services, and public administration. Each share adds the male and female lines for its sector and divides by `C24030_001`, the civilian employed population age 16 and over. Since `v2026.2` all 13 are published (`v2026.1` published four), so the concentration index can be decomposed:
+
+\[
+\sum_{s=1}^{13} pct\_acs\_ind_s = 1, \qquad acs\_industry\_concentration\_hhi = \sum_{s=1}^{13} pct\_acs\_ind_s^{\,2}
+\]
+
+The release build checks both identities for every CBSA-year, to within 10⁻⁹, and fails if either does not hold. The HHI ranges from 1/13 ≈ 0.077 (employment spread evenly) to 1 (all in one sector).
 
 ## Coverage and missingness
 

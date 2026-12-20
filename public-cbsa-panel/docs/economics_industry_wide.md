@@ -10,7 +10,11 @@ Annual CBSA employment composition from ACS and county-derived real GDP measures
 | Table coverage | 928 CBSAs in 2012–2021; 935 in 2022–2024 |
 | Required values | All ACS fields are complete within table rows |
 
-All share fields are proportions. BEA fields are optional: use their non-null coverage, not the
+All share fields are proportions. The 13 `pct_acs_ind_*` shares are the complete ACS C24030
+sector family: for each CBSA-year they sum to 1, and their squares sum to
+`acs_industry_concentration_hhi`, within floating-point rounding. v2026.1 published four of them
+(manufacturing, professional, education/health and arts/accommodation/food); v2026.2 adds the
+other nine. BEA fields are optional: use their non-null coverage, not the
 table row count, as the denominator for analysis.
 
 | Column | Type | Definition and upstream variable | Null behavior |
@@ -20,11 +24,20 @@ table row count, as the denominator for analysis.
 | `geo_name` | text | CBSA name. | Never null. |
 | `year` | integer | ACS five-year end year and BEA annual year. | Never null. |
 | `acs_ind_total_emp` | number | ACS 5-year C24030 `C24030_001`: civilian employed population age 16+. | Never null. |
-| `pct_acs_ind_manufacturing` | number | `(C24030_007 + C24030_034) / C24030_001`. | Never null. |
-| `pct_acs_ind_professional` | number | `(C24030_017 + C24030_044) / C24030_001`. | Never null. |
-| `pct_acs_ind_educ_health` | number | `(C24030_021 + C24030_048) / C24030_001`. | Never null. |
-| `pct_acs_ind_arts_accomm_food` | number | `(C24030_024 + C24030_051) / C24030_001`. | Never null. |
-| `acs_industry_concentration_hhi` | number | Sum of squared shares over the full ACS industry family listed in [Methodology](../METHODOLOGY.md). | Never null. |
+| `pct_acs_ind_ag_mining` | number | Share employed in agriculture, forestry, fishing and hunting, and mining: `(C24030_003 + C24030_030) / C24030_001`. | Never null. |
+| `pct_acs_ind_construction` | number | Share employed in construction: `(C24030_006 + C24030_033) / C24030_001`. | Never null. |
+| `pct_acs_ind_manufacturing` | number | Share employed in manufacturing: `(C24030_007 + C24030_034) / C24030_001`. | Never null. |
+| `pct_acs_ind_wholesale` | number | Share employed in wholesale trade: `(C24030_008 + C24030_035) / C24030_001`. | Never null. |
+| `pct_acs_ind_retail` | number | Share employed in retail trade: `(C24030_009 + C24030_036) / C24030_001`. | Never null. |
+| `pct_acs_ind_transport_util` | number | Share employed in transportation and warehousing, and utilities: `(C24030_010 + C24030_037) / C24030_001`. | Never null. |
+| `pct_acs_ind_information` | number | Share employed in information: `(C24030_013 + C24030_040) / C24030_001`. | Never null. |
+| `pct_acs_ind_finance_real` | number | Share employed in finance and insurance, and real estate and rental and leasing: `(C24030_014 + C24030_041) / C24030_001`. | Never null. |
+| `pct_acs_ind_professional` | number | Share employed in professional, scientific, and management, and administrative and waste management services: `(C24030_017 + C24030_044) / C24030_001`. | Never null. |
+| `pct_acs_ind_educ_health` | number | Share employed in educational services, and health care and social assistance: `(C24030_021 + C24030_048) / C24030_001`. | Never null. |
+| `pct_acs_ind_arts_accomm_food` | number | Share employed in arts, entertainment, and recreation, and accommodation and food services: `(C24030_024 + C24030_051) / C24030_001`. | Never null. |
+| `pct_acs_ind_other_services` | number | Share employed in other services, except public administration: `(C24030_027 + C24030_054) / C24030_001`. | Never null. |
+| `pct_acs_ind_public_admin` | number | Share employed in public administration: `(C24030_028 + C24030_055) / C24030_001`. | Never null. |
+| `acs_industry_concentration_hhi` | number | Herfindahl-Hirschman index of ACS employment: the sum of the 13 squared `pct_acs_ind_*` shares above. Ranges from 1/13 (even spread) to 1 (one sector). | Never null. |
 | `bea_real_gdp_total` | number | BEA CAGDP9 line 1, real GDP in chained dollars, summed across member counties. | Null for 15 CBSAs annually. |
 | `pct_bea_real_gdp_manufacturing` | number | BEA CAGDP9 line 12 divided by line 1 after county aggregation. | Null where either required component is unavailable; 788–840 CBSAs annually. |
 | `pct_bea_real_gdp_professional` | number | BEA CAGDP9 lines 60, 64, and 65 summed, then divided by line 1 after county aggregation. | Null where any required component is unavailable; 334–471 CBSAs annually. |

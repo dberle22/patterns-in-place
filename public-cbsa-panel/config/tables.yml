@@ -1,12 +1,12 @@
-# Draft public contract for v2026.1. The exporter must read only these fields.
+# Public contract for v2026.2. The exporter must read only these fields.
 # Field-level provenance, formulas, and observed coverage live in
 # audit/public_column_lineage.csv; that ledger is the review record for this file.
 release:
   title: "Patterns in Place: Metro & Micro Panel"
-  version: v2026.1
-  # Foundations refresh, field review, and coverage review are complete. This status is carried
-  # into manifest.json so the Zenodo candidate does not misstate its approval state.
-  status: approved_for_publication
+  version: v2026.2
+  # Carried into manifest.json so a candidate does not misstate its approval state. Set to
+  # approved_for_publication only after Dan approves the changelog and coverage diff (pip-23).
+  status: candidate_pending_review
   geographic_universe: "935 current metropolitan and micropolitan CBSAs"
   lineage_ledger: audit/public_column_lineage.csv
 
@@ -38,16 +38,31 @@ tables:
     row_filter: "geo_level = 'cbsa'"
     grain: "one row per CBSA-year"
     primary_key: [geo_level, geo_id, year]
+    # Every row's shares must sum to 1 and their squares to the HHI, within the tolerance.
+    # A row passes only if all members and the HHI are present, or all are null.
+    share_families:
+      - {prefix: pct_acs_ind_, members: 13, hhi: acs_industry_concentration_hhi, tolerance: 1.0e-9}
     columns:
       - {name: geo_level, source: geo_level, type: VARCHAR, required: true, max_null_rate: 0.0}
       - {name: geo_id, source: geo_id, type: VARCHAR, required: true, max_null_rate: 0.0}
       - {name: geo_name, source: geo_name, type: VARCHAR, required: true, max_null_rate: 0.0}
       - {name: year, source: year, type: INTEGER, required: true, max_null_rate: 0.0}
       - {name: acs_ind_total_emp, source: acs_ind_total_emp, type: DOUBLE, required: true, max_null_rate: 0.0}
+      # v2026.2 publishes the complete ACS C24030 sector family, in C24030 order. Together the 13
+      # shares sum to 1 and their squares sum to acs_industry_concentration_hhi; the build checks both.
+      - {name: pct_acs_ind_ag_mining, source: pct_acs_ind_ag_mining, type: DOUBLE, required: true, max_null_rate: 0.0}
+      - {name: pct_acs_ind_construction, source: pct_acs_ind_construction, type: DOUBLE, required: true, max_null_rate: 0.0}
       - {name: pct_acs_ind_manufacturing, source: pct_acs_ind_manufacturing, type: DOUBLE, required: true, max_null_rate: 0.0}
+      - {name: pct_acs_ind_wholesale, source: pct_acs_ind_wholesale, type: DOUBLE, required: true, max_null_rate: 0.0}
+      - {name: pct_acs_ind_retail, source: pct_acs_ind_retail, type: DOUBLE, required: true, max_null_rate: 0.0}
+      - {name: pct_acs_ind_transport_util, source: pct_acs_ind_transport_util, type: DOUBLE, required: true, max_null_rate: 0.0}
+      - {name: pct_acs_ind_information, source: pct_acs_ind_information, type: DOUBLE, required: true, max_null_rate: 0.0}
+      - {name: pct_acs_ind_finance_real, source: pct_acs_ind_finance_real, type: DOUBLE, required: true, max_null_rate: 0.0}
       - {name: pct_acs_ind_professional, source: pct_acs_ind_professional, type: DOUBLE, required: true, max_null_rate: 0.0}
       - {name: pct_acs_ind_educ_health, source: pct_acs_ind_educ_health, type: DOUBLE, required: true, max_null_rate: 0.0}
       - {name: pct_acs_ind_arts_accomm_food, source: pct_acs_ind_arts_accomm_food, type: DOUBLE, required: true, max_null_rate: 0.0}
+      - {name: pct_acs_ind_other_services, source: pct_acs_ind_other_services, type: DOUBLE, required: true, max_null_rate: 0.0}
+      - {name: pct_acs_ind_public_admin, source: pct_acs_ind_public_admin, type: DOUBLE, required: true, max_null_rate: 0.0}
       - {name: acs_industry_concentration_hhi, source: acs_industry_concentration_hhi, type: DOUBLE, required: true, max_null_rate: 0.0}
       # County-derived BEA shares remain optional because conservative suppression varies by
       # industry and year. The release manifest and coverage report disclose that variation.

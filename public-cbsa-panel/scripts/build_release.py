@@ -201,6 +201,48 @@ def read_lineage(lineage_path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
+def share_family_errors(table: pa.Table, table_name: str, family: dict[str, Any]) -> list[str]:
+    """Check that a complete share family sums to 1 and that its squares sum to the HHI.
+
+    The family is every column with the configured prefix. A row must have all members and the
+    HHI present, or all of them null. Partial rows would let a published share silently drift
+    from the published HHI.
+    """
+
+    members = [name for name in table.column_names if name.startswith(family["prefix"])]
+    if len(members) != family["members"]:
+        return [
+            f"{table_name} has {len(members)} {family['prefix']}* columns; "
+            f"the share family declares {family['members']}."
+        ]
+    tolerance = family["tolerance"]
+    member_values = [column_values(table, name) for name in members]
+    hhi_values = column_values(table, family["hhi"])
+    partial = sum_off = squares_off = 0
+    for index, hhi in enumerate(hhi_values):
+        shares = [values[index] for values in member_values]
+        present = [share is not None for share in shares + [hhi]]
+        if not any(present):
+            continue
+        if not all(present):
+            partial += 1
+            continue
+        # NaN fails both comparisons, so a NaN share or HHI is reported here as well as by the
+        # non-finite check.
+        if not abs(sum(shares) - 1.0) <= tolerance:
+            sum_off += 1
+        if not abs(sum(share * share for share in shares) - hhi) <= tolerance:
+            squares_off += 1
+    errors = []
+    if partial:
+        errors.append(f"{table_name} has {partial} rows with only some {family['prefix']}* shares or the HHI null.")
+    if sum_off:
+        errors.append(f"{table_name} has {sum_off} rows whose {family['prefix']}* shares do not sum to 1.")
+    if squares_off:
+        errors.append(f"{table_name} has {squares_off} rows whose squared shares do not sum to {family['hhi']}.")
+    return errors
+
+
 def validate_release_tables(
     tables: dict[str, pa.Table], contract: dict[str, Any], config_path: Path, lineage_path: Path
 ) -> None:
@@ -252,6 +294,9 @@ def validate_release_tables(
                 errors.append(f"{name} has no lineage row for: {column['name']}")
         if any(BANNED_PUBLIC_DEPENDENCIES.search(row["private_source"] or "") for row in relevant_lineage):
             errors.append(f"{name} lineage references a held-back source.")
+
+        for family in table_contract.get("share_families", []):
+            errors.extend(share_family_errors(table, name, family))
 
     crosswalk_cbsas = len(set(column_values(tables["cbsa_county_crosswalk"], "cbsa_code")))
     if crosswalk_cbsas != expected_cbsa_count(contract):

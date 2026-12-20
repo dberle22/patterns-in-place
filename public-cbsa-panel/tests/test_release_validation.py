@@ -93,6 +93,37 @@ class ReleaseValidationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "non-CBSA geography"):
             BUILD_RELEASE.validate_release_tables(tables, self.contract, self.config_path, self.lineage_path)
 
+    @staticmethod
+    def share_table(shares_by_row, hhi_by_row):
+        columns = {"geo_level": ["cbsa"] * len(hhi_by_row), "geo_id": [f"{i:05d}" for i in range(len(hhi_by_row))]}
+        for index in range(3):
+            columns[f"pct_x_{index}"] = [row[index] if row is not None else None for row in shares_by_row]
+        columns["hhi"] = hhi_by_row
+        return pa.table(columns)
+
+    FAMILY = {"prefix": "pct_x_", "members": 3, "hhi": "hhi", "tolerance": 1e-9}
+
+    def test_share_family_passes_complete_and_all_null_rows(self):
+        table = self.share_table([(0.5, 0.3, 0.2), None], [0.38, None])
+        self.assertEqual(BUILD_RELEASE.share_family_errors(table, "t", self.FAMILY), [])
+
+    def test_share_family_sum_and_hhi_mismatch_fail(self):
+        table = self.share_table([(0.5, 0.3, 0.1)], [0.38])
+        errors = BUILD_RELEASE.share_family_errors(table, "t", self.FAMILY)
+        self.assertTrue(any("do not sum to 1" in error for error in errors))
+        self.assertTrue(any("squared shares" in error for error in errors))
+
+    def test_share_family_partial_null_and_nan_fail(self):
+        partial = self.share_table([(0.5, 0.5, None)], [0.5])
+        self.assertRegex(BUILD_RELEASE.share_family_errors(partial, "t", self.FAMILY)[0], "only some")
+        nan_row = self.share_table([(float("nan"),) * 3], [float("nan")])
+        self.assertEqual(len(BUILD_RELEASE.share_family_errors(nan_row, "t", self.FAMILY)), 2)
+
+    def test_share_family_member_count_fails(self):
+        table = self.share_table([(0.5, 0.3, 0.2)], [0.38])
+        family = dict(self.FAMILY, members=13)
+        self.assertRegex(BUILD_RELEASE.share_family_errors(table, "t", family)[0], "declares 13")
+
     def test_artifacts_and_prior_manifest_guard(self):
         artifact_dir = self.root / "artifacts"
         manifest = BUILD_RELEASE.write_artifacts(self.tables, self.contract, self.lineage_path, artifact_dir)
