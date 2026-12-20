@@ -1,6 +1,6 @@
 ---
 id: m-3
-title: "Panel: v2"
+title: "Panel: v3 refresh"
 ---
 
 ## Description

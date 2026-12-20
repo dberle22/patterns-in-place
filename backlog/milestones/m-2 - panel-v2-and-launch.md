@@ -1,6 +1,6 @@
 ---
 id: m-2
-title: "Panel: v2026.1 launch"
+title: "Panel: v2 and launch"
 ---
 
 ## Description

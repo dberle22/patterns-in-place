@@ -5,11 +5,12 @@ status: To Do
 assignee:
   - '@dan'
 created_date: '2026-12-15T00:13:19Z'
-updated_date: '2026-12-15T00:24:34Z'
+updated_date: '2026-12-20T12:04:08Z'
 labels:
   - panel
 milestone: m-2
 dependencies:
+  - PIP-15
   - PIP-16
   - PIP-17
 documentation:
@@ -35,3 +36,9 @@ Dan's editorial and posting steps for the launch, done after the quiet release v
 - [ ] #5 A decision is made on whether the Hacker News framing is strong enough to post
 - [ ] #6 A LinkedIn methodology post is published once there is a concrete usage or feedback story
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-20: Dan won't post until Source Cooperative replies, so pip-18 now depends on pip-15. pip-15 closes either way (mirror built, or outcome recorded).
+<!-- SECTION:NOTES:END -->
