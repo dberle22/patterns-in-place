@@ -1,11 +1,13 @@
 ---
 id: PIP-82
-title: 'Foundations: restore the local warehouse and Python environments'
+title: >-
+  Foundations: restore the local warehouse and the panel's Python environment
+  (uv)
 status: In Progress
 assignee:
   - '@dan'
 created_date: '2026-12-20T12:52:14Z'
-updated_date: '2026-12-20T13:01:29Z'
+updated_date: '2026-12-20T13:09:17Z'
 labels:
   - foundations
 dependencies: []
@@ -17,14 +19,15 @@ ordinal: 86000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-On 2026-12-20 the machine had no Foundations DuckDB at foundations/etl/data/duckdb/patterns_in_place.duckdb, no .venv-marimo, .venv312 or area-explorer/.venv, and no .Renviron. Every warehouse-backed build is blocked until they're back, including the panel v2 build (pip-23), NY and Chart a Day. Dan is migrating the existing DuckDB file rather than rebuilding it from source.
+On 2026-12-20 the machine had no Foundations DuckDB, no Python environments and no .Renviron. The warehouse is back. This task covers what the panel v2 build (pip-23) needs: the warehouse and a reproducible Python environment for public-cbsa-panel, set up with uv as the Python environments decision record says. Other areas move to uv when their work resumes. .Renviron and the raw-data folders are a separate task, because v2 does not need them.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 patterns_in_place.duckdb is at foundations/etl/data/duckdb/ and opens, with gold.economics_industry_wide and gold.affordability_wide present
-- [ ] #2 DB_PATH is set in .Renviron and PIP_FOUNDATIONS_DUCKDB in the shell, as the root README describes
-- [ ] #3 The Python environments in the root README exist again with their pinned libraries
+- [ ] #2 public-cbsa-panel has a pyproject.toml and a committed uv.lock covering the release builder and the verifier
+- [ ] #3 With uv run, the verifier passes on the downloaded v2026.1 files, and build_release.py builds a candidate from the restored warehouse that matches v2026.1
+- [ ] #4 The root README and public-cbsa-panel/BUILD.md give the uv setup command for the panel
 <!-- AC:END -->
 
 ## Implementation Notes

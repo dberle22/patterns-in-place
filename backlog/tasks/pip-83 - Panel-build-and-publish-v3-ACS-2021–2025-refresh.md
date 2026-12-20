@@ -5,12 +5,14 @@ status: To Do
 assignee:
   - '@dan'
 created_date: '2026-12-20T12:52:15Z'
+updated_date: '2026-12-20T13:09:18Z'
 labels:
   - panel
 milestone: m-3
 dependencies:
   - PIP-23
   - PIP-19
+  - PIP-84
 priority: medium
 type: feature
 ordinal: 88000
