@@ -1,0 +1,15 @@
+[project]
+name = "public-cbsa-panel"
+version = "0.0.0"
+description = "Private build and verification environment for the Patterns in Place Metro & Micro Panel release."
+requires-python = "==3.12.*"
+dependencies = [
+    # The Foundations warehouse is written by DuckDB 1.4.1; older readers cannot open it.
+    "duckdb>=1.4.1",
+    "pyarrow>=17",
+    "pyyaml>=6",
+]
+
+[tool.uv]
+# A script workspace, not an installable package: uv sync installs only the dependencies.
+package = false

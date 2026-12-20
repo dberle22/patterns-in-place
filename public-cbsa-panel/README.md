@@ -12,8 +12,11 @@ The release builder is intentionally private-monorepo tooling. It takes an expli
 DuckDB path and writes a new, gitignored output directory; it never records the local input path
 in the public manifest.
 
+Set up the pinned environment once with `uv sync --project public-cbsa-panel` (see
+[BUILD.md](BUILD.md#setup)).
+
 ```sh
-python3 public-cbsa-panel/scripts/build_release.py \
+uv run --project public-cbsa-panel python public-cbsa-panel/scripts/build_release.py \
   --db foundations/etl/data/duckdb/patterns_in_place.duckdb \
   --output public-cbsa-panel/output/v2026.1 \
   --version v2026.1
@@ -33,7 +36,7 @@ The detailed build flow and implementation choices are documented in [BUILD.md](
 Run the focused validation fixtures with:
 
 ```sh
-python3 -m unittest public-cbsa-panel/tests/test_release_validation.py
+uv run --project public-cbsa-panel python -m unittest public-cbsa-panel/tests/test_release_validation.py
 ```
 
 The complete sequenced workplan, acceptance criteria, and Dan-owned publication tasks are in [BUILD_PLAN.md](BUILD_PLAN.md).

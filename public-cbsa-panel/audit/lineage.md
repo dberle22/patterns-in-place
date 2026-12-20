@@ -4,6 +4,13 @@
 **Audited database:** `foundations/etl/data/duckdb/patterns_in_place.duckdb`  
 **Audit rule:** a field is released only when its source variable, transformation, coverage, and Zillow review are recorded in [public_column_lineage.csv](public_column_lineage.csv).
 
+**Ledger recovery, 2026-12-20:** the original `public_column_lineage.csv` was never committed
+(the root `.gitignore` ignored `*.csv`) and was lost with the old machine. It was rebuilt from the
+published v2026.1 `manifest.json`, which records each column's private source, source vintage and
+observed coverage, the fields the release builder reads. A rebuild of v2026.1 from the warehouse
+with the recovered ledger reproduces the published manifest exactly. Formula and Zillow-review
+notes that the original ledger may have held live in the table docs and this audit.
+
 ## Confirmed findings
 
 ### Scope and source boundary

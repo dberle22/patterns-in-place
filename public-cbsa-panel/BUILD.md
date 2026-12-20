@@ -4,11 +4,26 @@
 or helper-module layer: the command-line entry point and the documented build functions live in
 the same file. Its only runtime dependencies are Python, DuckDB, PyArrow, and PyYAML.
 
+## Setup
+
+The panel has its own uv environment: `pyproject.toml` declares the dependencies and the
+committed `uv.lock` pins their exact versions (Python 3.12). From the monorepo root:
+
+```sh
+uv sync --project public-cbsa-panel
+```
+
+This creates the gitignored `public-cbsa-panel/.venv`. Every command below runs through
+`uv run --project public-cbsa-panel`, which keeps the environment in step with the lockfile.
+To change a dependency, edit `pyproject.toml`, run `uv lock --project public-cbsa-panel`, and
+commit both files.
+
 ## Inputs
 
 - A private Foundations DuckDB supplied with `--db`.
 - `config/tables.yml`, the frozen public allowlist and validation contract.
-- `audit/public_column_lineage.csv`, the field-level provenance record.
+- `audit/public_column_lineage.csv`, the field-level provenance record. It is committed through
+  an exception to the root `.gitignore` rule for `*.csv`.
 - A new output directory supplied with `--output`.
 
 The input database remains read-only throughout the build. Its local path is deliberately
@@ -37,7 +52,7 @@ standard library for argument parsing, hashing, manifests, and validation bookke
 ## Run
 
 ```sh
-python3 public-cbsa-panel/scripts/build_release.py \
+uv run --project public-cbsa-panel python public-cbsa-panel/scripts/build_release.py \
   --db foundations/etl/data/duckdb/patterns_in_place.duckdb \
   --output public-cbsa-panel/output/v2026.1 \
   --version v2026.1
@@ -49,8 +64,19 @@ Run this from the monorepo root. If you prefer an environment variable, export
 For a refresh, add `--prior-manifest <path>`. If the reviewed schema or row-count change is
 intentional, add `--allow-coverage-change` as an explicit acknowledgement.
 
+## Verify
+
+The public artifact verifier, `scripts/verify_release.py`, lives in the public repository
+(`dberle22/metro_micro_panel`), not here. It needs only DuckDB, so this environment runs it:
+
+```sh
+uv run --project public-cbsa-panel python path/to/verify_release.py --release-dir <release-dir>
+```
+
+Run it on every candidate before review, and on a fresh download of the prior version.
+
 ## Test
 
 ```sh
-python3 -m unittest public-cbsa-panel/tests/test_release_validation.py
+uv run --project public-cbsa-panel python -m unittest public-cbsa-panel/tests/test_release_validation.py
 ```

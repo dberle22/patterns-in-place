@@ -83,13 +83,12 @@ def sql_cast(source: str, public_name: str, contract_type: str) -> str:
 def query_arrow_table(connection: duckdb.DuckDBPyConnection, query: str) -> pa.Table:
     """Return an Arrow table across the DuckDB versions used in this monorepo.
 
-    Newer DuckDB documentation calls this ``to_arrow_table``, but the installed release still
-    exposes only ``fetch_arrow_table`` while warning about that method's future deprecation.
-    Prefer the new method when it exists and keep the older release usable until Foundations
-    upgrades DuckDB; both return the same in-memory Arrow table used for public artifacts.
+    The locked DuckDB (see uv.lock) exposes ``to_arrow_table`` on a relation and warns that the
+    DB-API result path makes an extra copy, so query through ``connection.sql``. Older releases
+    expose only ``fetch_arrow_table``; keep them usable. Both return the same Arrow table.
     """
 
-    result = connection.execute(query)
+    result = connection.sql(query)
     if hasattr(result, "to_arrow_table"):
         return result.to_arrow_table()
     with warnings.catch_warnings():
