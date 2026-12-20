@@ -4,14 +4,14 @@ title: 'Panel: release workflow and version guards'
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:13:19Z'
-updated_date: '2026-12-15T00:24:33Z'
+updated_date: '2026-12-20T12:52:15Z'
 labels:
   - panel
-milestone: m-3
+milestone: m-2
 dependencies: []
 documentation:
   - public-cbsa-panel/BUILD_PLAN.md
-priority: low
+priority: high
 type: feature
 project: Public Panel
 ordinal: 24000
