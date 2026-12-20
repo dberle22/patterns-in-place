@@ -3,7 +3,7 @@
 This project follows versioned, immutable data releases. Published versions are never silently
 replaced; corrections ship as a new version with a coverage and schema comparison.
 
-## Unreleased v2026.1
+## v2026.1 — 2026-09-28
 
 ### Added
 

@@ -1,7 +1,7 @@
 # Metro & Micro Panel Build Plan
 
 **Release:** v2026.1  
-**Status:** v2026.1 published on Zenodo September 28, 2026; GitHub release hygiene and outreach remain  
+**Status:** v2026.1 published on Zenodo September 28, 2026; companion GitHub release published December 19, 2026; outreach remains  
 **Project:** Patterns in Place: Metro & Micro Panel (`pip-metro-micro-panel`)
 **Published:** September 28, 2026
 
@@ -143,7 +143,7 @@ prior-release coverage change.
 
 **Goal:** make the immutable release available, citable, and independently queryable.
 
-Open work is tracked in Backlog.md, milestone **Panel: v2026.1 launch**: pip-14 (GitHub release `v2026.1` and the live metadata check) and pip-15 (Source Cooperative mirror). The release workflow guard moved to pip-20 under v2. Completed items stay below as the record.
+Open work is tracked in Backlog.md, milestone **Panel: v2026.1 launch**: pip-15 (Source Cooperative mirror). pip-14, the GitHub release `v2026.1` and the live metadata check, was done December 19, 2026. The release workflow guard moved to pip-20 under v2. Completed items stay below as the record.
 
 ### Dan tasks
 
