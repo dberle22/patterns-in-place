@@ -1,4 +1,4 @@
-"""Print a small v2026.1 affordability query from a canonical release directory."""
+"""Print a small affordability query from a canonical release directory."""
 
 import sys
 

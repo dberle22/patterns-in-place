@@ -4,7 +4,7 @@ This private workspace prepares **Patterns in Place: Metro & Micro Panel**, a sm
 
 ## Release contract
 
-v2026.1 is published; v2026.2, a candidate, adds the nine remaining ACS industry shares and documented nulls for Española, NM 2018 (see [CHANGELOG.md](CHANGELOG.md)). Each release contains a static current-vintage `cbsa_county_crosswalk` and two CBSA-year panels: `economics_industry_wide` and `affordability_wide`. It includes all 935 current metropolitan and micropolitan CBSAs. The v2026.1 scope is in [v2026.1_scope.md](spec/v2026.1_scope.md); the current allowlist is [config/tables.yml](config/tables.yml).
+v2026.2 is the current version, published on Zenodo on 2026-12-21 ([DOI 10.5281/zenodo.25484415](https://doi.org/10.5281/zenodo.25484415)). It adds the nine remaining ACS industry shares to v2026.1 and documented nulls for Española, NM 2018 (see [CHANGELOG.md](CHANGELOG.md) and [RELEASES.md](RELEASES.md)). Each release contains a static current-vintage `cbsa_county_crosswalk` and two CBSA-year panels: `economics_industry_wide` and `affordability_wide`. It includes all 935 current metropolitan and micropolitan CBSAs. The v2026.1 scope is in [v2026.1_scope.md](spec/v2026.1_scope.md); the current allowlist is [config/tables.yml](config/tables.yml).
 
 ## Local release build
 
@@ -65,6 +65,7 @@ The complete sequenced workplan, acceptance criteria, and Dan-owned publication 
 - [x] Complete Epics 2–3: build the exporter, validation, and coverage report.
 - [x] Complete Epic 4 documentation and configurable examples; run them against the canonical public URL during Epic 5.
 - [x] Epic 5 data release: v2026.1 published on Zenodo, 2026-09-28.
+- [x] v2 data release: v2026.2 published on Zenodo, 2026-12-21, through the release workflow in [BUILD.md](BUILD.md#release-workflow-and-approval).
 - Remaining work for Epics 5 to 7 is tracked in Backlog.md under the milestones **Panel: v2026.1 launch** and **Panel: v2** (pip-14 to pip-23). See [BUILD_PLAN.md](BUILD_PLAN.md).
 
 ## Handoff rule
