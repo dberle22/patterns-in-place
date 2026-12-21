@@ -24,6 +24,10 @@ When a "come back to" item becomes a task, add its ID to the line rather than de
 
 <!-- Entries below, newest date first. The Backlog.md hook adds task lines here. -->
 
+## 2026-12-21
+
+- **PIP-23 Done:** Panel: build and publish v2 (full industry breakdown) (Public Panel). Published v2026.2 as a new Zenodo version (record 25484415, DOI 10.5281/zenodo.25484415) under concept DOI 10.5281/zenodo.23020705, through the pip-20 workflow: candidate built and compared with the v2026.1 download, Dan approved the changelog and diff, the approved rebuild passed check_release.py, and Dan uploaded it. The release adds the nine remaining ACS industry shares (13 total) and publishes Española, NM 2018 as documented NULLs; row counts and every other carried-over value are unchanged. The published files match the approved build byte for byte and pass the public verifier; v2026.1 is untouched. The companion GitHub release v2026.2 and the public docs are live on dberle22/metro_micro_panel. Follow-up already tracked: pip-16 (analysis on v2 fields) and pip-83 (v3 ACS refresh).
+
 ## 2026-12-20
 
 - **PIP-82 Done:** Foundations: restore the local warehouse and the panel's Python environment (uv). The panel now has a reproducible uv environment (pyproject.toml + committed uv.lock, Python 3.12) covering the release builder and the public verifier. Setup is `uv sync --project public-cbsa-panel`, documented in BUILD.md, the panel README and the root README. The builder's required lineage ledger had never been committed (root .gitignore ignored *.csv) and was missing; it is rebuilt from the published v2026.1 manifest and now committed. Proof: the verifier passes on the v2026.1 download, and a warehouse-built candidate matches v2026.1 on every cell, manifest field and coverage-report line. Left In Progress until Dan reviews the PR.
