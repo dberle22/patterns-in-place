@@ -1,7 +1,7 @@
 ---
 id: PIP-20
 title: 'Panel: release workflow and version guards'
-status: Review
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-15T00:13:19Z'
