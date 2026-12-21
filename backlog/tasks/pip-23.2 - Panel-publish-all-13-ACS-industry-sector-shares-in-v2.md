@@ -1,11 +1,11 @@
 ---
 id: PIP-23.2
 title: 'Panel: publish all 13 ACS industry sector shares in v2'
-status: In Progress
+status: Done
 assignee:
   - '@dan'
 created_date: '2026-12-20T12:52:14Z'
-updated_date: '2026-12-20T15:33:07Z'
+updated_date: '2026-12-21T00:38:40Z'
 labels:
   - panel
 milestone: m-2
@@ -47,6 +47,8 @@ v2026.1 publishes 4 of the 13 ACS sector shares, though acs_industry_concentrati
 Gold check: across 12,085 CBSA rows, max |sum-1| = 3.3e-16 and max |sum sq - HHI| = 5.6e-17; the one failure is Española 2018 (all NaN). The new check makes the v2026.2 build fail on that row, so the full candidate waits on pip-23.1.
 
 2026-12-20: AC3 verified on the v2026.2 candidate Parquet: 12,084 CBSA-years with shares (the 12,085th is the documented Española 2018 NULL row); max |sum-1| = 3.3e-16, max |sum of squares - HHI| = 5.6e-17; HHI range 0.097-0.365. The build enforces it at 1e-9.
+
+2026-12-20: Dan reviewed the v2026.2 candidate (coverage report, manifest, data, share-sum check) and approved.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

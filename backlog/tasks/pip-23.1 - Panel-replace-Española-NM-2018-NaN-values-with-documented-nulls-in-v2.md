@@ -1,11 +1,11 @@
 ---
 id: PIP-23.1
 title: 'Panel: replace Española, NM 2018 NaN values with documented nulls in v2'
-status: In Progress
+status: Done
 assignee:
   - '@dan'
 created_date: '2026-12-20T12:27:29Z'
-updated_date: '2026-12-20T15:33:07Z'
+updated_date: '2026-12-21T00:38:40Z'
 labels:
   - panel
 milestone: m-2
@@ -49,6 +49,8 @@ AC2: the contract has a null_exceptions entry per table (15 cells in economics_i
 AC4: a NaN or infinite value in any DOUBLE field fails validation. Proved end to end against the warehouse: without the exception the build fails on all 17 NaN fields, and a stale exception (median_gross_rent added) fails naming the real 621. 13 unit tests pass.
 AC3/AC5: table docs (Never null -> Null only for Española 2018, plus an exception section), METHODOLOGY coverage + known limitations, generated coverage_report.md section, CHANGELOG Fixed, RELEASES.md and PUBLIC_REPOSITORY_README known-issue notes for v2026.1.
 Candidate v2026.2 (scratch): verifier passes; vs v2026.1 the only differences are the 9 added share columns and 9 Española 2018 cells NaN/0 -> NULL; 0 NaN/inf cells.
+
+2026-12-20: Dan reviewed the v2026.2 candidate (coverage report, manifest, data, share-sum check) and approved.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

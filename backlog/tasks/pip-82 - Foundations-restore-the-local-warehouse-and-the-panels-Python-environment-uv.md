@@ -3,11 +3,11 @@ id: PIP-82
 title: >-
   Foundations: restore the local warehouse and the panel's Python environment
   (uv)
-status: In Progress
+status: Done
 assignee:
   - '@dan'
 created_date: '2026-12-20T12:52:14Z'
-updated_date: '2026-12-20T15:38:30Z'
+updated_date: '2026-12-21T00:38:40Z'
 labels:
   - foundations
 dependencies: []
@@ -53,6 +53,8 @@ Verification: the 4 unit tests pass; the public verifier passes on the Zenodo 23
 build_release.py now queries through connection.sql() to avoid the duckdb 2.0 extra-copy warning; output unchanged.
 
 2026-12-20 (Claude, after code review): duckdb is now pinned >=1.4.1,<2 and locked at 1.5.6, replacing 2.0.1. A bundle written by duckdb 2.0.1 cannot be opened by DuckDB 1.x (tested: 1.1.3 fails with storage version 999), and v2026.1 was written by 1.4.4. build_release.py also writes the bundle with storage_compatibility_version v1.0.0; DuckDB 1.1.3 opens the v2026.2 candidate bundle. Re-proved under the new lock: the pip-82 commit's code rebuilds v2026.1 from the warehouse with 0 cell differences, a byte-identical coverage report and a passing verifier.
+
+2026-12-20: Dan reviewed the v2026.2 candidate (coverage report, manifest, data, share-sum check) and approved.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
