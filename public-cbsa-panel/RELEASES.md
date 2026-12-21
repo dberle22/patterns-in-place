@@ -1,5 +1,30 @@
 # Releases
 
+## v2026.2
+
+**Status:** published December 21, 2026. This is the current version.
+
+- **Zenodo record:** [zenodo.org/records/25484415](https://zenodo.org/records/25484415)
+- **Version DOI:** [10.5281/zenodo.25484415](https://doi.org/10.5281/zenodo.25484415)
+- **Concept DOI:** [10.5281/zenodo.23020705](https://doi.org/10.5281/zenodo.23020705), shared
+  with v2026.1
+- **GitHub release:** [v2026.2](https://github.com/dberle22/metro_micro_panel/releases/tag/v2026.2),
+  a companion code and documentation release. It attaches no data files; Zenodo is canonical.
+
+**Check after publication, December 21, 2026: passed.** All seven files downloaded from the
+record are byte-identical to the approved build, and `scripts/verify_release.py` passes on the
+download. Zenodo shows version v2026.2, CC BY 4.0, resource type Dataset, under the concept DOI
+above. The v2026.1 record is unchanged.
+
+v2026.2 adds the nine remaining ACS industry sector shares, so `economics_industry_wide` carries
+all 13 shares in ACS table C24030. It also publishes Española, NM 2018 as documented NULLs instead
+of NaN. Row counts are unchanged from v2026.1. Apart from the Española 2018 cells, every value in
+a column that v2026.1 also published is identical. Columns that v2026.1 published now sit later in
+`economics_industry_wide`, so select columns by name. Details are in [CHANGELOG.md](CHANGELOG.md).
+
+The release has the same seven files as v2026.1: three ZSTD Parquet files, one bundled DuckDB
+file, `manifest.json`, `coverage_report.md` and `CITATION.cff`.
+
 ## v2026.1
 
 **Status:** published September 28, 2026.

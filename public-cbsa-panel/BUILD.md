@@ -59,7 +59,7 @@ standard library for argument parsing, hashing, manifests, and validation bookke
 ```sh
 uv run --project public-cbsa-panel python public-cbsa-panel/scripts/build_release.py \
   --db foundations/etl/data/duckdb/patterns_in_place.duckdb \
-  --output public-cbsa-panel/output/v2026.2 \
+  --output public-cbsa-panel/output/v2026.2-candidate \
   --version v2026.2 \
   --prior-manifest <v2026.1-download>/manifest.json \
   --allow-coverage-change
@@ -92,8 +92,69 @@ The bundled DuckDB is written in DuckDB's v1.0.0 storage format, so any DuckDB 1
 
 Run it on every candidate before review, and on a fresh download of the prior version.
 
+## Release workflow and approval
+
+Every new version goes through these steps, in order. Zenodo versions are immutable: a published
+version's files are never edited, replaced or deleted. A correction is a new version.
+
+Version names follow `vYYYY.N`: YYYY is the year the version is published on Zenodo, and N counts
+that year's versions from 1. A candidate built as `v2026.2` that is not published until January
+2027 is rebuilt as `v2027.1`.
+
+1. **Get the prior version.** Download all of its files from its Zenodo record into a folder
+   outside the repo, and run the verifier on it (see [Verify](#verify)).
+2. **Build the candidate** with `release.status: candidate_pending_review` in
+   `config/tables.yml`, into `output/<version>-candidate`, passing the prior manifest
+   (see [Run](#run)).
+3. **Verify the candidate** with the public verifier.
+4. **Compare it with the prior version:**
+
+   ```sh
+   uv run --project public-cbsa-panel python public-cbsa-panel/scripts/compare_releases.py \
+     --prior <prior-download> \
+     --candidate public-cbsa-panel/output/<version>-candidate \
+     --report public-cbsa-panel/output/<version>-vs-<prior-version>.md
+   ```
+
+   The report covers tables, added, removed and moved columns, type and source-vintage changes,
+   documented null exceptions, per-column non-null counts overall and by year, and a count of
+   cells whose value changed in columns both versions publish, split into cells inside and
+   outside documented exception rows.
+5. **Human review and approval (Dan).** Dan reads the `CHANGELOG.md` entry, the candidate's
+   `coverage_report.md` and the comparison report. Approval is explicit and recorded twice: a
+   comment on the release's Backlog task naming the candidate and its comparison, and a commit
+   that sets `release.status: approved_for_publication`. Nothing is uploaded without both. If
+   Dan asks for changes, rebuild the candidate and repeat steps 2 to 5.
+6. **Prepare the record (Dan).** On Zenodo, open "New version" from the concept record and
+   reserve the new version's DOI. Then update `CITATION.cff` (`version`, `doi`, `url`) and replace
+   the CHANGELOG's "unreleased" heading with `## <version> — <YYYY-MM-DD>`, and commit both.
+7. **Rebuild the approved version** into `output/<version>` (the directory name must be the
+   version), then copy `CITATION.cff` into it. Its Parquet files must be byte-identical to the
+   reviewed candidate's; only the approval state in the manifest differs. The bundled DuckDB file
+   is not byte-reproducible, so it is checked against its own manifest hash and `_manifest`.
+8. **Run the pre-upload guard** on the exact directory to upload:
+
+   ```sh
+   uv run --project public-cbsa-panel python public-cbsa-panel/scripts/check_release.py \
+     --release-dir public-cbsa-panel/output/<version> \
+     --version <version> --tag <version> \
+     --prior-dir <prior-download> \
+     --reviewed-candidate public-cbsa-panel/output/<version>-candidate
+   ```
+
+   It fails, listing every problem, unless the version, tag, directory name, `manifest.json`,
+   the bundled `_manifest`, `config/tables.yml`, `CITATION.cff` and a dated CHANGELOG heading
+   agree; the version follows the naming rule against the prior version and today's UTC date;
+   the citation does not name the prior version's record; both the manifest and the contract say
+   `approved_for_publication`; the directory holds exactly the expected seven files with
+   matching hashes; and the tables are identical to the reviewed candidate.
+9. **Upload and publish (Dan).** Upload the seven files to the Zenodo draft and publish. Then
+   download the published files fresh, run the verifier on them, and create the GitHub
+   companion release with the same tag in `dberle22/metro_micro_panel`.
+
 ## Test
 
 ```sh
-uv run --project public-cbsa-panel python -m unittest public-cbsa-panel/tests/test_release_validation.py
+uv run --project public-cbsa-panel python -m unittest \
+  public-cbsa-panel/tests/test_release_validation.py public-cbsa-panel/tests/test_release_workflow.py
 ```
