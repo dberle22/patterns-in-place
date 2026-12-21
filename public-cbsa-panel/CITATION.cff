@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
 type: dataset
 title: "Patterns in Place: Metro & Micro Panel"
-version: v2026.1
-doi: 10.5281/zenodo.23020706
-url: https://zenodo.org/records/23020706
+version: v2026.2
+doi: 10.5281/zenodo.25484415
+url: https://zenodo.org/records/25484415
 abstract: "A county-first public panel of current US metropolitan and micropolitan statistical areas."
 authors:
   - family-names: Berle

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-15T00:13:20Z'
-updated_date: '2026-12-21T10:33:17Z'
+updated_date: '2026-12-21T10:39:29Z'
 labels:
   - panel
 milestone: m-2
@@ -51,6 +51,8 @@ v2 publishes all 13 ACS industry sector shares and fixes the Española, NM 2018 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-20 candidate built: public-cbsa-panel/output/v2026.2-candidate (gitignored), manifest.json + coverage_report.md regenerated; public verifier passes. Comparison against the v2026.1 Zenodo download: public-cbsa-panel/output/v2026.2-vs-v2026.1.md. Rows unchanged (1915 / 12085 / 12085); economics_industry_wide 14 → 23 columns (9 added shares, carried-over columns keep relative order, 9 shift position); only changed cells are the 9 Española 2018 cells (NaN, or 0 for acs_ind_total_emp, → NULL); every other carried-over cell identical. Candidate Parquet sha256: crosswalk/economics/affordability recorded in its manifest. Waiting on Dan's approval (AC #3). No v2026.1 file touched.
 2026-12-21 approval: Dan has reviewed the Changelog and review outputs. Approved.
+
+2026-12-21: DOI reserved by Dan as a new version under concept 10.5281/zenodo.23020705: 10.5281/zenodo.25484415 (Dan sent "25484415v"; trailing v treated as a typo, Dan to confirm against the draft). CITATION.cff and dated CHANGELOG heading committed. Approved build rebuilt from the original warehouse (lock released) into public-cbsa-panel/output/v2026.2 with CITATION.cff; public verifier passes; check_release.py passes against the v2026.1 download and the reviewed candidate (Parquet byte-identical). Waiting on Dan to upload and publish (AC #4).
 <!-- SECTION:NOTES:END -->
 
 ## Comments
