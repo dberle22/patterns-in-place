@@ -6,7 +6,7 @@ release:
   version: v2026.2
   # Carried into manifest.json so a candidate does not misstate its approval state. Set to
   # approved_for_publication only after Dan approves the changelog and coverage diff (pip-23).
-  status: candidate_pending_review
+  status: approved_for_publication
   geographic_universe: "935 current metropolitan and micropolitan CBSAs"
   lineage_ledger: audit/public_column_lineage.csv
 

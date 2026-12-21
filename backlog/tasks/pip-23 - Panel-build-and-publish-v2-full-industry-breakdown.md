@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-15T00:13:20Z'
-updated_date: '2026-12-21T01:00:56Z'
+updated_date: '2026-12-21T10:33:17Z'
 labels:
   - panel
 milestone: m-2
@@ -32,7 +32,7 @@ v2 publishes all 13 ACS industry sector shares and fixes the Española, NM 2018 
 <!-- AC:BEGIN -->
 - [x] #1 A new candidate directory is built and the manifest and coverage report are regenerated
 - [x] #2 The public artifact verifier passes and the candidate is compared with v2026.1
-- [ ] #3 Dan has approved the changelog and coverage diff
+- [x] #3 Dan has approved the changelog and coverage diff
 - [ ] #4 v2 is published as a new Zenodo version under the existing concept DOI, with no files in v2026.1 modified or replaced
 <!-- AC:END -->
 
@@ -50,4 +50,18 @@ v2 publishes all 13 ACS industry sector shares and fixes the Española, NM 2018 
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-20 candidate built: public-cbsa-panel/output/v2026.2-candidate (gitignored), manifest.json + coverage_report.md regenerated; public verifier passes. Comparison against the v2026.1 Zenodo download: public-cbsa-panel/output/v2026.2-vs-v2026.1.md. Rows unchanged (1915 / 12085 / 12085); economics_industry_wide 14 → 23 columns (9 added shares, carried-over columns keep relative order, 9 shift position); only changed cells are the 9 Española 2018 cells (NaN, or 0 for acs_ind_total_emp, → NULL); every other carried-over cell identical. Candidate Parquet sha256: crosswalk/economics/affordability recorded in its manifest. Waiting on Dan's approval (AC #3). No v2026.1 file touched.
+2026-12-21 approval: Dan has reviewed the Changelog and review outputs. Approved.
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: @dan
+created: 2026-12-21T10:33:17Z
+
+---
+
+Approved by Dan on 2026-12-21 (in session): the v2026.2 changelog and the coverage diff public-cbsa-panel/output/v2026.2-vs-v2026.1.md for candidate public-cbsa-panel/output/v2026.2-candidate (manifest.json sha256 2956fd6f4da08f2ee44e58de6f884e0dc8e54c6a0ab9310873b01881079b86a4).
+
+---
+<!-- COMMENTS:END -->
