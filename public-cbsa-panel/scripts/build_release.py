@@ -13,6 +13,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import re
 import warnings
 from datetime import datetime, timezone
@@ -30,6 +31,9 @@ import yaml
 BANNED_PUBLIC_DEPENDENCIES = re.compile(
     r"zillow|zhvi|zori|qcew|bfs|cbp|chas|permit|vacancy|occupancy", re.IGNORECASE
 )
+
+
+BUNDLE_STORAGE_COMPATIBILITY = "v1.0.0"
 
 
 def quote_identifier(name: str) -> str:
@@ -83,13 +87,12 @@ def sql_cast(source: str, public_name: str, contract_type: str) -> str:
 def query_arrow_table(connection: duckdb.DuckDBPyConnection, query: str) -> pa.Table:
     """Return an Arrow table across the DuckDB versions used in this monorepo.
 
-    Newer DuckDB documentation calls this ``to_arrow_table``, but the installed release still
-    exposes only ``fetch_arrow_table`` while warning about that method's future deprecation.
-    Prefer the new method when it exists and keep the older release usable until Foundations
-    upgrades DuckDB; both return the same in-memory Arrow table used for public artifacts.
+    The locked DuckDB (see uv.lock) exposes ``to_arrow_table`` on a relation and warns that the
+    DB-API result path makes an extra copy, so query through ``connection.sql``. Older releases
+    expose only ``fetch_arrow_table``; keep them usable. Both return the same Arrow table.
     """
 
-    result = connection.execute(query)
+    result = connection.sql(query)
     if hasattr(result, "to_arrow_table"):
         return result.to_arrow_table()
     with warnings.catch_warnings():
@@ -178,7 +181,8 @@ def extract_release_tables(
         if name == "cbsa_county_crosswalk":
             tables[name] = extract_crosswalk(connection, table_contract)
         else:
-            tables[name] = extract_fact_table(connection, table_contract)
+            table = extract_fact_table(connection, table_contract)
+            tables[name] = apply_null_exceptions(table, name, table_contract)
     return tables
 
 
@@ -200,6 +204,141 @@ def column_values(table: pa.Table, column_name: str) -> list[Any]:
 def read_lineage(lineage_path: Path) -> list[dict[str, str]]:
     with lineage_path.open(newline="") as handle:
         return list(csv.DictReader(handle))
+
+
+def is_unusable(value: Any, zero_is_missing: bool) -> bool:
+    """A value a documented exception may replace: missing, NaN or infinite.
+
+    Zero qualifies only for columns the exception lists in ``zero_is_missing`` (a count that the
+    source reports as 0 when it has no estimate). A share of 0.0 can be a real value.
+    """
+
+    if value is None or (isinstance(value, float) and not math.isfinite(value)):
+        return True
+    return zero_is_missing and value == 0
+
+
+def exception_row_indices(table: pa.Table, exception: dict[str, Any]) -> list[int]:
+    """Return the rows an exception's key matches; keys compare as text to avoid YAML typing."""
+
+    key = exception["key"]
+    key_values = {name: column_values(table, name) for name in key}
+    return [
+        index for index in range(table.num_rows)
+        if all(str(key_values[name][index]) == str(value) for name, value in key.items())
+    ]
+
+
+def apply_null_exceptions(table: pa.Table, table_name: str, table_contract: dict[str, Any]) -> pa.Table:
+    """Replace each documented exception's cells with NULL, and nothing else.
+
+    Fails if an exception matches no row, more than one row, or a cell that holds a real value:
+    an exception that no longer describes the data must be removed, not silently kept.
+    """
+
+    errors: list[str] = []
+    for exception in table_contract.get("null_exceptions", []):
+        rows = exception_row_indices(table, exception)
+        if len(rows) != 1:
+            errors.append(f"{table_name} null exception {exception['key']} matches {len(rows)} rows; expected 1.")
+            continue
+        row = rows[0]
+        for column in exception["columns"]:
+            if column not in table.column_names:
+                errors.append(f"{table_name} null exception names unknown column {column}.")
+                continue
+            value = table.column(column)[row].as_py()
+            if not is_unusable(value, column in exception.get("zero_is_missing", [])):
+                errors.append(
+                    f"{table_name} null exception {exception['key']} covers {column}, which now has "
+                    f"the real value {value}; remove it from the exception."
+                )
+                continue
+            values = column_values(table, column)
+            values[row] = None
+            position = table.column_names.index(column)
+            table = table.set_column(position, table.schema.field(position), pa.array(values, table.schema.field(position).type))
+    if errors:
+        raise ValueError("\n".join(errors))
+    return table
+
+
+def exception_cells(table: pa.Table, table_contract: dict[str, Any]) -> dict[str, set[int]]:
+    """Map each column to the row positions its documented exceptions cover."""
+
+    cells: dict[str, set[int]] = {}
+    for exception in table_contract.get("null_exceptions", []):
+        rows = exception_row_indices(table, exception)
+        for column in exception["columns"]:
+            cells.setdefault(column, set()).update(rows)
+    return cells
+
+
+def unexpected_null_count(table: pa.Table, column: str, excepted_rows: set[int]) -> int:
+    """Count NULLs outside the documented exception rows; those rows are NULL by design."""
+
+    return sum(
+        1 for index, value in enumerate(column_values(table, column))
+        if value is None and index not in excepted_rows
+    )
+
+
+def non_finite_errors(table: pa.Table, table_name: str) -> list[str]:
+    """NaN and infinity are never publishable: a missing value must be an explicit NULL."""
+
+    errors = []
+    for field in table.schema:
+        if not pa.types.is_floating(field.type):
+            continue
+        bad = sum(
+            1 for value in column_values(table, field.name)
+            if value is not None and not math.isfinite(value)
+        )
+        if bad:
+            errors.append(f"{table_name}.{field.name} has {bad} NaN or infinite values.")
+    return errors
+
+
+def share_family_errors(table: pa.Table, table_name: str, family: dict[str, Any]) -> list[str]:
+    """Check that a complete share family sums to 1 and that its squares sum to the HHI.
+
+    The family is every column with the configured prefix. A row must have all members and the
+    HHI present, or all of them null. Partial rows would let a published share silently drift
+    from the published HHI.
+    """
+
+    members = [name for name in table.column_names if name.startswith(family["prefix"])]
+    if len(members) != family["members"]:
+        return [
+            f"{table_name} has {len(members)} {family['prefix']}* columns; "
+            f"the share family declares {family['members']}."
+        ]
+    tolerance = family["tolerance"]
+    member_values = [column_values(table, name) for name in members]
+    hhi_values = column_values(table, family["hhi"])
+    partial = sum_off = squares_off = 0
+    for index, hhi in enumerate(hhi_values):
+        shares = [values[index] for values in member_values]
+        present = [share is not None for share in shares + [hhi]]
+        if not any(present):
+            continue
+        if not all(present):
+            partial += 1
+            continue
+        # NaN fails both comparisons, so a NaN share or HHI is reported here as well as by the
+        # non-finite check.
+        if not abs(sum(shares) - 1.0) <= tolerance:
+            sum_off += 1
+        if not abs(sum(share * share for share in shares) - hhi) <= tolerance:
+            squares_off += 1
+    errors = []
+    if partial:
+        errors.append(f"{table_name} has {partial} rows with only some {family['prefix']}* shares or the HHI null.")
+    if sum_off:
+        errors.append(f"{table_name} has {sum_off} rows whose {family['prefix']}* shares do not sum to 1.")
+    if squares_off:
+        errors.append(f"{table_name} has {squares_off} rows whose squared shares do not sum to {family['hhi']}.")
+    return errors
 
 
 def validate_release_tables(
@@ -227,10 +366,14 @@ def validate_release_tables(
         if duplicate_count:
             errors.append(f"{name} has {duplicate_count} duplicate primary keys.")
 
+        # Documented exception cells are NULL by design and do not count against a field's limit.
+        # Only those exact cells are excused; a NULL anywhere else still counts.
+        excepted = exception_cells(table, table_contract)
         for column in table_contract["columns"]:
             if "max_null_rate" not in column:
                 continue
-            null_rate = table.column(column["name"]).null_count / max(table.num_rows, 1)
+            null_count = unexpected_null_count(table, column["name"], excepted.get(column["name"], set()))
+            null_rate = null_count / max(table.num_rows, 1)
             if null_rate > column["max_null_rate"]:
                 errors.append(
                     f"{table_contract['source_table']}.{column['name']} null rate "
@@ -253,6 +396,10 @@ def validate_release_tables(
                 errors.append(f"{name} has no lineage row for: {column['name']}")
         if any(BANNED_PUBLIC_DEPENDENCIES.search(row["private_source"] or "") for row in relevant_lineage):
             errors.append(f"{name} lineage references a held-back source.")
+
+        errors.extend(non_finite_errors(table, name))
+        for family in table_contract.get("share_families", []):
+            errors.extend(share_family_errors(table, name, family))
 
     crosswalk_cbsas = len(set(column_values(tables["cbsa_county_crosswalk"], "cbsa_code")))
     if crosswalk_cbsas != expected_cbsa_count(contract):
@@ -365,6 +512,7 @@ def build_manifest(
             "row_count": table.num_rows,
             "primary_key": table_contract["primary_key"],
             "columns": columns,
+            "documented_null_exceptions": table_contract.get("null_exceptions", []),
             "parquet": {"file": parquet_path.name, "sha256": sha256(parquet_path)},
         }
     return {
@@ -383,6 +531,19 @@ def write_coverage_report(tables: dict[str, pa.Table], contract: dict[str, Any],
     """Write the human review artifact; it complements hard validation rather than replacing it."""
 
     lines = ["# Release coverage report", "", f"Release: `{contract['release']['version']}`", ""]
+    exceptions = [
+        (name, exception) for name, table_contract in contract["tables"].items()
+        for exception in table_contract.get("null_exceptions", [])
+    ]
+    if exceptions:
+        # Row counts below include these rows, so state plainly which cells are NULL and why.
+        lines.extend(["## Documented null exceptions", "",
+                      "These cells are NULL by design. Every other required field is complete.", ""])
+        for name, exception in exceptions:
+            key = ", ".join(f"{field} = {value}" for field, value in exception["key"].items())
+            lines.append(f"- `{name}` ({key}): " + ", ".join(f"`{c}`" for c in exception["columns"])
+                         + f". {exception['reason']}")
+        lines.append("")
     for name, table in tables.items():
         lines.extend([f"## {name}", "", f"Rows: {table.num_rows}", "", "| Column | Null rate |", "| --- | ---: |"])
         lines.extend(
@@ -459,7 +620,11 @@ def write_artifacts(
         artifact_paths[f"{name}_parquet"] = parquet_path
 
     duckdb_path = output_dir / "pip-metro-micro-panel.duckdb"
-    with duckdb.connect(str(duckdb_path)) as bundled_connection:
+    # Write the oldest storage format DuckDB 1.x reads, so users on any 1.x release can open the
+    # bundle; a newer library's default format can lock them out.
+    with duckdb.connect(
+        str(duckdb_path), config={"storage_compatibility_version": BUNDLE_STORAGE_COMPATIBILITY}
+    ) as bundled_connection:
         for name, table in tables.items():
             bundled_connection.register("release_frame", table)
             bundled_connection.execute(f"CREATE TABLE {quote_identifier(name)} AS SELECT * FROM release_frame")

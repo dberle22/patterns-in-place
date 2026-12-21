@@ -2,9 +2,9 @@
 
 This private workspace prepares **Patterns in Place: Metro & Micro Panel**, a small, citable public release from the Patterns in Place Gold layer. It is intentionally separate from the eventual `pip-metro-micro-panel` public repository: v2026.1 exports from the private Gold DuckDB, while the released data, documentation, and public-safe build code will later be copied into that standalone repository.
 
-## v2026.1 contract
+## Release contract
 
-The release contains a static current-vintage `cbsa_county_crosswalk` and two CBSA-year panels: `economics_industry_wide` and `affordability_wide`. It includes all 935 current metropolitan and micropolitan CBSAs. The frozen scope and public allowlists are in [v2026.1_scope.md](spec/v2026.1_scope.md).
+v2026.1 is published; v2026.2, a candidate, adds the nine remaining ACS industry shares and documented nulls for Española, NM 2018 (see [CHANGELOG.md](CHANGELOG.md)). Each release contains a static current-vintage `cbsa_county_crosswalk` and two CBSA-year panels: `economics_industry_wide` and `affordability_wide`. It includes all 935 current metropolitan and micropolitan CBSAs. The v2026.1 scope is in [v2026.1_scope.md](spec/v2026.1_scope.md); the current allowlist is [config/tables.yml](config/tables.yml).
 
 ## Local release build
 
@@ -12,12 +12,20 @@ The release builder is intentionally private-monorepo tooling. It takes an expli
 DuckDB path and writes a new, gitignored output directory; it never records the local input path
 in the public manifest.
 
+Set up the pinned environment once with `uv sync --project public-cbsa-panel` (see
+[BUILD.md](BUILD.md#setup)).
+
 ```sh
-python3 public-cbsa-panel/scripts/build_release.py \
+uv run --project public-cbsa-panel python public-cbsa-panel/scripts/build_release.py \
   --db foundations/etl/data/duckdb/patterns_in_place.duckdb \
-  --output public-cbsa-panel/output/v2026.1 \
-  --version v2026.1
+  --output public-cbsa-panel/output/v2026.2 \
+  --version v2026.2 \
+  --prior-manifest <v2026.1-download>/manifest.json \
+  --allow-coverage-change
 ```
+
+`--version` must match `config/tables.yml`. `--allow-coverage-change` acknowledges v2026.2's
+reviewed schema change (nine added columns) against the v2026.1 manifest.
 
 The command assumes it is run from the monorepo root. You can instead set
 `PIP_FOUNDATIONS_DUCKDB` and pass `--db "$PIP_FOUNDATIONS_DUCKDB"`; Python does not load R's
@@ -33,7 +41,7 @@ The detailed build flow and implementation choices are documented in [BUILD.md](
 Run the focused validation fixtures with:
 
 ```sh
-python3 -m unittest public-cbsa-panel/tests/test_release_validation.py
+uv run --project public-cbsa-panel python -m unittest public-cbsa-panel/tests/test_release_validation.py
 ```
 
 The complete sequenced workplan, acceptance criteria, and Dan-owned publication tasks are in [BUILD_PLAN.md](BUILD_PLAN.md).

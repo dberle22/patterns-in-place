@@ -30,6 +30,8 @@ data/interim/
 data/processed/
 stoop/data/
 *.csv
+# The panel's lineage ledger is a reviewed contract file, not data: build_release.py requires it.
+!public-cbsa-panel/audit/public_column_lineage.csv
 *.parquet
 *.xlsx
 *.zip
