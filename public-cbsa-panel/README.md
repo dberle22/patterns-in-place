@@ -18,7 +18,7 @@ Set up the pinned environment once with `uv sync --project public-cbsa-panel` (s
 ```sh
 uv run --project public-cbsa-panel python public-cbsa-panel/scripts/build_release.py \
   --db foundations/etl/data/duckdb/patterns_in_place.duckdb \
-  --output public-cbsa-panel/output/v2026.2 \
+  --output public-cbsa-panel/output/v2026.2-candidate \
   --version v2026.2 \
   --prior-manifest <v2026.1-download>/manifest.json \
   --allow-coverage-change
@@ -41,8 +41,14 @@ The detailed build flow and implementation choices are documented in [BUILD.md](
 Run the focused validation fixtures with:
 
 ```sh
-uv run --project public-cbsa-panel python -m unittest public-cbsa-panel/tests/test_release_validation.py
+uv run --project public-cbsa-panel python -m unittest \
+  public-cbsa-panel/tests/test_release_validation.py public-cbsa-panel/tests/test_release_workflow.py
 ```
+
+Every new version follows the release workflow in [BUILD.md](BUILD.md#release-workflow-and-approval):
+build a candidate, compare it with the prior version (`scripts/compare_releases.py`), get Dan's
+recorded approval, rebuild, and pass the pre-upload guard (`scripts/check_release.py`) before
+anything goes to Zenodo.
 
 The complete sequenced workplan, acceptance criteria, and Dan-owned publication tasks are in [BUILD_PLAN.md](BUILD_PLAN.md).
 

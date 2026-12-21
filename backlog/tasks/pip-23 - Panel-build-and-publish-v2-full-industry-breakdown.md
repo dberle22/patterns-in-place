@@ -1,10 +1,11 @@
 ---
 id: PIP-23
 title: 'Panel: build and publish v2 (full industry breakdown)'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-15T00:13:20Z'
-updated_date: '2026-12-20T12:52:15Z'
+updated_date: '2026-12-21T01:00:56Z'
 labels:
   - panel
 milestone: m-2
@@ -29,8 +30,24 @@ v2 publishes all 13 ACS industry sector shares and fixes the Española, NM 2018 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A new candidate directory is built and the manifest and coverage report are regenerated
-- [ ] #2 The public artifact verifier passes and the candidate is compared with v2026.1
+- [x] #1 A new candidate directory is built and the manifest and coverage report are regenerated
+- [x] #2 The public artifact verifier passes and the candidate is compared with v2026.1
 - [ ] #3 Dan has approved the changelog and coverage diff
 - [ ] #4 v2 is published as a new Zenodo version under the existing concept DOI, with no files in v2026.1 modified or replaced
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Download v2026.1 from Zenodo (record 23020706) outside the repo; verify it.
+2. Build the candidate (status candidate_pending_review) into public-cbsa-panel/output/v2026.2-candidate against the v2026.1 manifest; run the public verifier.
+3. Run compare_releases.py and show Dan the CHANGELOG entry and the comparison. Stop.
+4. Dan approves (Backlog comment + commit setting approved_for_publication), reserves the v2026.2 DOI as a new version under concept DOI 10.5281/zenodo.23020705; CITATION.cff and the dated CHANGELOG heading are updated.
+5. Rebuild into output/v2026.2, copy CITATION.cff, pass check_release.py with --reviewed-candidate, upload (Dan). Named v2027.1 instead if published after 2026.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-20 candidate built: public-cbsa-panel/output/v2026.2-candidate (gitignored), manifest.json + coverage_report.md regenerated; public verifier passes. Comparison against the v2026.1 Zenodo download: public-cbsa-panel/output/v2026.2-vs-v2026.1.md. Rows unchanged (1915 / 12085 / 12085); economics_industry_wide 14 → 23 columns (9 added shares, carried-over columns keep relative order, 9 shift position); only changed cells are the 9 Española 2018 cells (NaN, or 0 for acs_ind_total_emp, → NULL); every other carried-over cell identical. Candidate Parquet sha256: crosswalk/economics/affordability recorded in its manifest. Waiting on Dan's approval (AC #3). No v2026.1 file touched.
+<!-- SECTION:NOTES:END -->
