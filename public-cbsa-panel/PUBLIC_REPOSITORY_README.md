@@ -36,6 +36,10 @@ distribution mirror may also supply a direct remote-Parquet URL.
 - BEA GDP sector shares have uneven coverage. In particular, professional GDP share is available
   for 334–471 CBSAs per year, and education/health GDP share for 671–801. Check field coverage
   before analysis.
+- Known issue in v2026.1: Española, NM (CBSA `21580`) in 2018 has NaN instead of NULL in its
+  ACS income and industry fields, and `acs_ind_total_emp` is 0. Census suppressed those estimates
+  for Rio Arriba County ([ACS errata note 125](https://www.census.gov/programs-surveys/acs/technical-documentation/errata/125.html)); treat the cells as missing. See
+  [release history](RELEASES.md).
 - HUD FMR source periods are fiscal years. All optional-field null counts appear in the versioned
   `coverage_report.md`.
 

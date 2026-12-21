@@ -62,8 +62,9 @@ There are several environments because the areas pin different library versions 
 | `.venv-marimo` | 3.12, pandas 3 | Metro Deep Dive program marimo notebooks |
 | `.venv312` | 3.12, pandas 2.2 | Publisher chart-a-day and `chart_engine_py` |
 | `area-explorer/.venv` | 3.12 | Area Explorer apps and the research tool |
+| `public-cbsa-panel/.venv` (uv) | 3.12, locked in `public-cbsa-panel/uv.lock` | Panel release build and verifier: `uv sync --project public-cbsa-panel` |
 
-All environments are gitignored and local to this machine. R work uses the system R install. Stoop has no environment set up in this repo yet; its docs assume one from before the monorepo migration.
+Areas move to uv, with a committed lockfile each, as their work resumes (decision-1 in Backlog.md). The panel is the first; the others still use unpinned `requirements.txt` files. All environments are gitignored and local to this machine. R work uses the system R install. Stoop has no environment set up in this repo yet; its docs assume one from before the monorepo migration.
 
 ## Ground rules
 
