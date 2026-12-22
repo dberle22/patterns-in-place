@@ -1,10 +1,11 @@
 ---
 id: PIP-17
 title: 'Panel: launch materials (plan Epic 6)'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-15T00:13:19Z'
-updated_date: '2026-12-15T00:24:34Z'
+updated_date: '2026-12-22T11:50:38Z'
 labels:
   - panel
 milestone: m-2
@@ -32,3 +33,18 @@ Outreach channels each need ready-to-post material. Don't promise a remote DuckD
 - [ ] #3 A screenshot or code snippet shows the query returning rows, for social
 - [ ] #4 Channel-specific copy is drafted for Data Is Plural, NICAR-L, Bluesky, Cloud-Native Geospatial Forum and LinkedIn
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Drafts in public-cbsa-panel/launch/: LAUNCH_MATERIALS.md (100-word description, quickstart, rows snippet, channel copy) and POSTING_CHECKLIST.md for pip-18.
+2. Quickstart downloads one Parquet file from the Zenodo v2026.2 record and queries it with the DuckDB CLI; tested in an empty folder on DuckDB 1.0.0, 1.4.1 and 2.0.1.
+3. Every claim checked against v2026.2 and the pip-16 analysis; no remote endpoint offered.
+4. Dan reviews drafts before closing.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-22: Drafts written in public-cbsa-panel/launch/. Quickstart (launch/quickstart.sql) tested in an empty folder holding only economics_industry_wide.parquet fetched from the public Zenodo URL (md5 match): same 10 rows on DuckDB CLI 2.0.1 and Python duckdb 1.0.0 and 1.4.1. The doc copy and the NICAR copy are identical to the tested file. Description is 100 words. Copy states 935 CBSAs from 2022, 928 before. CNG: only an intro post is drafted; the architecture write-up the spec calls for is not written. Flagged, not changed: the public repo examples/quickstart.sql and quickstart.py read from a Source Cooperative URL that is not live, and quickstart.py needs pandas, which the panel env lacks. Waiting on Dan review.
+<!-- SECTION:NOTES:END -->
