@@ -1,7 +1,7 @@
 """Chart: the 20 most industry-concentrated US metro and micro areas, 2020-2024 ACS.
 
 Reproducible from the public release only:
-    python make_chart.py --release-dir path/to/v2026.1 [--out chart.png]
+    python make_chart.py --release-dir path/to/v2026.2 [--out chart.png]
 
 Needs duckdb, pandas and matplotlib. Colors and fonts follow
 foundations/visual_library/chart_engine_py/chart_engine/pip_theme.yml.
@@ -17,8 +17,8 @@ HERE = Path(__file__).parent
 COLORS = {
     "Education and health care": "#1B6CA8",  # highlight.strength
     "Manufacturing": "#B07D00",              # quadrant.low_high
+    "Professional and scientific": "#1D7F5F",  # highlight.opportunity
 }
-OTHER = "#A7B4C2"                            # comparison.neutral
 TEXT, MUTED, GRID, BG = "#1F2933", "#52606D", "#D9E2EC", "#F7FAFC"
 
 
@@ -35,7 +35,7 @@ def main() -> None:
 
     df = df.iloc[::-1]  # largest at the top
     labels = [f"{n} (micro)" if t == "micro" else n for n, t in zip(df.geo_name, df.cbsa_type_short)]
-    colors = [COLORS.get(s, OTHER) for s in df.largest_published_sector]
+    colors = [COLORS[s] for s in df.largest_sector]
 
     installed = {f.name for f in font_manager.fontManager.ttflist}
     plt.rcParams["font.family"] = next((f for f in ("Inter", "Helvetica Neue", "Arial") if f in installed), "sans-serif")
@@ -60,17 +60,17 @@ def main() -> None:
     ax.set_xlabel("Industry concentration (HHI across 13 ACS industry sectors; higher = less diverse)",
                   fontsize=8.5, color=MUTED, labelpad=8)
 
-    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in COLORS.values()] + [plt.Rectangle((0, 0), 1, 1, color=OTHER)]
-    names = ["Education and health care", "Manufacturing", "Professional and scientific"]
-    fig.legend(handles, names, loc="upper left", bbox_to_anchor=(0.015, 0.885), ncol=3, frameon=False,
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in COLORS.values()]
+    fig.legend(handles, list(COLORS), loc="upper left", bbox_to_anchor=(0.015, 0.885), ncol=3, frameon=False,
                fontsize=9, labelcolor=TEXT, handlelength=1.2, columnspacing=1.6,
                title="Largest of the 13 sectors", title_fontsize=8.5, alignment="left")
 
     fig.text(0.02, 0.975, "America's most concentrated local economies are college and hospital towns",
              fontsize=13.5, fontweight="bold", color=TEXT, va="top")
-    fig.text(0.02, 0.938, "The 20 most concentrated of 935 metro and micro areas: 13 lean on education and health care,\n"
-             "six on manufacturing, and Los Alamos on its national laboratory.", fontsize=10, color=MUTED, va="top")
-    fig.text(0.02, 0.012, "Source: Patterns in Place: Metro & Micro Panel v2026.1 (doi.org/10.5281/zenodo.23020706), "
+    fig.text(0.02, 0.938, "The 20 most concentrated of 935 metro and micro areas: in 13, education and health care employs\n"
+             "37–47% of workers (median 24%). Six lean on manufacturing, and Los Alamos on its national laboratory.",
+             fontsize=10, color=MUTED, va="top")
+    fig.text(0.02, 0.012, "Source: Patterns in Place: Metro & Micro Panel v2026.2 (doi.org/10.5281/zenodo.25484415), "
              "from ACS 2020–2024 5-year table C24030.\nHHI is the sum of squared employment shares across 13 sectors.",
              fontsize=7.5, color=MUTED, va="bottom")
     fig.subplots_adjust(left=0.30, right=0.97, top=0.80, bottom=0.13)

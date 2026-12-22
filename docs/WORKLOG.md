@@ -24,6 +24,10 @@ When a "come back to" item becomes a task, add its ID to the line rather than de
 
 <!-- Entries below, newest date first. The Backlog.md hook adds task lines here. -->
 
+## 2026-12-22
+
+- **PIP-16 Done:** Panel: first analysis on v2 public fields (plan Epic 6) (Public Panel). Reran the first analysis (ACS industry concentration, 2024, all 935 CBSAs) on the published v2026.2 Zenodo files, verified by md5 and verify_release.py. With all 13 sector shares, the largest sector is now named from the full set: 13 of the top 20 lead with education and health care, 6 with manufacturing, Los Alamos with professional services, each by at least 14 points. Headline kept (college and hospital towns), but the evidence now accounts for base rates: education and health care leads in 87% of all areas, and the 13 in the top 20 are the 13 highest shares nationally (37-47% vs median 24%); manufacturing leads in 10% of areas but 30% of the top 20. Updated query.sql, added largest_sector_counts.sql, updated make_chart.py (13-sector colors, v2026.2 source note), chart and README caveats. BEA GDP fields excluded pending pip-21. Queries tested on DuckDB 1.x and 2.x; the chart script needs pandas and matplotlib, outside the panel env.
+
 ## 2026-12-21
 
 - **PIP-23 Done:** Panel: build and publish v2 (full industry breakdown) (Public Panel). Published v2026.2 as a new Zenodo version (record 25484415, DOI 10.5281/zenodo.25484415) under concept DOI 10.5281/zenodo.23020705, through the pip-20 workflow: candidate built and compared with the v2026.1 download, Dan approved the changelog and diff, the approved rebuild passed check_release.py, and Dan uploaded it. The release adds the nine remaining ACS industry shares (13 total) and publishes Española, NM 2018 as documented NULLs; row counts and every other carried-over value are unchanged. The published files match the approved build byte for byte and pass the public verifier; v2026.1 is untouched. The companion GitHub release v2026.2 and the public docs are live on dberle22/metro_micro_panel. Follow-up already tracked: pip-16 (analysis on v2 fields) and pip-83 (v3 ACS refresh).
