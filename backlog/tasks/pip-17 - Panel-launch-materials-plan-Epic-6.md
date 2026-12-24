@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-15T00:13:19Z'
-updated_date: '2026-12-22T11:50:38Z'
+updated_date: '2026-12-24T11:57:32Z'
 labels:
   - panel
 milestone: m-2
@@ -31,7 +31,7 @@ Outreach channels each need ready-to-post material. Don't promise a remote DuckD
 - [ ] #1 A 100 word dataset description reusable across Data Is Plural, NICAR and the repo is drafted
 - [ ] #2 The downloadable DuckDB quickstart query is a tested copy and paste block
 - [ ] #3 A screenshot or code snippet shows the query returning rows, for social
-- [ ] #4 Channel-specific copy is drafted for Data Is Plural, NICAR-L, Bluesky, Cloud-Native Geospatial Forum and LinkedIn
+- [ ] #4 Channel-specific copy is drafted for Data Is Plural, NICAR-L, X, Cloud-Native Geospatial Forum and LinkedIn
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -47,4 +47,6 @@ Outreach channels each need ready-to-post material. Don't promise a remote DuckD
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-22: Drafts written in public-cbsa-panel/launch/. Quickstart (launch/quickstart.sql) tested in an empty folder holding only economics_industry_wide.parquet fetched from the public Zenodo URL (md5 match): same 10 rows on DuckDB CLI 2.0.1 and Python duckdb 1.0.0 and 1.4.1. The doc copy and the NICAR copy are identical to the tested file. Description is 100 words. Copy states 935 CBSAs from 2022, 928 before. CNG: only an intro post is drafted; the architecture write-up the spec calls for is not written. Flagged, not changed: the public repo examples/quickstart.sql and quickstart.py read from a Source Cooperative URL that is not live, and quickstart.py needs pandas, which the panel env lacks. Waiting on Dan review.
+
+2026-12-24: Dan's decisions: launch on Zenodo only (no Source Cooperative wait); social thread goes to X first, Bluesky later; document the Python quickstart's dependencies (pandas is fine for users). AC 4 changed from Bluesky to X. In scope now: repoint examples/ quickstarts from the Source Cooperative URL to downloaded files and document their dependencies.
 <!-- SECTION:NOTES:END -->

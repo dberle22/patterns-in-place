@@ -139,9 +139,10 @@ I'd especially like to hear where the documentation is unclear or wrong.
 Dan Berle
 ```
 
-## Bluesky (finding-led thread)
+## X (finding-led thread)
 
-Each post is under 300 characters. Attach the chart
+Each post fits X's 280-character limit, counting each link as 23 characters as X does.
+The same thread goes to Bluesky later, once Chart a Day posts are running there. Attach the chart
 (`analysis/2026-12_industry_concentration/industry_concentration_top20_2024.png`) to post 1,
 with alt text below.
 

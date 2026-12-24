@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - '@dan'
 created_date: '2026-12-15T00:13:18Z'
-updated_date: '2026-12-19T15:17:12Z'
+updated_date: '2026-12-24T11:57:32Z'
 labels:
   - panel
 milestone: m-2
@@ -36,4 +36,6 @@ Source Cooperative may become an optional query-oriented mirror if beta-publishe
 2026-12-19: Source Cooperative approved the beta-publisher request by email on 2026-10-15 (Michelle Roby, Radiant Earth). Next step: Dan replies with his Source username (account already exists per BUILD_PLAN Epic 5) and says whether he wants an organization account; they then grant repository creation. The reply had not been sent as of 2026-12-19.
 
 2026-12-19: Dan replied to Source Cooperative with his username, using his personal account (no organization account: Patterns in Place is not a formal organization). The reply said Zenodo is the canonical archive and Source would host a mirror with the same files. Waiting on repository-creation permission.
+
+2026-12-24: Dan decided the launch (pip-18) no longer waits for this task; launch copy points to Zenodo only. If the mirror is built, it is announced in its own post or with a later release.
 <!-- SECTION:NOTES:END -->

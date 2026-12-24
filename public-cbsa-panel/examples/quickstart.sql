@@ -1,10 +1,10 @@
--- Set this once to the canonical directory recorded in the published release manifest.
--- Example: SET VARIABLE panel_base_url = 'https://data.source.coop/<publisher>/pip-metro-micro-panel/v2026.2';
-INSTALL httpfs;
-LOAD httpfs;
+-- Print a small affordability query from a downloaded release directory.
+-- Needs only the DuckDB CLI (https://duckdb.org/docs/installation/).
+-- Run from the folder holding the downloaded release files:
+--   duckdb -c ".read path/to/quickstart.sql"
 
 SELECT geo_name, annualized_median_rent, rent_to_income
-FROM read_parquet(getvariable('panel_base_url') || '/affordability_wide.parquet')
+FROM 'affordability_wide.parquet'
 WHERE year = 2024
 ORDER BY rent_to_income DESC
 LIMIT 10;

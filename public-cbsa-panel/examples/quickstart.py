@@ -1,25 +1,30 @@
-"""Print a small affordability query from a canonical release directory."""
+"""Print a small affordability query from a downloaded release directory.
+
+Needs Python 3 with the duckdb and pandas packages:
+    pip install duckdb pandas
+Usage:
+    python quickstart.py path/to/release-directory
+"""
 
 import sys
+from pathlib import Path
 
 import duckdb
 
 
 if len(sys.argv) != 2:
-    raise SystemExit("Usage: python quickstart.py <canonical-release-directory-url>")
+    raise SystemExit("Usage: python quickstart.py <release-directory>")
 
-# DuckDB's httpfs extension lets the same query read a Source Cooperative HTTP directory.
-panel_base_url = sys.argv[1].rstrip("/")
+parquet_path = Path(sys.argv[1]) / "affordability_wide.parquet"
 connection = duckdb.connect()
-connection.execute("INSTALL httpfs; LOAD httpfs")
 result = connection.execute(
     """
     SELECT geo_name, annualized_median_rent, rent_to_income
-    FROM read_parquet(? || '/affordability_wide.parquet')
+    FROM read_parquet(?)
     WHERE year = 2024
     ORDER BY rent_to_income DESC
     LIMIT 10
     """,
-    [panel_base_url],
+    [str(parquet_path)],
 ).fetchdf()
 print(result.to_string(index=False))
