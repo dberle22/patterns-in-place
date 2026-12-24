@@ -20,8 +20,8 @@ Links used throughout:
 > micropolitan statistical areas, 2012–2024: 935 CBSAs from 2022, 928 before. It has three tables: a county-to-CBSA
 > crosswalk on the 2023 OMB delineation; employment across all 13 ACS industry sectors, with a
 > concentration index and county-derived BEA real GDP; and housing affordability from the ACS and
-> HUD Fair Market Rents. Every column names its source variable, and a coverage report lists every
-> missing value. Version v2026.2 is on Zenodo as Parquet files plus one DuckDB database, under
+> HUD Fair Market Rents. Every column includes its source and a coverage report lists all missing values.
+> Version v2026.2 is on Zenodo as Parquet files plus one DuckDB database, under
 > CC BY 4.0, with a DOI: 10.5281/zenodo.25484415.
 
 ## Quickstart (tested)
