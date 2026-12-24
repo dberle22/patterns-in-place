@@ -18,8 +18,10 @@ Status: for Dan. These are Dan's steps; nothing here has been done yet. The copy
 
 ## Week 1: the analysis
 
-- [ ] Edit and publish the analysis (`analysis/2026-12_industry_concentration/`) with the chart,
-      source note and caveats. Record the URL. (pip-18 AC 1)
+- [ ] Merge the monorepo PR first, so the article's GitHub link to the analysis folder on `main` works.
+- [ ] Edit and publish the article draft (`analysis/2026-12_industry_concentration/article.md`) on
+      Substack, with the chart image uploaded. Record the URL; it replaces each `<ANALYSIS_URL>`.
+      (pip-18 AC 1)
 
 ## Week 2: Data Is Plural and NICAR-L, on different days
 

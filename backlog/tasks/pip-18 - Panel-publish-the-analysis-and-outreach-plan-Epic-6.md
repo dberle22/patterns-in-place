@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - '@dan'
 created_date: '2026-12-15T00:13:19Z'
-updated_date: '2026-12-24T11:57:32Z'
+updated_date: '2026-12-24T22:01:29Z'
 labels:
   - panel
 milestone: m-2
@@ -43,4 +43,6 @@ Dan's editorial and posting steps for the launch, done after the quiet release v
 2026-12-20: Dan won't post until Source Cooperative replies, so pip-18 now depends on pip-15. pip-15 closes either way (mirror built, or outcome recorded).
 
 2026-12-24: Dan decided the launch points to Zenodo only and no longer waits for Source Cooperative; dependency on pip-15 removed. A Source Cooperative mirror, if it comes, gets its own post or ships with a later release (pip-15). Social launch moves from Bluesky to X, where Dan has posted Chart a Day charts; Bluesky comes later, after some Chart a Day posts there (AC 7).
+
+2026-12-24: Dan chose Substack (home of the NY series) for the analysis, as a short article rather than the README. Draft: public-cbsa-panel/analysis/2026-12_industry_concentration/article.md; its GitHub link needs PR #21 merged to main.
 <!-- SECTION:NOTES:END -->
