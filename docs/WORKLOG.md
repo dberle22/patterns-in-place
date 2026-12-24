@@ -26,6 +26,9 @@ When a "come back to" item becomes a task, add its ID to the line rather than de
 
 ## 2026-12-24
 
+- **Session:** Reran the first panel analysis on the published v2026.2 download with all 13 sectors (pip-16) and drafted the launch materials (pip-17). The launch now points to Zenodo only and the thread goes to X first, Bluesky later (pip-15, pip-18). The public repo's quickstarts read downloaded files and list their dependencies (dberle22/metro_micro_panel#3, merged). pip-18 posting is Dan's.
+  - **Come back to:** A deeper look at why manufacturing towns are over-represented among the most concentrated areas (Dan, 2026-12-22); not a task yet.
+  - **Come back to:** The Cloud-Native Geospatial Forum architecture write-up isn't drafted; it's needed before pip-18 AC 4 closes.
 - **PIP-17 Done:** Panel: launch materials (plan Epic 6) (Public Panel). Drafted the v2026.2 launch materials in public-cbsa-panel/launch/: a 100-word dataset description, a copy-and-paste DuckDB quickstart that downloads one Parquet file from Zenodo record 25484415 and returns the 10 least diverse areas (tested in an empty folder on DuckDB 1.0.0, 1.4.1 and 2.0.1), the rows-returned snippet, and copy for Data Is Plural, NICAR-L, an X thread (Bluesky later), a Cloud-Native Geospatial Forum intro and LinkedIn (held for a usage story), plus POSTING_CHECKLIST.md for pip-18. Every claim reproduces from v2026.2; no remote endpoint is offered. Per Dan's decisions the launch points to Zenodo only and the thread goes to X first; the spec, build plan and pip-15/pip-18 were updated. The example quickstarts (SQL, Python with pandas, R) now read downloaded files and list their dependencies, merged to the public repo in PR #3. Open: the CNG architecture write-up itself is not drafted (pip-18 AC 4).
 
 ## 2026-12-22
