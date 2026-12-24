@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-15T00:13:19Z'
-updated_date: '2026-12-24T11:57:32Z'
+updated_date: '2026-12-24T12:11:16Z'
 labels:
   - panel
 milestone: m-2
@@ -49,4 +49,6 @@ Outreach channels each need ready-to-post material. Don't promise a remote DuckD
 2026-12-22: Drafts written in public-cbsa-panel/launch/. Quickstart (launch/quickstart.sql) tested in an empty folder holding only economics_industry_wide.parquet fetched from the public Zenodo URL (md5 match): same 10 rows on DuckDB CLI 2.0.1 and Python duckdb 1.0.0 and 1.4.1. The doc copy and the NICAR copy are identical to the tested file. Description is 100 words. Copy states 935 CBSAs from 2022, 928 before. CNG: only an intro post is drafted; the architecture write-up the spec calls for is not written. Flagged, not changed: the public repo examples/quickstart.sql and quickstart.py read from a Source Cooperative URL that is not live, and quickstart.py needs pandas, which the panel env lacks. Waiting on Dan review.
 
 2026-12-24: Dan's decisions: launch on Zenodo only (no Source Cooperative wait); social thread goes to X first, Bluesky later; document the Python quickstart's dependencies (pandas is fine for users). AC 4 changed from Bluesky to X. In scope now: repoint examples/ quickstarts from the Source Cooperative URL to downloaded files and document their dependencies.
+
+2026-12-24: Examples tested on the v2026.2 download: SQL (DuckDB CLI 2.0.1), Python (duckdb + pandas) and R (DBI + duckdb 2.0.1) return the same top 10. Public repo PR opened: dberle22/metro_micro_panel#3 (examples read a downloaded release, README lists dependencies). Waiting on Dan's review of the PR and the launch copy.
 <!-- SECTION:NOTES:END -->
