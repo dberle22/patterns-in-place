@@ -1,6 +1,6 @@
 # Patterns in Place: Metro & Micro Panel Release Spec
 
-**Status:** Scoped for Phase 0 · **Last updated:** 2026-09-23 · **Owner:** Dan
+**Status:** Scoped for Phase 0 · **Last updated:** 2026-12-24 · **Owner:** Dan
 
 ## Purpose
 
@@ -261,10 +261,10 @@ The core rule: a dataset alone is a link nobody clicks. A dataset attached to a 
 
 | Week | Action | Notes |
 | --- | --- | --- |
-| 0 | Ship quietly | Publish to Source Cooperative, cut the GitHub tag, get the Zenodo DOI. Verify the quickstart from a clean machine with nothing but DuckDB installed. No announcement. |
+| 0 | Ship quietly | Cut the GitHub tag, get the Zenodo DOI. The launch points to Zenodo only (decided 2026-12-24); a Source Cooperative mirror, if it comes, gets its own post or ships with a later release. Verify the quickstart from a clean machine with nothing but DuckDB installed. No announcement. |
 | 1 | Publish the analysis | The industry concentration piece, using `economics_industry_wide`. Dataset is a link inside it, not the headline. |
 | 2 | Submit to Data Is Plural, post to NICAR-L | Both want exactly this format. NICAR replies are the best documentation QA available. |
-| 3 | Bluesky thread, then CNG | Lead with the finding, not the dataset. Cloud-Native Geospatial Forum for the crosswalk architecture writeup, which is its own piece. |
+| 3 | X thread, then CNG | Lead with the finding, not the dataset. X first, where Chart a Day already posts; the same thread goes to Bluesky once Chart a Day posts are running there (decided 2026-12-24). Cloud-Native Geospatial Forum for the crosswalk architecture writeup, which is its own piece. |
 | 4+ | LinkedIn methodology post | Hold until there is a usage story to tell. |
 
 ### Channels
@@ -273,7 +273,7 @@ The core rule: a dataset alone is a link nobody clicks. A dataset attached to a 
 | --- | --- | --- |
 | [Data Is Plural](https://www.data-is-plural.com) | Short submission, one paragraph, the link | Highest ROI single action. The dataset matches the newsletter format exactly, and readership is journalists and researchers who will use it. |
 | NICAR-L (IRE data journalism listserv) | Plain text post, quickstart query inline | Data reporters hunt for clean metro panels constantly. Fast, blunt feedback on documentation. |
-| Bluesky urban econ cluster | Finding first, chart, dataset link last | Urban Institute, Brookings Metro, Furman staff plus the independent writers. A dataset post from an unknown gets ignored. A finding gets reshared. |
+| X (Bluesky later) | Finding first, chart, dataset link last | X is where Chart a Day already posts. The Bluesky urban econ cluster (Urban Institute, Brookings Metro, Furman staff plus the independent writers) gets the same thread once Chart a Day posts are running there. A dataset post from an unknown gets ignored. A finding gets reshared. |
 | Cloud-Native Geospatial Forum | Crosswalk and Parquet architecture writeup | Separate, genuinely publishable piece. Reaches the practitioners most likely to reuse the spine. |
 | Hacker News | Only if the hook is the one liner | "935 CBSAs, one DuckDB query, no signup" is the framing. Skip if it feels forced. |
 | LinkedIn | Methodology post, later | Professional audience, wrong first audience for a dataset drop. |
