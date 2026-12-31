@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-15T00:13:16Z'
-updated_date: '2026-12-31T14:10:37Z'
+updated_date: '2026-12-31T14:23:46Z'
 labels:
   - mdd-program
 milestone: m-0
@@ -56,4 +56,6 @@ Closes the piece out: review rounds, final exports and the handoff to the vault 
 2026-12-31: Saved a second suggested article revision in Obsidian with sourced Kiryas Joel and Albany migration context, a matched-window 50-state domestic migration comparison, and four Substack footers placed under their exhibits. Verified that Dan’s working draft is unchanged.
 
 Updated Suggested Revision 2 after Dan’s editorial feedback. Restored his opening questions and Downstate phrasing, consolidated the state population paragraph, shortened the Kiryas Joel and Albany context, and returned the conclusion to statewide change. Verified that his working draft was unchanged.
+
+2026-12-31: Reviewed Suggested Revision 2 and saved a marked-up working copy in the vault drafts folder. It adds an up-front explanation of why ACS and PEP totals show growth while PEP components show a loss, moves Downstate ahead of Migration, and adds the Downstate vs Rest of State component split. Verified that the existing drafts are unchanged. Structure and discussion points await Dan's review.
 <!-- SECTION:NOTES:END -->
