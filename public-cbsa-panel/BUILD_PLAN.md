@@ -170,7 +170,9 @@ Open work is tracked in Backlog.md, milestone **Panel: v2026.1 launch**: pip-15 
 
 Tracked in Backlog.md, milestone **Panel: v2026.1 launch**: pip-16 (first analysis), pip-17 (launch materials) and pip-18 (Dan publishes the analysis and outreach). Post-launch monitoring is in pip-22.
 
-**Acceptance:** the analysis is live and links to v2026.1; outreach is staggered rather than simultaneous; every public claim is reproducible from the released data.
+The launch points to the Zenodo record only and does not wait for the Source Cooperative mirror (pip-15); the finding-led thread goes to X first and to Bluesky later (decided 2026-12-24). Drafts and the posting checklist are in [`launch/`](launch/).
+
+**Acceptance:** the analysis is live and links to v2026.2; outreach is staggered rather than simultaneous; every public claim is reproducible from the released data.
 
 ## Epic 7 — Operate the release and prepare v2
 

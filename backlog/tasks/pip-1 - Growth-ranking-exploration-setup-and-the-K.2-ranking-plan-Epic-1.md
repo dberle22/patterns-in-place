@@ -1,10 +1,11 @@
 ---
 id: PIP-1
 title: 'Growth ranking: exploration setup and the K.2 ranking (plan Epic 1)'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-15T00:13:14Z'
-updated_date: '2026-12-15T00:24:33Z'
+updated_date: '2026-12-24T22:01:24Z'
 labels:
   - mdd-program
 milestone: m-0
@@ -35,3 +36,11 @@ The growth ranking is the current first task of the New York series. It answers 
 - [ ] #6 Dated QS1 reads are in the notebook and in the plan's Question sets section
 - [ ] #7 Gate: Dan has reviewed the ranking and reads
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Query ACS 2014 and 2024 using 2023 CBSA membership and the Series Intro Downstate seed. Check all NY CBSA totals against county sums and compare state and US rates with Phase 0.
+2. Build views 1a–1e plus the 5a and 5d method checks in marimo. Run notebook validation and verify outputs.
+3. Record dated QS1 findings and bring the ranking to Dan for review.
+<!-- SECTION:PLAN:END -->

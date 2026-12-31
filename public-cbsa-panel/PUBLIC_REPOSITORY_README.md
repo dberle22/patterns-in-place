@@ -33,9 +33,14 @@ Download the versioned Zenodo release assets to one directory, then verify them 
 python3 scripts/verify_release.py --release-dir path/to/v2026.2
 ```
 
-Open the bundled DuckDB file with DuckDB, or query the Parquet files directly. Examples in
-[`examples/`](examples/) show the analysis pattern; replace the input directory with the
-published release directory or an HTTP location supplied by a future distribution mirror.
+Open the bundled DuckDB file with DuckDB, or query the Parquet files directly. The examples in
+[`examples/`](examples/) run the same query on a downloaded release directory:
+
+| Example | Needs | Run |
+| --- | --- | --- |
+| [`quickstart.sql`](examples/quickstart.sql) | DuckDB CLI | `cd path/to/v2026.2 && duckdb -c ".read path/to/quickstart.sql"` |
+| [`quickstart.py`](examples/quickstart.py) | `pip install duckdb pandas` | `python quickstart.py path/to/v2026.2` |
+| [`quickstart.R`](examples/quickstart.R) | `install.packages(c("DBI", "duckdb"))` | `Rscript quickstart.R path/to/v2026.2` |
 
 ## Important caveats
 
