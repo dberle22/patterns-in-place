@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - '@dan'
 created_date: '2026-12-15T00:13:19Z'
-updated_date: '2026-12-24T22:01:29Z'
+updated_date: '2026-12-28T11:42:15Z'
 labels:
   - panel
 milestone: m-2
@@ -29,12 +29,12 @@ Dan's editorial and posting steps for the launch, done after the quiet release v
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 The first analysis is edited and published
-- [ ] #2 The dataset is submitted to Data Is Plural
+- [ ] #2 A TidyTuesday dataset proposal is opened (pip-91), replacing the Data Is Plural submission, which has stopped publishing (decided 2026-12-28)
 - [ ] #3 The plain-text quickstart and release description are posted to NICAR-L
 - [ ] #4 The finding-led X thread is posted, then the crosswalk and Parquet architecture write-up to Cloud-Native Geospatial Forum
 - [ ] #5 A decision is made on whether the Hacker News framing is strong enough to post
 - [ ] #6 A LinkedIn methodology post is published once there is a concrete usage or feedback story
-- [ ] #7 Once Chart a Day posts are running on Bluesky, the finding-led thread is posted there too
+- [ ] #7 The finding-led thread is posted on Bluesky the same day as on X (Bluesky starts now, decided 2026-12-28)
 <!-- AC:END -->
 
 ## Implementation Notes

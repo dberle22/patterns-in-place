@@ -1,7 +1,7 @@
 # Work Log
 
 **Status:** Active
-**Updated:** 2026-12-15
+**Updated:** 2026-12-31
 
 A dated running log of what changed, newest date first: the place to look when picking work back up. Open work is on the Backlog.md board; the summary of finished work by initiative is [WORK_HISTORY.md](WORK_HISTORY.md).
 
@@ -23,6 +23,16 @@ When a "come back to" item becomes a task, add its ID to the line rather than de
 ---
 
 <!-- Entries below, newest date first. The Backlog.md hook adds task lines here. -->
+
+## 2026-12-29
+
+- **PIP-41 Done:** Chart a Day: posting accounts and schedule (Chart a Day). Posting accounts are ready: X and Bluesky, both under Dan Berle, with the same bio, set up by Dan after a guided walkthrough. Posting time set to Mon, Wed and Thu at 8:30 am ET on both platforms, to be adjusted from early engagement data; recorded in AUDIENCE_PLAN.md, PUBLISHING.md and pip-90. Follow-up: the bio doesn't link the Substack, so pip-89's pinned post carries the link.
+
+## 2026-12-28
+
+- **Session:** Settled the audience plan decisions (PIP-86). AUDIENCE_PLAN.md is active, and Chart of the Day runs 3 a week on X and Bluesky. Carried the decisions into PIP-18, PIP-41, PIP-88, PIP-89, PIP-91, PIP-94 and PIP-95, and moved the X post review into PIP-87. Reviewed the 12 live X posts: Dan deleted 8, none count, and the Phase 1 count starts the week of Jan 5. Three charts return refreshed (PIP-87). Walked through the Bluesky setup (PIP-41, waiting on Dan).
+  - **Come back to:** The PIP-87 post queue (12 posts for Jan 5), in its own session.
+- **PIP-86 Done:** Audience plan: settle the open decisions and update the strategy docs (Chart a Day). Recorded Dan's answers to the ten audience-plan decisions (2026-12-28) in AUDIENCE_PLAN.md, which is now active and listed in docs/strategy/README.md. PUBLISHING.md and the ROADMAP Phase 1 exit now say Chart of the Day, 3 a week, on X and Bluesky. Affected m-14 tasks and the panel-launch-channels and followup-sessions memories updated. Decision 3 (keep the live X posts or not) is deferred to a review in pip-88.
 
 ## 2026-12-24
 
