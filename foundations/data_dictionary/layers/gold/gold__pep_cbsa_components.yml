@@ -1,0 +1,16 @@
+table_name: pep_cbsa_components
+schema: gold
+grain: One CBSA observation per PEP vintage, July endpoint year, and component.
+primary_key: [cbsa_code, vintage, year, component]
+sources: [silver.pep_components, silver.xwalk_cbsa_county]
+columns:
+  - { name: cbsa_code, type: VARCHAR, definition: 2023 OMB CBSA code. }
+  - { name: cbsa_name, type: VARCHAR, definition: 2023 OMB CBSA name. }
+  - { name: vintage, type: INTEGER, definition: Census PEP vintage. }
+  - { name: year, type: INTEGER, definition: July 1 endpoint year. }
+  - { name: component, type: VARCHAR, definition: Population stock or change component. }
+  - { name: period_start, type: DATE, definition: Start of the change interval or population stock date. }
+  - { name: period_end, type: DATE, definition: July 1 stock date or exclusive end of a change interval. }
+  - { name: expected_counties, type: BIGINT, definition: Required 2023 member counties. }
+  - { name: matched_counties, type: BIGINT, definition: Member counties with a published value. }
+  - { name: people, type: BIGINT, definition: Sum of members with full coverage. Null for incomplete coverage. }

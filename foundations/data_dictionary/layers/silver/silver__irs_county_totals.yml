@@ -1,0 +1,17 @@
+table_name: irs_county_totals
+schema: silver
+grain: One county per destination filing year, migration direction, and published domestic bucket.
+primary_key: [county_geoid, dest_year, direction, bucket]
+sources: [staging.irs_county_totals]
+columns:
+  - { name: county_geoid, type: VARCHAR, definition: Five-digit county FIPS as published by IRS. }
+  - { name: origin_year, type: INTEGER, definition: Earlier filing year of the matched pair. }
+  - { name: dest_year, type: INTEGER, definition: Later filing year of the matched pair. }
+  - { name: direction, type: VARCHAR, definition: Movement into or out of the county. }
+  - { name: bucket, type: VARCHAR, definition: Published US, same-state, or different-state total. }
+  - { name: n_returns, type: INTEGER, definition: Matched returns. Null when suppressed. }
+  - { name: n_exemptions, type: INTEGER, definition: Exemptions on matched returns. Null when suppressed. }
+  - { name: agi_thousands, type: INTEGER, definition: Adjusted gross income in thousands of dollars. Null when suppressed. }
+  - { name: suppressed, type: BOOLEAN, definition: IRS suppressed all three published measures. }
+  - { name: series_start_dest_year, type: INTEGER, definition: First destination year of the applicable matching series. }
+  - { name: source_file, type: VARCHAR, definition: Published directional county CSV filename. }

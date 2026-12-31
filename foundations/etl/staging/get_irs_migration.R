@@ -22,6 +22,11 @@ data <- get_env_path("DATA")
 raw_dir <- file.path(data, "demographics", "raw", "irs")
 db_path <- get_env_path("DB_PATH")
 
+# The totals use separate files and write only their own staging table. Run
+# that step before opening the legacy county-pair loader's connection.
+source(here::here("foundations", "etl", "staging", "get_irs_county_totals.R"),
+       local = new.env(parent = globalenv()))
+
 ## Connect to the DB ----
 con <- dbConnect(duckdb::duckdb(), dbdir = db_path, read_only = FALSE)
 

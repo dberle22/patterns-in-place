@@ -21,9 +21,12 @@ This file tracks where each staging script gets its data and what is needed to r
 | `get_hud_chas.R` | CSV download | HUD source file |
 | `get_hud_fmr.R` | CSV download | HUD source file |
 | `get_irs_migration.R` | CSV download | IRS SOI source file |
+| `get_irs_county_totals.R` | CSV download | Published IRS SOI domestic county totals in both directions for destination filing years 2012–2024. Optional `IRS_COUNTY_TOTALS_RAW_DIR` caches the source files. |
 | `get_lehd_lodes.R` | CSV.gz download via `lehdr` or direct bulk files | LEHD LODES state-based `wac`, `rac`, and `od` files under the live `LODES8` root; current Census docs describe format `8.4` with data through `2023`; first-pass scope should stage WAC and RAC and defer OD |
 | `get_lehd_qwi.R` | CSV.gz download / release metadata | LEHD QWI state-based public release files plus `version_qwi.txt`; no API key required; first-pass scope should prefer direct file ingestion unless a QWI-capable `lehdr` wrapper is explicitly pinned |
 | `get_opportunity_insights_social_capital.R` | CSV download | Opportunity Insights Social Capital Atlas county and ZIP CSV releases hosted via Humdata; no API key required |
+| `get_pep_components.R` | CSV download | Census PEP county all-data files for V2020 and V2025. Optional `PEP_RAW_DIR` caches the original files by their Census names. |
+| `get_pep_intercensal_population.R` | XLSX download | Census NST-EST2020INT-POP workbook, November 2024. Uses `readxl` and the optional `PEP_RAW_DIR` cache. |
 | `get_tea.R` | CSV download | Texas Education Agency |
 | `../geo/get_tiger_geos.R` | API (`tigris`) | On-demand Census cartographic display geometry; requires an explicit state scope and no key |
 | `../geo/build_places_analysis.R` | API (`tigris`) | National 2024 Census TIGER/Line Place analytical geometry; set `GEOGRAPHY_PLACE_ANALYSIS_STATE_SCOPE=ALL` for the sequential national build, or a bounded state scope for refresh/validation |

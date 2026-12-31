@@ -1,9 +1,30 @@
 # Upstate, Downstate: Folder Structure
 
 **Status:** Active
-**Updated:** 2026-11-02
+**Updated:** 2026-12-28
 
 How this folder is laid out, so every session puts things in the same place. For how to work on the series, start with the [repo context](upstate_downstate_repo_context.md).
+
+## How to run it
+
+From the repo root, sync the locked Python 3.12 environment:
+
+```sh
+uv sync --locked --project metro-deep-dive-program/issues/ny_state
+```
+
+In the IDE kernel picker, select or enter `metro-deep-dive-program/issues/ny_state/.venv/bin/python` from this workspace. The notebook reads `DB_PATH` from the kernel environment or the gitignored root `.Renviron`. Set it to the full path of your local warehouse so the notebook can open it from any working directory.
+
+When VS Code is opened at the monorepo root, include `metro-deep-dive-program/issues/ny_state/.venv` in the workspace setting `python-envs.workspaceSearchPaths`, then run **Refresh All Environment Managers** from the Command Palette to refresh the picker.
+
+To open the growth notebook from the repo root:
+
+```sh
+./scripts/start_ny_notebook.sh \
+  metro-deep-dive-program/issues/ny_state/rankings_and_analyses/growth/GROWTH_EXPLORATION.py
+```
+
+Pass a different NY Series notebook path to open it in the same locked environment. If the browser does not open automatically, use the URL printed in the terminal. Press **Ctrl+C** in that terminal to stop the server.
 
 ## The one rule
 

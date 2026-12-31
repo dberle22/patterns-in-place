@@ -1,7 +1,7 @@
 # Work History
 
 **Status:** Active
-**Updated:** 2026-12-14
+**Updated:** 2026-12-28
 
 What has been finished in this repo since it started in May 2026, by initiative. Each line is one delivered piece of work at about the size of an epic, with the month it landed and where the detail lives. The line-by-line record (about 1,900 ticked items) stays in the plans and archives linked here.
 
@@ -47,6 +47,20 @@ The first published Metro Deep Dive work ([decision](decisions/2026-09_ny-series
 - **2026-11** Statewide POIs for every NY CBSA and the non-CBSA counties, with a batch runner and an append-only publish; OSM context polygons and place-like anchors in their own tables. [NY_STATEWIDE_DATA_BUILD_PLAN.md](../metro-deep-dive-program/issues/ny_state/NY_STATEWIDE_DATA_BUILD_PLAN.md)
 - **2026-11** Series folder restructured to mirror the writing vault; open issues surfaced for new agent sessions.
 - **2026-12** Growth ranking visuals plan written, with its epics now on the board (milestone *NY: Growth Ranking*). [GROWTH_VISUALS_BUILD_PLAN.md](../metro-deep-dive-program/issues/ny_state/rankings_and_analyses/growth/GROWTH_VISUALS_BUILD_PLAN.md)
+- **2026-12** Growth Ranking foundations ingest spec approved, including the PEP vintages, July 2020 seam, and source review gates (PIP-4.1). [PEP_COMPONENTS_SPEC.md](../foundations/etl/PEP_COMPONENTS_SPEC.md)
+- **2026-12** County PEP components and the 2023 CBSA rollup landed, covering all 27 NY CBSAs for V2020 and V2025 with an explicit July 2020 break (PIP-4.2). [Gold PEP contract](../foundations/data_dictionary/layers/gold/gold__pep_cbsa_components.md)
+- **2026-12** Growth Ranking foundations inputs cleared for QS4. IRS county totals landed through destination filing year 2024 and matched Albany's published extract. The piece uses PEP for annual population and the existing ACS 5-year estimates for endpoint population and nativity (PIP-4). [Ingest spec](../foundations/etl/PEP_COMPONENTS_SPEC.md)
+- **2026-12** Completed and reviewed the ACS growth ranking for all 27 NY CBSAs, with county-rollup reconciliation, a national metro benchmark, and the NYC boundary comparison. [Growth ranking findings](../metro-deep-dive-program/issues/ny_state/rankings_and_analyses/growth/GROWTH_VISUALS_BUILD_PLAN.md#qs1-reads--2026-12-24--pip-1-review) (PIP-1)
+
+- **2026-12** Set up a locked uv project and workspace interpreter for NY Series notebooks and verified the growth ranking and peer checks. [NY Series setup](../metro-deep-dive-program/issues/ny_state/README.md#how-to-run-it) (PIP-85)
+
+- **2026-12** Completed the NY metro peer exploration. Eight of 12 metros with all three comparisons trailed every peer median, and four changed sides. [Peer findings](../metro-deep-dive-program/issues/ny_state/rankings_and_analyses/growth/GROWTH_VISUALS_BUILD_PLAN.md) (PIP-2)
+
+- **2026-12** Completed and reviewed the statewide county and CBSA growth maps and regional breakdown. The New York metro’s 10 New York counties accounted for 99.7% of statewide net growth. [QS2 review](../metro-deep-dive-program/issues/ny_state/rankings_and_analyses/growth/GROWTH_VISUALS_BUILD_PLAN.md#qs2-review--2026-12-28) (PIP-3)
+
+- **2026-12** Completed and reviewed the growth components exploration, including the July 2020 PEP revision and the ACS and IRS comparisons. [QS4 review](../metro-deep-dive-program/issues/ny_state/rankings_and_analyses/growth/GROWTH_VISUALS_BUILD_PLAN.md#qs4-review--2026-12-28) (PIP-5)
+
+- **2026-12** Built and reviewed the five Growth Ranking print drafts, including the metro ranking, labeled county map, peer examples, PEP components and New York–US opener. [Selected exhibits](../metro-deep-dive-program/issues/ny_state/rankings_and_analyses/growth/GROWTH_VISUALS_BUILD_PLAN.md#selected-exhibits) (PIP-6)
 
 ## Deep Dive Program
 
@@ -110,6 +124,7 @@ The shared platform: ETL, warehouse, semantic layer, data dictionary, visual lib
 - **2026-09** `benchmarking_py` package for benchmark lookups. [benchmarking_py/](../foundations/benchmarking_py/README.md)
 - **2026-11** ACS B23025 labor mapping fixed at every level (values were one step off), and labor layers rebuilt.
 - **2026-11** IRS migration direction fixed (every flow was stored backwards); Silver and Gold rebuilt, with a direction check added to the Gold build.
+- **2026-12** Census intercensal population workbook landed in staging and Silver, with 684 verified observations across 57 geographies and 12 dates (PIP-98). [Silver contract](../foundations/data_dictionary/layers/silver/silver__pep_intercensal_population.md)
 
 ## Public Panel
 

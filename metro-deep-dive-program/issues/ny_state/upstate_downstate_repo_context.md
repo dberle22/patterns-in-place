@@ -57,7 +57,7 @@ Check this list before planning a piece. Each issue is a Backlog.md task or draf
 - **No em or en dashes** in any doc text or suggested text.
 - **Snapshot a file before restructuring it,** into `_archive/<date>/` with the date in the file name.
 
-Tools: Marimo notebooks (`.venv-marimo`), the Patterns in Place DuckDB warehouse, and the Visual Library. The root [README](../../../README.md) has the warehouse path.
+Tools for the series include marimo notebooks in the [NY Series uv environment](README.md#how-to-run-it), the Patterns in Place DuckDB warehouse, and the Visual Library. The root [README](../../../README.md) has the warehouse path.
 
 ## Data rules
 
