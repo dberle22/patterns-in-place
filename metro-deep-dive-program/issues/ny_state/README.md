@@ -1,7 +1,7 @@
 # Upstate, Downstate: Folder Structure
 
 **Status:** Active
-**Updated:** 2026-12-28
+**Updated:** 2027-01-02
 
 How this folder is laid out, so every session puts things in the same place. For how to work on the series, start with the [repo context](upstate_downstate_repo_context.md).
 
@@ -96,6 +96,7 @@ Use the vault's text as context, not a copy in this repo. A working copy here is
 | Series Intro | `primer/series_intro/Series Intro.md` |
 | Albany Part 1 | `metro_deep_dives/albany/part_1/Albany - What Albany Actually Is.md` |
 | Albany Part 2 | `metro_deep_dives/albany/part_2/Albany Part 2 - More Than a Government Town.md` |
+| Growth ranking | `rankings_and_analyses/growth/Growth Ranking.md` |
 
 ## Adding a piece
 

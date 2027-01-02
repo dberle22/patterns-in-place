@@ -132,7 +132,7 @@ S5.4 measured two ways tells different stories. One large sector is not the same
 
 | ID | Question | Source | Readiness |
 |---|---|---|---|
-| S6.1 | Which areas are growing and which are shrinking? | ACS, decennial | Ready |
+| S6.1 | Which areas are growing and which are shrinking? | ACS, decennial, Census PEP | Answered statewide in [the growth ranking](https://danberle.substack.com/p/which-new-york-metros-are-growing) (2027-01-02). Ready for other cuts |
 | S6.2 | Which areas carry the highest environmental risk? | FEMA risk score, AQI | Ready |
 | S6.3 | What do health outcomes look like by region and CBSA? | health_wide | Ready |
 | S6.4 | What major investments and policies are coming, and where do they land? | Editorial research | N/A, not a data question |
@@ -264,11 +264,11 @@ Rankings emerge from the writing (E8). These are the axes we have named so far, 
 | ID | Question | Readiness |
 |---|---|---|
 | K.1 | Which metros have the strongest job centers? | Ready (raw KPIs) |
-| K.2 | Which are growing fastest and slowest? | Ready. ACS 5 year, 2010 to 2014 vs 2020 to 2024 pooled. First ranking piece (2026-11-02) |
+| K.2 | Which are growing fastest and slowest? | Ready. ACS 5 year, 2010 to 2014 vs 2020 to 2024 pooled. Answered in [the growth ranking](https://danberle.substack.com/p/which-new-york-metros-are-growing) (2027-01-02) |
 | K.3 | Which have the strongest economic indicators? | Ready (raw KPIs) |
 | K.4 | Which have the most human capital? | Ready |
 | K.5 | Which metros are underrated, and what does underrated mean? | Ready (composite built in the analysis) |
-| K.6 | Which cities are growing faster or slower than their national peer group? | Ready (cluster labels cleared for print). Peers use `irs_net_agi`; the [N11](../NATIONAL_FOLLOWUPS.md) effect on them is unchecked |
+| K.6 | Which cities are growing faster or slower than their national peer group? | Ready (cluster labels cleared for print). Peers use `irs_net_agi`; the [N11](../NATIONAL_FOLLOWUPS.md) effect on them is unchecked. Explored for the growth ranking ([reads](rankings_and_analyses/growth/GROWTH_VISUALS_BUILD_PLAN.md#qs3-reads--2026-12-24--pip-2-review)) but left out of the article, so still open |
 | K.7 | Which have a strong economy now, and which have the ingredients for one? | Ready (composite built in the analysis) |
 | K.8 | Which areas need investment most? | Ready (composite built in the analysis) |
 | K.9 | Which are the top downtowns? | Gated: POI filter review, and the Internal Structure notebooks need [fixes](NY_STATEWIDE_DATA_BUILD_PLAN.md#notebook-fixes) |

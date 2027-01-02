@@ -161,6 +161,21 @@ Built for [[Albany - What Albany Actually Is]] with their own e numbering. The g
 
 ---
 
+## Growth Ranking Exhibits
+
+Published in the growth ranking on 2027-01-02. Finals are in [`rankings_and_analyses/growth/output/`](rankings_and_analyses/growth/output/), drawn in [`GROWTH_VISUALS.py`](rankings_and_analyses/growth/GROWTH_VISUALS.py). Their source lines stand alone, so the PNGs can be reused in other pieces.
+
+| Growth file | What it shows | Closest X | Status |
+|---|---|---|---|
+| opener-ny-us-trend-intercensal | NY and US population change since July 2012 | X.3 (line) | Published |
+| population_rank_history | NY's population rank, 1810 to 2020 | X.3 | Published, reused from the Series Intro |
+| e1-growth-ranking | 13 metros and 14 micros ranked against four benchmarks | X.4 | Published. Ranked dot form, not in the bank yet |
+| e2-county-growth-map-labeled | County growth with metro outlines | X.23 | Published |
+| e4-pep-components | Births, deaths and moves by metro and micro | X.28 | Published. Same form with PEP components, no composite score |
+| e3-peer-comparisons | Watertown and Buffalo against three peer medians | X.4 | Draft only, not in the article |
+
+---
+
 ## Exhibit Spec Format
 
 When an exhibit gets promoted, it gets a short spec. Not a schema, just enough that the next person who reaches for it knows what it takes.

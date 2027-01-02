@@ -20,7 +20,8 @@ with app.setup:
     HERE = Path(__file__).resolve().parent
     ISSUES = HERE.parents[2]
     FOUNDATIONS = ISSUES.parents[1] / "foundations"
-    DRAFTS_DIR = HERE / "output" / "drafts"
+    OUTPUT_DIR = HERE / "output"
+    DRAFTS_DIR = OUTPUT_DIR / "drafts"
     EXPORT_WIDTH, EXPORT_DPI = 1456, 200
     sys.path[:0] = [
         str(HERE),
@@ -132,7 +133,8 @@ def _():
 def _(ranking, ranking_benchmarks, ranking_settings):
     with plt.rc_context({"font.family": FONT}):
         ranking_figure = draw_ranking(ranking, ranking_benchmarks, ranking_settings)
-        ranking_draft = save_draft(ranking_figure, ranking_settings["filename"])
+        ranking_draft = save(ranking_figure, ranking_settings["filename"])
+        save(ranking_figure, ranking_settings["filename"], draft=False)
         plt.close(ranking_figure)
     mo.image(src=ranking_draft, alt=ranking_settings["title"], width="100%")
     return (ranking_draft,)
@@ -217,7 +219,7 @@ def _():
 def _(cbsa_overlay, county_map, county_settings):
     with plt.rc_context({"font.family": FONT}):
         county_figure = draw_county_map(county_map, cbsa_overlay, county_settings)
-        county_draft = save_draft(county_figure, county_settings["filename"])
+        county_draft = save(county_figure, county_settings["filename"])
         plt.close(county_figure)
     mo.image(src=county_draft, alt=county_settings["title"], width="100%")
     return (county_draft,)
@@ -243,7 +245,8 @@ def _(county_settings):
 def _(cbsa_overlay, county_labeled_settings, county_map):
     with plt.rc_context({"font.family": FONT}):
         _figure = draw_county_map(county_map, cbsa_overlay, county_labeled_settings)
-        county_labeled_draft = save_draft(_figure, county_labeled_settings["filename"])
+        county_labeled_draft = save(_figure, county_labeled_settings["filename"])
+        save(_figure, county_labeled_settings["filename"], draft=False)
         plt.close(_figure)
     mo.image(src=county_labeled_draft, alt=county_labeled_settings["title"], width="100%")
     return (county_labeled_draft,)
@@ -318,7 +321,7 @@ def _():
 def _(peer_examples, peer_settings):
     with plt.rc_context({"font.family": FONT}):
         _figure = draw_peer_examples(peer_examples, peer_settings)
-        peer_draft = save_draft(_figure, peer_settings["filename"])
+        peer_draft = save(_figure, peer_settings["filename"])
         plt.close(_figure)
     mo.image(src=peer_draft, alt=peer_settings["title"], width="100%")
     return (peer_draft,)
@@ -402,7 +405,8 @@ def _():
 def _(component_rows, component_settings):
     with plt.rc_context({"font.family": FONT}):
         _figure = draw_pep_components(component_rows, component_settings)
-        component_draft = save_draft(_figure, component_settings["filename"])
+        component_draft = save(_figure, component_settings["filename"])
+        save(_figure, component_settings["filename"], draft=False)
         plt.close(_figure)
     mo.image(src=component_draft, alt=component_settings["title"], width="100%")
     return (component_draft,)
@@ -472,7 +476,7 @@ def _(state_trend, trend_settings):
     with plt.rc_context({"font.family": FONT}):
         _rows = state_trend.rename(columns={"year": "plot_year", "vintage": "segment"})
         _figure = draw_state_trend(_rows, trend_settings)
-        trend_draft = save_draft(_figure, trend_settings["filename"])
+        trend_draft = save(_figure, trend_settings["filename"])
         plt.close(_figure)
     mo.image(src=trend_draft, alt=trend_settings["title"], width="100%")
     return (trend_draft,)
@@ -547,7 +551,8 @@ def _(intercensal_trend, trend_settings):
     }
     with plt.rc_context({"font.family": FONT}):
         _figure = draw_state_trend(intercensal_trend, _settings)
-        intercensal_draft = save_draft(_figure, _settings["filename"])
+        intercensal_draft = save(_figure, _settings["filename"])
+        save(_figure, _settings["filename"], draft=False)
         plt.close(_figure)
     mo.image(src=intercensal_draft, alt=_settings["title"], width="100%")
     return (intercensal_draft,)
@@ -827,10 +832,16 @@ def draw_state_trend(rows, settings):
 
 
 @app.function
-def save_draft(fig, filename):
-    DRAFTS_DIR.mkdir(parents=True, exist_ok=True)
-    path = DRAFTS_DIR / filename
+def save(fig, filename, draft=True):
+    # Drafts refresh on every run. Approved exhibits also write a final PNG
+    # and SVG. A fixed salt and no date keep the SVG the same between runs.
+    folder = DRAFTS_DIR if draft else OUTPUT_DIR
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / filename
     fig.savefig(path, dpi=EXPORT_DPI, facecolor=fig.get_facecolor())
+    if not draft:
+        with plt.rc_context({"svg.hashsalt": path.stem}):
+            fig.savefig(path.with_suffix(".svg"), facecolor=fig.get_facecolor(), metadata={"Date": None})
     return path
 
 

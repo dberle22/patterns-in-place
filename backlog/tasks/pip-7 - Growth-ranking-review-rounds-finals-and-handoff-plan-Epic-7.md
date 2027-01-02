@@ -1,11 +1,11 @@
 ---
 id: PIP-7
 title: 'Growth ranking: review rounds, finals and handoff (plan Epic 7)'
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-15T00:13:16Z'
-updated_date: '2026-12-31T14:23:46Z'
+updated_date: '2027-01-02T16:44:09Z'
 labels:
   - mdd-program
 milestone: m-0
@@ -29,11 +29,11 @@ Closes the piece out: review rounds, final exports and the handoff to the vault 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Review rounds are recorded as dated sections, with v2 cells beside v1
-- [ ] #2 Finals (draft=False) exist for approved exhibits only
-- [ ] #3 An article edits checklist for Dan (R27) includes the methods note (5a, 5c, 5d, 5e)
-- [ ] #4 Question bank (K.2, K.6, S6.1) and exhibit bank are updated in the same change
-- [ ] #5 At publish: the vault repo property is filled and final PNGs are copied to the vault images folder
+- [x] #1 Review rounds are recorded as dated sections, with v2 cells beside v1
+- [x] #2 Finals (draft=False) exist for approved exhibits only
+- [x] #3 An article edits checklist for Dan (R27) includes the methods note (5a, 5c, 5d, 5e)
+- [x] #4 Question bank (K.2, K.6, S6.1) and exhibit bank are updated in the same change
+- [x] #5 At publish: the vault repo property is filled and final PNGs are copied to the vault images folder
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -58,4 +58,12 @@ Closes the piece out: review rounds, final exports and the handoff to the vault 
 Updated Suggested Revision 2 after Dan’s editorial feedback. Restored his opening questions and Downstate phrasing, consolidated the state population paragraph, shortened the Kiryas Joel and Albany context, and returned the conclusion to statewide change. Verified that his working draft was unchanged.
 
 2026-12-31: Reviewed Suggested Revision 2 and saved a marked-up working copy in the vault drafts folder. It adds an up-front explanation of why ACS and PEP totals show growth while PEP components show a loss, moves Downstate ahead of Migration, and adds the Downstate vs Rest of State component split. Verified that the existing drafts are unchanged. Structure and discussion points await Dan's review.
+
+2027-01-02: Dan published the article and asked for the closeout. The five published charts match the repo PNGs by checksum. Exported the four growth exhibits as final PNG and SVG, and left the unused peer comparison (e3) as a draft. Recorded the review, regional component split and article checklist in the plan, updated both banks and the entry docs, filled the vault properties, and copied five PNGs to the vault images folder.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Published 'Which New York Metros Are Growing?' on Substack on 2027-01-02 (https://danberle.substack.com/p/which-new-york-metros-are-growing). The four growth exhibits are final in output/ as PNG and SVG; the fifth chart is reused from the Series Intro. Finals match the published images byte for byte, and GROWTH_VISUALS.py passes marimo check --strict and a full headless run with every draft unchanged. The build plan records the review, the article checklist and the Downstate vs Rest of State component split. Question Bank, Exhibit Bank, repo context and STATUS.md are updated, and the vault has the article properties and final PNGs. The peer comparison (e3, K.6) was left out of the article and stays open for a later piece. Caveat for reuse: most of the July 2020 revision was Downstate, so the 99.7% share depends on the adjusted totals.
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -24,6 +24,11 @@ When a "come back to" item becomes a task, add its ID to the line rather than de
 
 <!-- Entries below, newest date first. The Backlog.md hook adds task lines here. -->
 
+## 2027-01-02
+
+- **Session:** Closed out the growth ranking after publication (PIP-7). In the vault, `Growth Ranking.md` now holds the published text, the outline moved to `drafts/`, and the Series Overview lists Albany Part 2 (PIP-8) as next.
+- **PIP-7 Done:** Growth ranking: review rounds, finals and handoff (plan Epic 7) (NY Series). Published 'Which New York Metros Are Growing?' on Substack on 2027-01-02 (https://danberle.substack.com/p/which-new-york-metros-are-growing). The four growth exhibits are final in output/ as PNG and SVG; the fifth chart is reused from the Series Intro. Finals match the published images byte for byte, and GROWTH_VISUALS.py passes marimo check --strict and a full headless run with every draft unchanged. The build plan records the review, the article checklist and the Downstate vs Rest of State component split. Question Bank, Exhibit Bank, repo context and STATUS.md are updated, and the vault has the article properties and final PNGs. The peer comparison (e3, K.6) was left out of the article and stays open for a later piece. Caveat for reuse: most of the July 2020 revision was Downstate, so the 99.7% share depends on the adjusted totals.
+
 ## 2026-12-31
 
 - **Session:** Saved a second suggested Growth Ranking revision in Obsidian with sourced local context, a 50-state migration comparison, and Substack chart footers (PIP-7).

@@ -1,11 +1,13 @@
 # Growth Ranking: Visuals Build Plan
 
-**Status:** Active (Phase 1 approved; Epic 1 next)
-**Updated:** 2026-12-28
+**Status:** Done
+**Updated:** 2027-01-02
 
-Outline: vault `rankings_and_analyses/growth/Growth Ranking.md` (status idea, questions K.2, K.6, S6.1). Rules: [VISUALS_BUILD_RULES.md](../../../VISUALS_BUILD_RULES.md). Notebooks: `GROWTH_EXPLORATION.py` and `GROWTH_VISUALS.py`, not started.
+Article: vault `rankings_and_analyses/growth/Growth Ranking.md` (questions K.2, K.6, S6.1), with its outline in `drafts/Growth Ranking - Outline.md`. Rules: [VISUALS_BUILD_RULES.md](../../../VISUALS_BUILD_RULES.md). Notebooks: `GROWTH_EXPLORATION.py` and `GROWTH_VISUALS.py`. Published: [Which New York Metros Are Growing?](https://danberle.substack.com/p/which-new-york-metros-are-growing) (2027-01-02).
 
 ## Handoff: where things stand
+
+**Published 2027-01-02.** The four growth exhibits in the article are final in [output/](output/) (PNG and SVG). The peer comparison (e3, K.6) was approved as a draft and left out of the article, so it stays in [output/drafts/](output/drafts/) for a later piece. See [the article review](#review-2026-12-31-to-2027-01-02) for what changed. The rest of this section is the original Phase 1 handoff.
 
 The outline has a title question, data notes and no findings yet. This plan turns it into five question sets with candidate views and the queries behind them. The Phase 0 probe (below) confirms the growth numbers are ready for all 27 NY CBSAs, and finds three things the outline doesn't know: no NY metro grew faster than the national median metro, the Intelligence peer marts cover only 14 of the 27 NY CBSAs (Elmira is missing), and every peer frame includes a growth or migration input. Dan answered the open decisions on 2026-12-02 (see Locked decisions). The work is now split into the epics under Tasks. Epic 1 (the K.2 ranking) and Epic 4 (the foundations ingest) can start in parallel. **Waiting on Dan:** open decision 8 (the ACS 2021 to 2025 release).
 
@@ -262,6 +264,52 @@ The second draft uses the Census workbook's published New York and U.S. totals f
 | United States | 314,339,099 | 341,784,857 | +8.89% | +8.73% | −0.16 pp |
 
 Both locked notebooks passed `marimo check --strict` and full headless runs. The new PNG was inspected, and the approved draft PNGs matched their prior checksums. Dan approved the intercensal draft on 2026-12-28 for the PIP-7 final exports.
+
+## Review, 2026-12-31 to 2027-01-02
+
+Dan wrote the article in the vault, with three rounds of review on the text. He approved the charts as drafted, with no v3 cells. The labeled county map and the intercensal opener are the v2 versions, and each sits beside its v1 cell.
+
+**Agreed changes**
+
+- Added a section near the top explaining why the population totals show growth while births, deaths and moves add up to a loss. PEP totals were adjusted to the 2020 Census, and the 2010s components were not.
+- Moved Downstate ahead of migration, which keeps the two ACS sections together. This replaces the outline's order.
+- Added the Downstate and Rest of State component split below, which answers what kept the rest of the state flat.
+- Left out the peer comparison (e3). K.6 is still open for a later piece.
+- Kept the chart source lines general so the charts can be reused. Dan chose to publish without Substack captions.
+
+**Regional components, July 2012 to July 2025** (`growth_components.sql`)
+
+| | Downstate | Rest of State | NY State |
+|---|---:|---:|---:|
+| Net domestic migration | −2,085,676 | −334,200 | −2,419,876 |
+| Net international migration | +1,109,138 | +178,586 | +1,287,724 |
+| Births minus deaths | +786,402 | −1,377 | +785,025 |
+| Residual | −9,296 | −998 | −10,294 |
+| Component balance | −199,432 | −157,989 | −357,421 |
+| July 2020 revision (separate) | +631,241 | +154,245 | +785,486 |
+
+Most of the July 2020 revision was Downstate. Without it, both regions show a loss, so the finding that nearly all net growth was Downstate depends on the adjusted totals. Keep this in mind when citing the 99.7% share.
+
+Of the 52 Rest of State counties, 15 grew (+113,682 people) and 37 shrank (−112,829), for a net +853.
+
+**Published exhibits, in order**
+
+| Order | File | Final |
+|---|---|---|
+| 1 | `opener-ny-us-trend-intercensal` | [PNG](output/opener-ny-us-trend-intercensal.png) |
+| 2 | `population_rank_history` | Reused from the [Series Intro](../../primer/series_intro/output/drafts/population_rank_history.png) |
+| 3 | `e1-growth-ranking` | [PNG](output/e1-growth-ranking.png) |
+| 4 | `e2-county-growth-map-labeled` | [PNG](output/e2-county-growth-map-labeled.png) |
+| 5 | `e4-pep-components` | [PNG](output/e4-pep-components.png) |
+
+**Article edits checklist (R27)**
+
+Text and typo edits went to Dan in review, and the published text was read against the numbers on 2027-01-02. Methods notes:
+
+- [x] 5a. Series Intro window (+2.34%) against this window (+1.32%): left out of the article. Dan dropped the caption that carried it.
+- [x] 5c. 2020 Census break: explained in the article for PEP. The same break in the ACS windows is recorded here only.
+- [x] 5d. Full New York metro (+3.46%) against its New York counties (+2.04%): in the ranking chart's source line.
+- [x] 5e. Why ACS and PEP both appear: explained near the top of the article.
 
 ## Locked decisions
 
