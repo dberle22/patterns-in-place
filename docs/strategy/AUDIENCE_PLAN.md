@@ -106,49 +106,9 @@ Two lists, one per platform. They are for **reading and replying**, the 15 minut
 
 ### X: the reply list
 
-Make it a **private** list on X (Lists → New list → Private) named *Reply targets*. Private lists don't notify anyone, so you can build it now. Then add the list as a pinned tab so the daily replies take one tap. Following these accounts is separate: follow them from week 1, once your profile has posts.
+The list of about 30 accounts is kept privately in Dan's vault (`patterns_in_place/X Reply List.md`), not in this public repo. It covers urban economics and housing policy, housing market data, data journalism, and New York State research groups, and it marks the ones to reply to first.
 
-I picked these from memory on 2026-12-29 and couldn't check them, because X blocks automated reads. **Confirm each handle as you add it, and skip anyone who hasn't posted in the past month.** Several economists have moved most of their posting to Bluesky; that's where the second list picks them up. **Reply first** marks the 10 where a reply with a chart fits best.
-
-| Account | Handle | Why | Priority |
-|---|---|---|---|
-| **Urban economics and housing policy** | | | |
-| Jenny Schuetz (Brookings, housing) | @jenny_schuetz | Housing supply and affordability; the core of the primary audience | Reply first |
-| Salim Furth (Mercatus, housing and land use) | @SalimFurth | Zoning and supply, posts data often | Reply first |
-| M. Nolan Gray (California YIMBY, *Arbitrary Lines*) | @mnolangray | Land use; large urbanist following | |
-| Alex Armlovich (Niskanen, housing) | @aarmlovi | Housing policy, a lot of New York | Reply first |
-| Kevin Erdmann (housing shortage) | @KevinErdmann | Metro-level housing data, replies to charts | Reply first |
-| Jed Kolko (economist, metro and housing data) | @JedKolko | Metro migration and housing charts; the closest fit to your work | Reply first |
-| Adam Ozimek (EIG) | @ModeledBehavior | Place-based economics, remote work and migration | |
-| Lyman Stone (demographer) | @lymanstoneky | Population and migration | |
-| Richard Florida (urbanist) | @Richard_Florida | Metro rankings, a large audience | |
-| Aaron Renn (Urbanophile) | @aaronrenn | Rust Belt and Midwest metros; close to upstate NY | |
-| Jerusalem Demsas (*The Atlantic*, housing) | @JerusalemDemsas | Housing journalism, a large audience | |
-| Henry Grabar (*Slate*, cities) | @HenryGrabar | Cities and transport | |
-| Market Urbanism | @MarketUrbanism | Urbanist community account | |
-| **Housing market data** | | | |
-| Bill McBride (Calculated Risk) | @calculatedrisk | Daily housing data, read by economists | |
-| Jay Parsons (rental market) | @jayparsons | Rents by metro, replies to charts | Reply first |
-| Lance Lambert (ResiClub) | @NewsLambert | Metro housing market maps, every day | Reply first |
-| **Data, demography and charts** | | | |
-| Kyle Walker (tidycensus) | @kyle_e_walker | Census and metro data in R; overlaps with the panel | Reply first |
-| John Burn-Murdoch (*FT*) | @jburnmurdoch | Data journalism, large chart audience | |
-| Andrew Van Dam (*Washington Post*, Department of Data) | @andrewvandam | Takes reader data questions | |
-| Emily Badger (*NYT* Upshot, cities) | @emilymbadger | Cities and housing at the Upshot | |
-| **New York State** | | | |
-| Empire Center | @EmpireCenter | NY population loss and fiscal policy; Growth's natural audience | Reply first |
-| Ken Girardin (Empire Center) | @KenGirardin | NY data, out-migration | Reply first |
-| Rockefeller Institute of Government | @RockefellerInst | SUNY's policy institute, upstate research | |
-| Citizens Budget Commission | @cbcny | NY State and City budgets | |
-| Center for an Urban Future | @nycfuture | NYC economy | |
-| NYU Furman Center | @FurmanCenterNYU | NYC housing data | |
-| Open New York | @OpenNYForAll | NY housing advocacy | |
-| New York Fed | @NewYorkFed | Regional economy research | |
-| **Institutions (read, rarely reply)** | | | |
-| Economic Innovation Group | @InnovateEconomy | Distressed communities, place-based policy | |
-| Brookings Metro | @BrookingsMetro | Metro research | |
-
-That's 30 accounts. Add the people you find yourself as you go; drop anyone you never reply to after a month.
+On X, keep it as a **private** list (Lists → New list → Private) so nobody is notified, and pin it as a tab so the daily replies take one tap. Confirm each handle as you add it, and skip anyone who hasn't posted in the past month.
 
 ### Bluesky: follows, feeds and a list
 
@@ -160,7 +120,7 @@ That's 30 accounts. Add the people you find yourself as you go; drop anyone you 
 | **Urban politics starter packs** | [blueskystarterpack.com/urban-politics](https://blueskystarterpack.com/urban-politics) | Same. Pick the urbanism or housing pack, not the general politics ones |
 | **Economists' guide to Bluesky** | [Aaron Sojourner's guide](https://aaronsojourner.org/for-bluesky-curious-econ-lovers/) | Links several econ packs and feeds. Use it to choose packs |
 | **RePEc housing and real estate economists** | [ideas.repec.org/i/eblueskyhre.html](https://ideas.repec.org/i/eblueskyhre.html) | A web page listing accounts, not a pack. Follow one by one, keeping those close to your topics |
-| **The X reply list, again** | the table above | Search each name on Bluesky; many have moved there. Follow the ones who post |
+| **The X reply list, again** | the list in the vault | Search each name on Bluesky; many have moved there. Follow the ones who post |
 | **Feeds to pin** (any time; pinning notifies nobody) | Feeds tab → search | Try "rstats", "dataviz", "urbanism", "econ". Pin those that stay on topic |
 
 **Reply list on Bluesky:** once you follow a few hundred accounts, the Following feed gets busy. Make a list (Lists → New list) of your 15–20 best reply targets and pin it as a feed. Bluesky lists are public, so give it a neutral name such as *Urban econ & housing*.

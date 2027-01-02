@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - '@dan'
 created_date: '2026-12-28T10:46:57Z'
-updated_date: '2026-12-29T14:38:50Z'
+updated_date: '2027-01-02T16:52:29Z'
 labels:
   - publisher
 milestone: m-14
@@ -43,4 +43,6 @@ Readers who click through from a chart land on a profile or on Substack, and bot
 Correction: make the X list private, so nobody is notified when added.
 
 2026-12-29: AUDIENCE_PLAN.md section 6 now holds both lists: a 30-account private X reply list (handles from memory, for Dan to confirm as he adds them; X blocks automated checks) and the Bluesky starter packs, RePEc page, feeds and a public reply list. AC 3 is checked when Dan has built the X list on X.
+
+2027-01-02: Moved the X reply list out of AUDIENCE_PLAN.md and into Dan's vault (patterns_in_place/X Reply List.md), because this repo is public. Section 6 now describes the list without naming accounts. The Bluesky section is unchanged.
 <!-- SECTION:NOTES:END -->
