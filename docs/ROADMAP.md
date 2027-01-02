@@ -33,7 +33,7 @@ Finish the Growth ranking piece, restart Chart a Day from the New York pieces, a
 | Chart a Day | Chart a Day: restart (posting starts before the runner is built) |
 | Public Panel | Panel: v2026.1 launch, release half: the GitHub release and metadata check (pip-14) and the Source Cooperative mirror (pip-15) |
 
-**Exit:** Growth is published, 10 or more Chart a Day posts are live, and the posting cadence has held for 4 weeks in a row.
+**Exit:** Growth is published, 10 or more Chart of the Day (formerly Chart a Day) posts are live, and the cadence of 3 posts a week on X and Bluesky has held for 4 weeks in a row ([audience plan](strategy/AUDIENCE_PLAN.md), decided 2026-12-28).
 
 ### Phase 2: Stabilize and widen
 

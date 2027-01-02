@@ -21,12 +21,12 @@ The platform is analytically ready. The gap has always been output, not ideas or
 
 | Stream | What it is | Cadence | Where |
 |---|---|---|---|
-| **Chart a day** | One chart, one finding, a short post. The heartbeat that shows the project is active. | Daily when running | X, Bluesky |
+| **Chart of the Day** (formerly Chart a Day) | One chart, one finding, a short post. The heartbeat that shows the project is active. | 3 a week, Mon/Wed/Thu at 8:30 am ET ([audience plan](AUDIENCE_PLAN.md), 2026-12-28) | X and Bluesky at once, each also a Substack Note; a monthly chart roundup on Substack |
 | **Metro Deep Dive** | The flagship. Currently a multi-part [series on New York State](../decisions/2026-09_ny-series-first.md): state primer, regional and metro deep dives, rankings. Each piece stands alone and adds up to the whole. | Piece by piece | Substack |
 | **Public releases** | Citable data releases such as the [public CBSA panel](../../public-cbsa-panel/README.md). | Per release | Public repo, Zenodo, Substack announcement |
 | **Technical posts** | How the platform was built. Written only after a milestone ships. | When a gate clears | Substack, LinkedIn, Hacker News for launches |
 
-The streams feed each other: each Deep Dive piece produces 2–3 charts for chart a day in the same week, and a national finding introduced in a Deep Dive can become a standalone Data Take.
+The streams feed each other: each Deep Dive piece produces 2–3 charts for Chart of the Day in the same week, and a national finding introduced in a Deep Dive can become a standalone Data Take.
 
 **Technical posts are gated**, so we only write about things that have proven themselves in public:
 
