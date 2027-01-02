@@ -30,6 +30,7 @@ These docs sit above the layer contracts and answer the higher-level questions t
 - [source__hud.md](./source__hud.md)
 - [source__epa.md](./source__epa.md)
 - [source__irs.md](./source__irs.md)
+- [source__pep.md](./source__pep.md)
 - [source__opportunity_atlas.md](./source__opportunity_atlas.md)
 - [source__usda_ers_typology.md](./source__usda_ers_typology.md)
 - [source__lehd_lodes.md](./source__lehd_lodes.md)

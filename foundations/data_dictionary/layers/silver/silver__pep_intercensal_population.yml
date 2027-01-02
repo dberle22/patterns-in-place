@@ -1,0 +1,15 @@
+table_name: pep_intercensal_population
+schema: silver
+grain: One published geography per observation date.
+primary_key: [geography, observation_date]
+sources: [staging.pep_intercensal_population]
+columns:
+  - { name: geo_level, type: VARCHAR, definition: Nation or Census region or state (including DC) or territory. }
+  - { name: geography, type: VARCHAR, definition: Published geography name with the workbook indentation removed. }
+  - { name: observation_date, type: DATE, definition: Exact April or July reference date. }
+  - { name: observation_type, type: VARCHAR, definition: estimates_base or intercensal_estimate or census_count. }
+  - { name: population, type: INTEGER, definition: Published resident population. }
+  - { name: source_file, type: VARCHAR, definition: Published workbook filename. }
+  - { name: source_url, type: VARCHAR, definition: Census workbook download URL. }
+  - { name: source_sheet, type: VARCHAR, definition: Published workbook sheet name. }
+  - { name: source_row, type: INTEGER, definition: Published worksheet row number. }

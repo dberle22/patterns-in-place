@@ -1,7 +1,7 @@
 # Work Log
 
 **Status:** Active
-**Updated:** 2026-12-15
+**Updated:** 2026-12-31
 
 A dated running log of what changed, newest date first: the place to look when picking work back up. Open work is on the Backlog.md board; the summary of finished work by initiative is [WORK_HISTORY.md](WORK_HISTORY.md).
 
@@ -24,12 +24,77 @@ When a "come back to" item becomes a task, add its ID to the line rather than de
 
 <!-- Entries below, newest date first. The Backlog.md hook adds task lines here. -->
 
+## 2027-01-02
+
+- **Session:** Closed out the growth ranking after publication (PIP-7). In the vault, `Growth Ranking.md` now holds the published text, the outline moved to `drafts/`, and the Series Overview lists Albany Part 2 (PIP-8) as next.
+- **PIP-7 Done:** Growth ranking: review rounds, finals and handoff (plan Epic 7) (NY Series). Published 'Which New York Metros Are Growing?' on Substack on 2027-01-02 (https://danberle.substack.com/p/which-new-york-metros-are-growing). The four growth exhibits are final in output/ as PNG and SVG; the fifth chart is reused from the Series Intro. Finals match the published images byte for byte, and GROWTH_VISUALS.py passes marimo check --strict and a full headless run with every draft unchanged. The build plan records the review, the article checklist and the Downstate vs Rest of State component split. Question Bank, Exhibit Bank, repo context and STATUS.md are updated, and the vault has the article properties and final PNGs. The peer comparison (e3, K.6) was left out of the article and stays open for a later piece. Caveat for reuse: most of the July 2020 revision was Downstate, so the 99.7% share depends on the adjusted totals.
+
+## 2026-12-31
+
+- **Session:** Saved a second suggested Growth Ranking revision in Obsidian with sourced local context, a 50-state migration comparison, and Substack chart footers (PIP-7).
+- **Session:** Revised that copy after Dan’s feedback, restoring his opening and statewide conclusion and trimming the local examples (PIP-7).
+
+## 2026-12-30
+
+- **Session:** Reviewed Dan’s first Growth Ranking draft and saved a separate suggested revision in Obsidian with local examples, historical context, and methods notes (PIP-7).
+
+## 2026-12-29
+
+- **Session:** Expanded Dan’s Growth Ranking outline in Obsidian with verified findings, exhibit placements, a Series Intro history callback, and methods notes (PIP-7).
+
+## 2026-12-28
+
+- **Session:** Recorded Dan's approval of the intercensal Growth Ranking opener and closed PIP-98. The approved opener goes into the PIP-7 final exports.
+
+- **Session:** Prepared the Growth Ranking article outline from the vault outline, verified the figures and draft exhibits, and brought the reading order and methods notes to Dan for review (PIP-7). The revised opener awaits approval (PIP-98).
+
+- **Session:** Landed and verified the Census intercensal workbook in staging and Silver, then rendered and inspected a second Growth Ranking opener for Dan's review. Both locked Growth Ranking notebooks passed strict checks and headless runs (PIP-98).
+
+- **Session:** Created and scoped the Census intercensal totals ingest and revised Growth Ranking opener ahead of the final handoff (PIP-98, PIP-7).
+- **Session:** Recorded Dan’s approval of the remaining Growth Ranking drafts and noted Census’s intercensal guidance for final review (PIP-6, PIP-7).
+- **Session:** Recorded approval of the labeled county map and built and verified the peer comparison, PEP component chart and New York–US opener for Dan’s review (PIP-6).
+- **Session:** Added four metro name tags to a second version of the county growth map for Dan’s review (PIP-6).
+- **Session:** Recorded approval of the e1 growth ranking and rendered the e2 county growth map with metro and micro outlines for Dan’s review (PIP-6).
+- **Session:** Recorded the print exhibit choices and ACS window, shared the ranking inputs between notebooks, and rendered the e1 print draft for review (PIP-6).
+- **Session:** Opened PIP-6 and prepared the exhibit shortlist, peer recommendation and ACS window decision for Dan’s review.
+  - **Come back to:** Do sudden changes in local immigration, national political messaging and exposure to different immigration policies help explain polarization? Over July 2012–July 2022, median net international migration was 2.27% of starting population in states Biden won in 2020 and 1.56% in states Trump won. Florida ranked first and Texas seventh. Use local changes and survey attitudes to test the question. [PEP comparison](../metro-deep-dive-program/issues/ny_state/rankings_and_analyses/growth/GROWTH_VISUALS_BUILD_PLAN.md#qs4-review--2026-12-28) · [FEC 2020 results](https://www.fec.gov/resources/cms-content/documents/federalelections2020.pdf#page=12) · [Hopkins on local change and national rhetoric](https://www.cambridge.org/core/journals/american-political-science-review/article/abs/politicized-places-explaining-where-and-when-immigrants-provoke-local-opposition/2E1DEBDEA57191252E61B41084AFA348)
+- **Session:** Recorded Dan’s approval of the growth components exploration and checked New York’s international and domestic migration against the other 49 states (PIP-5).
+- **Session:** Built and verified the growth components, nativity, annual population and IRS comparison views. Recorded the July 2020 PEP revision separately, added the ACS and PEP comparison, and brought the QS4 reads to Dan’s review gate (PIP-5).
+- **Session:** Recorded Dan’s approval of the growth maps and confirmed that the Downstate seed matches the New York metro’s 10 New York counties (PIP-3).
+- **Session:** Built and verified the county and CBSA growth maps and the Downstate and Rest of State table. Recorded the QS2 reads and brought both map candidates to Dan for review (PIP-3).
+- **Session:** Closed the reviewed peer exploration (PIP-2), carried the print definition into exhibit selection (PIP-6), and saved the browser notebook launcher (PIP-97).
+- **Session:** Added the nested NY Series uv environment to the local VS Code discovery paths and documented the refresh command (PIP-85).
+- **Session:** Moved NY Series notebooks to a locked uv project, synced the workspace kernel, and verified the growth ranking and peer comparisons with it (PIP-85).
+- **Session:** Fixed the growth notebook’s invalid marimo width setting and reran the ranking and peer checks (PIP-2).
+- **PIP-85 Done:** NY Series: migrate notebook environment to uv (NY Series). Added the NY Series uv project and lockfile and created its Python 3.12 workspace kernel. A locked sync, marimo check, and the headless growth notebook passed, including 27 ranking rows and 39 peer comparisons. Documented interpreter selection and warehouse configuration. Albany end-to-end verification requires its local POI output, which is absent on this checkout.
+- **PIP-2 Done:** Growth ranking: peers, K.6 (plan Epic 2) (NY Series). Built and verified all five QS3 views and 39 comparison rows. Eight of 12 metros with all three comparisons trailed every median, and four flipped signs. Dan approved the notebook and requested closure on 2026-12-28. The print definition is carried into exhibit selection under PIP-6.
+- **PIP-97 Done:** NY Series: save the marimo browser launcher (NY Series). Saved the locked NY Series marimo browser command as scripts/start_ny_notebook.sh and documented notebook selection and Ctrl+C shutdown. Verified the launcher served the growth notebook on loopback and stopped on SIGINT.
+- **PIP-3 Done:** Growth ranking: geography, QS2 (plan Epic 3) (NY Series). Built and verified the county and CBSA population growth maps and the Downstate, NYC and Rest of State table. Both maps have complete geometry coverage, and county totals match all eight regional benchmark values. The New York metro’s 10 New York counties accounted for 99.7% of statewide net growth. The Rest of State added 853 people, with gains visible in the Mid-Hudson Valley and Albany area. Dan approved QS2 on 2026-12-28. Exhibit selection is tracked in PIP-6.
+- **PIP-5 Done:** Growth ranking: components of change, QS4 (plan Epic 5) (NY Series). Built and verified the QS4 components, nativity, annual population and IRS views, plus the ACS–PEP comparison and ACS about-flat flag. All 465 full-year component balances reconciled, and the decade components plus the July 2020 revision match the endpoint stock changes. Dan approved the exploration on 2026-12-28 and highlighted the PEP components chart. New York ranked fourth in net international migration and had the largest net domestic loss among the 50 states. Exhibit selection is tracked in PIP-6.
+- **PIP-6 Done:** Growth ranking: exhibit selection and print build (plan Epic 6) (NY Series). Built, verified and reviewed all five Growth Ranking print drafts. The selected exhibits are the ACS ranking, labeled county map, Buffalo and Watertown peer panels, PEP components through July 2025, and New York–U.S. PEP opener. Both notebooks passed strict marimo checks and full headless runs, and all exported PNGs were inspected. Dan approved the drafts. Final exports and handoff are tracked in PIP-7.
+- **PIP-98 Done:** Ingest 2010–2020 intercensal population totals and update the Growth Ranking opener (Foundations). Loaded and verified all 684 official intercensal population values in Foundations staging and Silver across 57 geographies and 12 dates. Both locked Growth Ranking notebooks passed strict marimo checks and headless runs. Dan approved the intercensal opener for PIP-7. The July 2025 growth rates are +1.23% for New York and +8.73% for the U.S.
+
+## 2026-12-27
+
+- **Session:** Completed PEP Silver and the 2023 CBSA rollup, landed IRS county totals through the 2023–2024 filing pair, and cleared the exact Albany reconciliation. Verified 2014 and 2024 ACS 5-year population and nativity against county sums. Dan chose PEP for annual population, existing ACS 5-year for the ranking and endpoint nativity, and the descriptive about-flat rule (PIP-4.2, PIP-4.3, PIP-4.4, PIP-4).
+  - **Come back to:** ACS 1-year nativity if a later piece needs an annual series.
+- **PIP-4.4 Done:** Growth ranking: verify PEP and existing ACS coverage (plan Epic 4d) (NY Series). Reviewed available PEP and ACS coverage with Dan. The current piece uses PEP annual population and components and existing ACS 5-year endpoint population and nativity. Deferred annual ACS nativity and the B01003 MOE pull. The plan and PIP-5 use the descriptive about-flat rule for changes under 1%.
+- **PIP-4.2 Done:** Growth ranking: PEP components of change into foundations (plan Epic 4b) (NY Series). Landed Census PEP V2020/V2025 in county Silver and on 2023 CBSA boundaries in Gold. All 480,933 Silver keys and 143,055 Gold keys are unique. County accounting, July 2020 vintage separation, independent CBSA sums and New York coverage passed. All 27 NY CBSAs have complete annual stock and component coverage. Dan cleared staging on 2026-12-27.
+- **PIP-4.3 Done:** Growth ranking: IRS county totals into foundations, staging half of N11 (plan Epic 4c) (NY Series). Landed and verified national IRS county in/out totals for destination years 2012–2024, including the two latest releases and the new matching-series indicator. All 372 New York keys matched the Albany 2018–2022 extract exactly. QS4 reads the reviewed warehouse table. PIP-9 owns the N11 net-metric rebuild and frame rerun.
+- **PIP-4 Done:** Growth ranking: foundations ingest of PEP and IRS county totals (plan Epic 4) (NY Series). Completed all four subtasks and recorded all three scope decisions in the locked build plan. PEP V2020/V2025 covers all 27 NY CBSAs on 2023 boundaries. National IRS county totals extend through 2023–2024 with the method break flagged and exactly match all 372 Albany reference keys in 2018–2022. Dan approved PEP for annual views and existing ACS 5-year for endpoint estimates. Deferred ACS 1-year nativity and B01003 MOEs, with the descriptive about-flat rule recorded in PIP-5.
+
 ## 2026-12-24
 
+- **Session:** Recorded Dan's spec approval, staged 54,304 PEP rows for V2020 and V2025, and verified NY totals against the separate Census state files. PEP awaits the staging review. Verified that IRS county files extend through 2023–2024 and flagged the 2022–2023 matching change for the IRS scope decision (PIP-4.1, PIP-4.2, PIP-4.3).
+- **Session:** Closed the reviewed QS1 ranking (PIP-1) and verified all three peer comparisons, five QS3 views, and agreement across definitions for Dan’s review (PIP-2).
+- **Session:** Built the 27-area NY growth ranking, verified both ACS endpoints against the 2023 county rollup, and recorded QS1 findings and methods checks for Dan’s review (PIP-1).
+- **Session:** Verified Census county PEP V2020 and V2025 file availability, drafted the Growth Ranking foundations ingest spec with the July 2020 seam and IRS reconciliation design, and added the foundations roadmap entry. Spec and source choices are awaiting Dan's approval (PIP-4, PIP-4.1).
 - **Session:** Reran the first panel analysis on the published v2026.2 download with all 13 sectors (pip-16) and drafted the launch materials (pip-17). The launch now points to Zenodo only and the thread goes to X first, Bluesky later (pip-15, pip-18). The public repo's quickstarts read downloaded files and list their dependencies (dberle22/metro_micro_panel#3, merged). pip-18 posting is Dan's.
   - **Come back to:** A deeper look at why manufacturing towns are over-represented among the most concentrated areas (Dan, 2026-12-22); not a task yet.
   - **Come back to:** The Cloud-Native Geospatial Forum architecture write-up isn't drafted; it's needed before pip-18 AC 4 closes.
 - **PIP-17 Done:** Panel: launch materials (plan Epic 6) (Public Panel). Drafted the v2026.2 launch materials in public-cbsa-panel/launch/: a 100-word dataset description, a copy-and-paste DuckDB quickstart that downloads one Parquet file from Zenodo record 25484415 and returns the 10 least diverse areas (tested in an empty folder on DuckDB 1.0.0, 1.4.1 and 2.0.1), the rows-returned snippet, and copy for Data Is Plural, NICAR-L, an X thread (Bluesky later), a Cloud-Native Geospatial Forum intro and LinkedIn (held for a usage story), plus POSTING_CHECKLIST.md for pip-18. Every claim reproduces from v2026.2; no remote endpoint is offered. Per Dan's decisions the launch points to Zenodo only and the thread goes to X first; the spec, build plan and pip-15/pip-18 were updated. The example quickstarts (SQL, Python with pandas, R) now read downloaded files and list their dependencies, merged to the public repo in PR #3. Open: the CNG architecture write-up itself is not drafted (pip-18 AC 4).
+- **PIP-4.1 Done:** Growth ranking: scope and spec the foundations ingest (plan Epic 4a) (NY Series). Dan approved the Growth Ranking foundations spec on 2026-12-24. Verified the official V2020 and V2025 county CSVs and recorded the July 2012–July 2022 component window, July 2020 break, table grains and review checks in foundations/etl/PEP_COMPONENTS_SPEC.md. Added PIP-4 to the foundations roadmap. The IRS endpoint question is open for PIP-4.3, and the annual ACS decision follows verified PEP coverage.
+- **PIP-1 Done:** Growth ranking: exploration setup and the K.2 ranking (plan Epic 1) (NY Series). Built the three growth queries and QS1 exploration for all 27 NY CBSAs, with views 1a–1e and methods 5a/5d. All 54 warehouse totals matched complete 2023 county rollups, and NY State and US rates reproduced the Phase 0 probe at its reported precision. Dan approved the ranking and reads on 2026-12-24.
 
 ## 2026-12-22
 

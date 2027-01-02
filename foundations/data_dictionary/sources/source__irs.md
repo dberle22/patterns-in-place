@@ -15,6 +15,7 @@ This source spec covers the IRS topic groups currently documented in the data di
 | Topic group | Staging family contracts | Silver outputs |
 | --- | --- | --- |
 | Migration inflows | [../layers/staging/staging__irs_migration.md](../layers/staging/staging__irs_migration.md) | [../layers/silver/silver__irs_migration_flows.md](../layers/silver/silver__irs_migration_flows.md), [../layers/silver/silver__irs_migration_summary.md](../layers/silver/silver__irs_migration_summary.md) |
+| Published domestic county totals | [staging.irs_county_totals](../layers/staging/staging__irs_county_totals.md) | [silver.irs_county_totals](../layers/silver/silver__irs_county_totals.md) |
 
 ## 3. Source Contract
 
@@ -27,6 +28,8 @@ This source spec covers the IRS topic groups currently documented in the data di
 Shared source references:
 - [../../etl/staging/SOURCES.md](../../etl/staging/SOURCES.md)
 - [../../etl/staging/get_irs_migration.R](../../etl/staging/get_irs_migration.R)
+
+The published totals use both county directions through destination filing year 2024. The IRS began a new matching series in 2022–2023 and revised disclosure procedures. County totals carry the destination start year of their matching series. [IRS migration releases](https://www.irs.gov/statistics/soi-tax-stats-migration-data) · [2023–2024 methodology](https://www.irs.gov/pub/irs-soi/2324inpublicmigdoc.pdf)
 
 | Topic group | Source files / subject area | Staging ingest entrypoint |
 | --- | --- | --- |
@@ -77,7 +80,7 @@ Current IRS handoff pattern:
 
 Additional IRS-wide transform notes:
 - The ingest script carries both `origin_year` and `dest_year`, while `year` is treated as the canonical analysis year.
-- Current coverage centers on inflow files rather than maintaining a parallel outflow contract.
+- The historical county-pair tables start from inflow detail. The published county totals use inflow and outflow summaries directly.
 - `silver.irs_migration_flows` preserves county and state origin-destination detail in one shared contract with `geo_level`.
 - `silver.irs_migration_summary` nets inflows and outflows at county, CBSA, and state grain; CBSA summaries exclude within-CBSA county moves.
 - `gold.migration_wide` uses ACS as the geography backbone and enriches county/CBSA/state rows with IRS return-count and AGI migration metrics where summary rows exist.
