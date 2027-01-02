@@ -15,10 +15,11 @@ Part 1's files keep their `ALBANY_LENS1_` names because that piece is finished.
 
 ## How to run it
 
-From the repo root, with `.venv-marimo`. `DB_PATH` comes from `.Renviron`.
+From the repo root, use the [NY Series uv environment](../../README.md#how-to-run-it). `DB_PATH` comes from the environment or the root `.Renviron`.
 
 ```
-.venv-marimo/bin/marimo edit metro-deep-dive-program/issues/ny_state/metro_deep_dives/albany/part_1/ALBANY_LENS1_VISUALS.py
+uv run --locked --project metro-deep-dive-program/issues/ny_state marimo edit \
+  metro-deep-dive-program/issues/ny_state/metro_deep_dives/albany/part_1/ALBANY_LENS1_VISUALS.py
 ```
 
 Running a visuals notebook rewrites that part's `output/drafts/`. Three maps (`e6`, `e6b`, `e9`) change by a small number of pixels on every run, even with no code change, so a changed PNG in git doesn't always mean a changed exhibit.

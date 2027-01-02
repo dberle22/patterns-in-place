@@ -180,7 +180,7 @@ Rule numbers are stable IDs that plans and reviews cite. A new rule takes the ne
 ### Notebook mechanics
 
 - **R28. marimo hygiene.** Names are unique across cells, and cell-local names start with `_`. Run `marimo check` and a full headless run before reporting. Editing a notebook Dan has open causes "Cell already exists", so ask him to reopen it after edits.
-- **R29. Environment.** `.venv-marimo`, with `DB_PATH` from `.Renviron` (`connect_duckdb()` resolves it). Read-only connections.
+- **R29. Environment.** Use the [locked NY Series uv environment](ny_state/README.md#how-to-run-it) for NY notebooks and `.venv-marimo` for other issues. `connect_duckdb()` resolves `DB_PATH` from the environment or `.Renviron`. Use read-only connections.
 
 ---
 

@@ -1,0 +1,15 @@
+table_name: pep_components
+schema: silver
+grain: One county observation per vintage, July endpoint year, and component.
+primary_key: [county_geoid, vintage, year, component]
+sources: [staging.pep_components]
+columns:
+  - { name: county_geoid, type: VARCHAR, definition: Five-digit source county or county-equivalent FIPS. }
+  - { name: county_name, type: VARCHAR, definition: County name in the source vintage. }
+  - { name: vintage, type: INTEGER, definition: Census PEP vintage (2020 or 2025). }
+  - { name: year, type: INTEGER, definition: July 1 endpoint year. }
+  - { name: component, type: VARCHAR, definition: Published population stock or change component. }
+  - { name: period_start, type: DATE, definition: Start of the change interval or population stock date. }
+  - { name: period_end, type: DATE, definition: July 1 stock date or exclusive end of a change interval. }
+  - { name: people, type: INTEGER, definition: Published count for the measure and period. }
+  - { name: source_file, type: VARCHAR, definition: Published county CSV filename. }

@@ -59,12 +59,13 @@ There are several environments because the areas pin different library versions 
 
 | Environment | Python | Use for |
 |---|---|---|
-| `.venv-marimo` | 3.12, pandas 3 | Metro Deep Dive program marimo notebooks |
+| `metro-deep-dive-program/issues/ny_state/.venv` (uv) | 3.12, pandas 3 | NY Series marimo notebooks. [Setup and kernel selection](metro-deep-dive-program/issues/ny_state/README.md#how-to-run-it) |
+| `.venv-marimo` | 3.12, pandas 3 | Other Metro Deep Dive program marimo notebooks |
 | `.venv312` | 3.12, pandas 2.2 | Publisher chart-a-day and `chart_engine_py` |
 | `area-explorer/.venv` | 3.12 | Area Explorer apps and the research tool |
 | `public-cbsa-panel/.venv` (uv) | 3.12, locked in `public-cbsa-panel/uv.lock` | Panel release build and verifier: `uv sync --project public-cbsa-panel` |
 
-Areas move to uv, with a committed lockfile each, as their work resumes (decision-1 in Backlog.md). The panel is the first; the others still use unpinned `requirements.txt` files. All environments are gitignored and local to this machine. R work uses the system R install. Stoop has no environment set up in this repo yet; its docs assume one from before the monorepo migration.
+The public panel and NY Series use uv with separate committed lockfiles. Other areas move as their work resumes (decision-1 in Backlog.md). The generated environments are gitignored. R work uses the system R install.
 
 ## Ground rules
 

@@ -1,15 +1,15 @@
 # Upstate, Downstate: Repo Context
 
 **Status:** Active
-**Updated:** 2026-12-14
+**Updated:** 2027-01-02
 
 The entry doc for Claude Code sessions on the New York series. Upstate, Downstate is a Patterns in Place writing series on New York State, published on Substack. This file says where things are and which rules apply. It holds no questions, exhibits or article plans of its own.
 
 ## Current first task
 
-**The growth ranking data pass.** The plan is in the vault at `rankings_and_analyses/growth/Growth Ranking.md` (K.2, K.6, S6.1). Build it in [`rankings_and_analyses/growth/`](README.md#adding-a-piece).
+**Albany Part 2** (pip-8, milestone **NY: Albany Part 2**), starting with its outline. What comes after it is in the Article Sequence and the Next up callout in the Series Overview; What Is Upstate is draft-1.
 
-It is tracked in Backlog.md under the milestone **NY: Growth Ranking** (pip-1 to pip-7). What comes after it is in the Article Sequence and the Next up callout in the Series Overview; Albany Part 2 is pip-8 and What Is Upstate is draft-1.
+The growth ranking is done: [published 2027-01-02](https://danberle.substack.com/p/which-new-york-metros-are-growing), with its notebooks, finals and review record in [`rankings_and_analyses/growth/`](rankings_and_analyses/growth/GROWTH_VISUALS_BUILD_PLAN.md).
 
 ## Open issues
 
@@ -57,7 +57,7 @@ Check this list before planning a piece. Each issue is a Backlog.md task or draf
 - **No em or en dashes** in any doc text or suggested text.
 - **Snapshot a file before restructuring it,** into `_archive/<date>/` with the date in the file name.
 
-Tools: Marimo notebooks (`.venv-marimo`), the Patterns in Place DuckDB warehouse, and the Visual Library. The root [README](../../../README.md) has the warehouse path.
+Tools for the series include marimo notebooks in the [NY Series uv environment](README.md#how-to-run-it), the Patterns in Place DuckDB warehouse, and the Visual Library. The root [README](../../../README.md) has the warehouse path.
 
 ## Data rules
 
